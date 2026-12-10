@@ -450,6 +450,99 @@ textarea.dishin:focus{background:var(--sf)}
 .c.evg::after{background:var(--ball);box-shadow:0 0 0 1.5px #fff}
 .c.fut.ev::after{background:var(--blue)}
 .c.fut.evg::after{background:var(--court);box-shadow:none}
+/* Rezepte */
+.fbar .fchip{min-height:38px;padding:0 13px;font-size:14px}
+.rtools{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin-top:6px}
+.rsort{display:flex;flex-direction:column;gap:2px}
+.rsort select{min-height:40px;padding:6px 10px;font-size:15px}
+.rcount{margin-top:12px;font-size:14px;font-weight:600;color:var(--mut);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.rcount .lnk{min-height:32px}
+.rc .rb .rcost{display:block;font-size:13px;font-weight:600;color:var(--green);margin-top:2px}
+.rc .art{position:relative}
+.rbadge{position:absolute;left:8px;bottom:8px;background:var(--green);color:#fff;font:700 13px var(--fd);padding:2px 7px;border-radius:8px}
+.rdesc{font-size:16px;margin:2px 0 8px}
+.macros.m5{grid-template-columns:repeat(5,minmax(0,1fr))}
+.macros.m5 b{font-size:20px}
+@media (max-width:360px){.macros.m5{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.rfacts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+.rfacts>div{background:var(--sf);border-radius:14px;padding:8px 10px;min-width:0}
+.rfacts span,.rfacts small{display:block;font-size:12px;color:var(--mut)}
+.rfacts b{display:block;font:700 19px/1.15 var(--fd)}
+.ing li small{color:var(--mut);font-size:13px;margin-left:6px;white-space:nowrap;align-self:center}
+.mpbox{margin-top:16px;background:var(--sf);border-radius:16px;padding:12px 14px}
+.mpbox p{font-size:15px;margin-top:8px}
+.mpgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:8px}
+.mpgrid span{display:block;font-size:12px;color:var(--mut)}
+.mpgrid b{font:700 18px var(--fd)}
+.planpick{margin-top:10px;background:var(--sf);border-radius:14px;padding:10px 12px}
+.planpick .chips{margin-top:6px}
+.mplist{display:grid;gap:10px;margin-top:10px}
+.mpc{display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px;align-items:center;border:0;background:var(--sf);border-radius:18px;padding:8px;text-align:left}
+.mpc .art{display:grid;place-items:center;border-radius:14px;aspect-ratio:1;overflow:hidden}
+.mpc .art svg{width:88%;height:auto}
+.mpc .t{min-width:0}
+.mpc .t b{display:block;font-size:16px;line-height:1.25}
+.mpc .t span{display:block;font-size:13px;color:var(--mut)}
+.mptags{display:flex!important;flex-wrap:wrap;gap:4px;margin-top:4px}
+.mptags i{font-style:normal;font-size:12px;font-weight:600;background:var(--bg);border-radius:8px;padding:1px 7px;color:var(--ink)}
+.mptags i.mpcost{color:var(--green)}
+.shopsum{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin-top:10px}
+.shopsum>div{background:var(--bg);border-radius:14px;padding:8px 12px}
+.shopsum span,.shopsum small{display:block;font-size:12px;color:var(--mut)}
+.shopsum b{font:700 22px var(--fd)}
+.shopg{margin-top:14px;font-size:15px;color:var(--mut)}
+.shop .t span{display:block;font-size:13px;color:var(--mut)}
+.addrow.one{grid-template-columns:minmax(0,1fr) auto!important}
+.addrow.one .btn{grid-column:auto!important}
+.entry.plan{gap:8px}
+.entry.plan .entbtn{min-width:0}
+/* Bedienung und Animationen */
+input[type=date],input[type=time]{-webkit-appearance:none;appearance:none;min-width:0;max-width:100%;display:block;text-align:left;line-height:1.3}
+input[type=date]::-webkit-date-and-time-value,input[type=time]::-webkit-date-and-time-value{text-align:left;min-height:1.4em}
+input::-webkit-datetime-edit{padding:0}
+label.f{min-width:0}
+.wform{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 10px;margin-top:4px;align-items:end}
+.wform .btn,.wform .ferr{grid-column:1/-1}
+.wform .btn{margin-top:12px;width:100%}
+.wform label.f input{font:600 18px var(--fb)}
+@media (max-width:340px){.wform{grid-template-columns:minmax(0,1fr)}}
+.ferr{margin:8px 0 0;color:var(--red);font-size:14px;font-weight:600}
+input.bad,select.bad{border-color:var(--red)!important;box-shadow:0 0 0 3px var(--red-soft)!important}
+input,select,textarea{transition:border-color .15s ease,box-shadow .15s ease}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--court);box-shadow:0 0 0 3px var(--court-soft)}
+.panel{bottom:var(--kb,0px);max-height:90vh;max-height:min(90dvh,calc(var(--vvh,100dvh) - 12px));scroll-padding-bottom:96px;overscroll-behavior:contain}
+.nav{transition:transform .2s ease}
+@media (hover:none) and (max-width:899px){body.typing .nav{transform:translateY(110%);pointer-events:none}body.typing{padding-bottom:0}body.typing .toast{bottom:calc(16px + var(--kb,0px))}}
+.entry,.shop{border-radius:10px}
+@media (prefers-reduced-motion:no-preference){
+#main.vin>*{animation:vin .24s cubic-bezier(.2,.8,.2,1) both}
+#main.vin>*:nth-child(2){animation-delay:.03s}#main.vin>*:nth-child(3){animation-delay:.06s}#main.vin>*:nth-child(4){animation-delay:.09s}#main.vin>*:nth-child(5){animation-delay:.12s}#main.vin>*:nth-child(n+6){animation-delay:.15s}
+#main.vin .prog i,#main.vin .mbar .tr i,#main.vin .mrow .tr i,#main.vin .lmeter i.on{animation:grow .55s cubic-bezier(.2,.8,.2,1) both;transform-origin:left center}
+#main.vin .ring svg circle+circle{animation:dash .6s ease-out both}
+#rlist.fx .rc,#rlist.fx .rcount{animation:vin .2s ease-out both}
+.tick{animation:tick .3s ease-out}
+.fresh{animation:fresh 1.4s ease-out}
+.toast.tin{animation:tin .2s ease-out}
+.backdrop{animation:fade .2s ease-out}
+.sheet.closing .panel{animation:down .18s ease-in forwards}
+.sheet.closing .backdrop{animation:fadeo .18s ease-in forwards}
+.btn,.rc,.mpc,.lrow,.fchip,.ib,.chk,.set,.seg button,.modeseg button,.ckb button{transition:transform .12s ease,background-color .15s ease,color .15s ease,border-color .15s ease,box-shadow .15s ease}
+.btn:active,.rc:active,.mpc:active,.lrow:active,.fchip:active,.ib:active,.seg button:active,.ckb button:active{transform:scale(.97)}
+.prog i{transition:width .3s ease}
+.shake{animation:shake .3s ease}
+.ferr:not([hidden]){animation:vin .2s ease-out}
+.hdet{animation:vin .2s ease-out}
+}
+@keyframes vin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes dash{from{stroke-dasharray:0 400}}
+@keyframes tick{0%{transform:scale(1)}45%{transform:scale(1.18)}100%{transform:scale(1)}}
+@keyframes fresh{0%{background:var(--court-soft)}100%{background:transparent}}
+@keyframes tin{from{opacity:0;transform:translate(-50%,8px)}to{opacity:1;transform:translate(-50%,0)}}
+@keyframes fade{from{opacity:0}}
+@keyframes fadeo{to{opacity:0}}
+@keyframes down{to{transform:translateY(48px);opacity:0}}
+@keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
 </style>
 </head>
 <body>
@@ -997,92 +1090,319 @@ const NDB = {}, NLIST = [];
 NUTRI_ROWS.forEach(r => { const p = r.split('|'); const o = { key: p[0], n: p[1], v: p.slice(2).map(Number) }; NDB[o.key] = o; NLIST.push(o); });
 
 /* ================= Rezepte ================= */
-/* ing: [Menge, Einheit, Zutat]; Nährwerte ca. pro Portion */
-const RECIPES = [
-  { id: 'chick', t: 'Zitronen-Hähnchen-Pasta mit Brokkoli', tags: ['nudeln', 'post'], time: 25, base: 2, kcal: 680, p: 55, c: 72, f: 18,
-    ing: [[200, 'g', 'Vollkorn-Penne'], [300, 'g', 'Hähnchenbrust'], [300, 'g', 'Brokkoli'], [2, 'Zehe', 'Knoblauch'], [1, 'EL', 'Olivenöl'], [30, 'g', 'Parmesan'], [1, 'Stk', 'Bio-Zitrone'], [1, 'Prise', 'Chiliflocken'], [null, '', 'Salz, Pfeffer']],
-    steps: ['Nudelwasser aufsetzen und gut salzen. Hähnchen in Streifen schneiden, salzen und pfeffern.', 'Penne kochen. 4 Minuten vor Ende die Brokkoliröschen mit ins Wasser geben.', 'Hähnchen im Öl 5 bis 6 Minuten goldbraun braten, Knoblauch und Chili 1 Minute mitbraten.', 'Eine Tasse Nudelwasser abnehmen, Pasta und Brokkoli abgießen und in die Pfanne geben.', 'Zitronenabrieb, 2 EL Zitronensaft, Parmesan und einen Schuss Nudelwasser unterschwenken, bis alles cremig glänzt.'],
-    tip: 'Das stärkehaltige Nudelwasser macht die Soße cremig, ganz ohne Sahne.',
-    art: { bg: '#e7f0d8', pasta: 'penne', pc: '#d8a657', sauce: '#efe2b8', top: [['#3c8a3a', 7, 'flor'], ['#f3e6c4', 9, 'chunk'], ['#fff6dc', 26, 'grate']] } },
-  { id: 'bolo', t: 'Linsen-Bolognese', tags: ['nudeln', 'prep'], time: 40, base: 3, kcal: 590, p: 38, c: 80, f: 12,
-    ing: [[250, 'g', 'Spaghetti'], [250, 'g', 'mageres Rinderhack'], [80, 'g', 'rote Linsen'], [1, 'Stk', 'Zwiebel'], [1, 'Stk', 'Karotte'], [2, 'Zehe', 'Knoblauch'], [1, 'EL', 'Tomatenmark'], [500, 'g', 'passierte Tomaten'], [1, 'EL', 'Olivenöl'], [1, 'TL', 'Oregano'], [null, '', 'Salz, Pfeffer, Basilikum']],
-    steps: ['Zwiebel, Karotte und Knoblauch fein würfeln.', 'Hack im Öl krümelig braten, Gemüse dazugeben und 3 Minuten mitbraten.', 'Tomatenmark kurz anrösten, dann Tomaten, Linsen, Oregano und 250 ml Wasser dazu.', '20 Minuten leise köcheln lassen, bis die Linsen weich sind. Abschmecken.', 'Spaghetti al dente kochen und mit der Soße und frischem Basilikum servieren.'],
-    tip: 'Die Linsen machen die Soße sämig, bringen Ballaststoffe und strecken das Fleisch. Hält 4 Tage im Kühlschrank.',
-    art: { bg: '#f6dccf', pasta: 'spag', pc: '#e6b85c', sauce: '#b8402b', top: [['#8c2a1c', 18, 'chunk'], ['#3f8c3f', 4, 'leaf'], ['#fff6dc', 20, 'grate']] } },
-  { id: 'salmon', t: 'Lachs-Spinat-Pasta mit Zitrone', tags: ['nudeln'], time: 20, base: 2, kcal: 650, p: 44, c: 64, f: 22,
-    ing: [[180, 'g', 'Tagliatelle'], [250, 'g', 'Lachsfilet ohne Haut'], [200, 'g', 'Babyspinat'], [100, 'g', 'Frischkäse light'], [1, 'Zehe', 'Knoblauch'], [1, 'Stk', 'Bio-Zitrone'], [null, '', 'Dill, Salz, Pfeffer']],
-    steps: ['Tagliatelle kochen. Lachs in Würfel schneiden, salzen.', 'Lachs in einer beschichteten Pfanne 3 Minuten anbraten, herausnehmen.', 'Knoblauch kurz anschwitzen, Frischkäse mit 100 ml Nudelwasser glatt rühren.', 'Spinat darin zusammenfallen lassen, Zitronenabrieb und Saft dazu.', 'Pasta und Lachs unterheben, mit Dill und Pfeffer servieren.'],
-    tip: 'Lachs liefert Omega-3-Fettsäuren, die Entzündungsprozesse dämpfen können.',
-    art: { bg: '#fde3d6', pasta: 'spag', pc: '#ecc36e', sauce: '#f2e6c9', top: [['#f08b68', 10, 'chunk'], ['#2f7a36', 10, 'leaf'], ['#7cae5a', 6, 'dot']] } },
-  { id: 'tuna', t: '15-Minuten-Thunfisch-Pasta', tags: ['nudeln'], time: 15, base: 2, kcal: 580, p: 45, c: 70, f: 11,
-    ing: [[180, 'g', 'Spaghetti'], [2, 'Dose', 'Thunfisch naturell'], [400, 'g', 'gehackte Tomaten'], [1, 'EL', 'Kapern'], [30, 'g', 'schwarze Oliven'], [2, 'Zehe', 'Knoblauch'], [1, 'EL', 'Olivenöl'], [0.5, 'Bund', 'Petersilie']],
-    steps: ['Spaghetti kochen.', 'Knoblauch im Öl anschwitzen, Tomaten, Kapern und Oliven dazu und 8 Minuten köcheln.', 'Thunfisch abtropfen und grob zerzupft unterheben, nur noch erwärmen.', 'Pasta mit etwas Nudelwasser in die Soße geben, Petersilie darüber.'],
-    tip: 'Thunfisch aus der Dose ist eine der günstigsten Eiweißquellen. Immer ein paar Dosen im Schrank haben.',
-    art: { bg: '#f8e0d6', pasta: 'spag', pc: '#e8bb62', sauce: '#c4452f', top: [['#d9c4a0', 12, 'chunk'], ['#2b2b2b', 7, 'dot'], ['#3f8c3f', 8, 'leaf']] } },
-  { id: 'fagioli', t: 'Pasta e Fagioli', tags: ['nudeln', 'veg', 'prep'], time: 35, base: 3, kcal: 470, p: 21, c: 72, f: 10,
-    ing: [[200, 'g', 'kleine Nudeln (Ditalini)'], [1, 'Dose', 'weiße Bohnen'], [1, 'Stk', 'Zwiebel'], [2, 'Stk', 'Karotten'], [2, 'Stk', 'Staudensellerie'], [2, 'Zehe', 'Knoblauch'], [400, 'g', 'gehackte Tomaten'], [800, 'ml', 'Gemüsebrühe'], [1, 'EL', 'Olivenöl'], [1, 'Zweig', 'Rosmarin'], [40, 'g', 'Parmesan']],
-    steps: ['Zwiebel, Karotten und Sellerie klein würfeln und im Öl 5 Minuten anschwitzen.', 'Knoblauch und Rosmarin kurz mitgaren, Tomaten und Brühe dazu.', 'Bohnen abspülen und dazugeben, die Hälfte davon vorher grob zerdrücken.', 'Nudeln direkt im Topf 10 Minuten mitgaren, bei Bedarf Wasser nachgießen.', 'Mit Parmesan und einem Faden Olivenöl servieren.'],
-    tip: 'Italienischer Eintopf: wärmt, macht lange satt und schmeckt am zweiten Tag noch besser.',
-    art: { bg: '#f7e4cf', pasta: 'mac', pc: '#efc76c', sauce: '#d4733c', top: [['#f4efe2', 14, 'bean'], ['#ef8d3b', 10, 'chunk'], ['#fff6dc', 18, 'grate']] } },
-  { id: 'mac', t: 'Protein-Mac-and-Cheese', tags: ['nudeln', 'veg'], time: 25, base: 2, kcal: 565, p: 35, c: 66, f: 16,
-    ing: [[160, 'g', 'Makkaroni'], [200, 'g', 'Brokkoli'], [200, 'g', 'körniger Frischkäse'], [60, 'g', 'Bergkäse, gerieben'], [150, 'ml', 'Milch (1,5 %)'], [1, 'TL', 'Senf'], [1, 'TL', 'Paprikapulver'], [null, '', 'Muskat, Salz, Pfeffer']],
-    steps: ['Makkaroni kochen, 4 Minuten vor Ende den Brokkoli dazugeben.', 'Körnigen Frischkäse, Milch und Senf glatt pürieren.', 'Die Creme im Topf sanft erwärmen und den Käse darin schmelzen. Nicht kochen lassen.', 'Mit Muskat, Salz und Pfeffer abschmecken, Pasta und Brokkoli unterrühren.', 'Mit Paprikapulver bestäuben.'],
-    tip: 'Der pürierte Frischkäse ersetzt die Sahne und verdoppelt das Eiweiß.',
-    art: { bg: '#fdf0c8', pasta: 'mac', pc: '#f2c14e', sauce: '#f6d978', top: [['#3c8a3a', 6, 'flor'], ['#d2622d', 22, 'grate']] } },
-  { id: 'pesto', t: 'Erbsen-Pesto-Pasta mit Hähnchen', tags: ['nudeln'], time: 25, base: 2, kcal: 695, p: 46, c: 74, f: 22,
-    ing: [[180, 'g', 'Fusilli'], [200, 'g', 'TK-Erbsen'], [200, 'g', 'Hähnchenbrust'], [1, 'Bund', 'Basilikum'], [30, 'g', 'Parmesan'], [20, 'g', 'Pinienkerne'], [1, 'EL', 'Olivenöl'], [1, 'Zehe', 'Knoblauch'], [0.5, 'Stk', 'Zitrone']],
-    steps: ['Pinienkerne ohne Fett rösten. Fusilli kochen, 3 Minuten vor Ende die Erbsen dazugeben.', 'Hähnchen in Streifen braten.', 'Zwei Drittel der Erbsen mit Basilikum, Parmesan, Pinienkernen, Knoblauch, Öl, Zitronensaft und 4 EL Nudelwasser pürieren.', 'Pasta, restliche Erbsen, Pesto und Hähnchen mischen.'],
-    tip: 'Vegetarisch: Das Hähnchen durch eine Dose weiße Bohnen ersetzen.',
-    art: { bg: '#e2f0d6', pasta: 'fusilli', pc: '#e3b75e', sauce: '#86b85e', top: [['#5aa33f', 16, 'dot'], ['#f3e6c4', 7, 'chunk'], ['#2f7a36', 5, 'leaf']] } },
-  { id: 'shrimp', t: 'Garnelen-Zucchini-Linguine', tags: ['nudeln'], time: 20, base: 2, kcal: 525, p: 36, c: 70, f: 10,
-    ing: [[180, 'g', 'Linguine'], [250, 'g', 'Garnelen (TK, aufgetaut)'], [2, 'Stk', 'Zucchini'], [200, 'g', 'Kirschtomaten'], [2, 'Zehe', 'Knoblauch'], [1, 'Prise', 'Chiliflocken'], [1, 'EL', 'Olivenöl'], [1, 'Stk', 'Zitrone'], [null, '', 'Petersilie']],
-    steps: ['Linguine kochen. Zucchini in Halbmonde schneiden, Tomaten halbieren.', 'Zucchini im Öl 4 Minuten scharf anbraten.', 'Garnelen, Knoblauch und Chili dazu, 2 bis 3 Minuten braten, bis sie rosa sind.', 'Tomaten kurz mitschwenken, Pasta mit etwas Nudelwasser dazu.', 'Mit Zitronensaft und Petersilie abschmecken.'],
-    tip: 'Garnelen haben viel Eiweiß und kaum Fett. Nicht zu lange braten, sonst werden sie zäh.',
-    art: { bg: '#fde4d4', pasta: 'spag', pc: '#ecc36e', sauce: '#f1dcab', top: [['#f2865f', 8, 'shrimp'], ['#6aa84f', 9, 'chunk'], ['#d8332a', 6, 'dot']] } },
-  { id: 'asia', t: 'Sesam-Nudelpfanne mit Rind', tags: ['nudeln'], time: 25, base: 2, kcal: 560, p: 42, c: 64, f: 14,
-    ing: [[160, 'g', 'Vollkorn-Spaghetti oder Mie-Nudeln'], [250, 'g', 'Rinderhüfte'], [1, 'Stk', 'rote Paprika'], [150, 'g', 'Zuckerschoten'], [1, 'Stk', 'Karotte'], [3, 'EL', 'Sojasauce'], [1, 'EL', 'Sesamöl'], [2, 'cm', 'Ingwer'], [2, 'Zehe', 'Knoblauch'], [2, 'Stk', 'Frühlingszwiebeln'], [1, 'Stk', 'Limette'], [1, 'TL', 'Sesam']],
-    steps: ['Nudeln kochen. Rind in dünne Streifen, Gemüse in feine Streifen schneiden.', 'Rind im heißen Sesamöl 2 Minuten scharf anbraten, herausnehmen.', 'Gemüse, Ingwer und Knoblauch 3 Minuten unter Rühren braten.', 'Nudeln, Rind, Sojasauce und Limettensaft dazu und durchschwenken.', 'Mit Frühlingszwiebeln und Sesam bestreuen.'],
-    tip: 'Rind liefert Eisen und Zink, beides wichtig für Ausdauer und Regeneration.',
-    art: { bg: '#f3e1cc', pasta: 'spag', pc: '#c99a52', sauce: '#8f4f25', top: [['#d8332a', 8, 'chunk'], ['#4f9a3a', 9, 'chunk'], ['#6b3a1d', 8, 'chunk'], ['#fff3d6', 20, 'grate']] } },
-  { id: 'salad', t: 'Meal-Prep-Nudelsalat mit Hähnchen und Feta', tags: ['nudeln', 'prep'], time: 30, base: 4, kcal: 590, p: 39, c: 66, f: 18,
-    ing: [[300, 'g', 'Fusilli'], [400, 'g', 'Hähnchenbrust'], [150, 'g', 'Feta'], [1, 'Stk', 'Gurke'], [250, 'g', 'Kirschtomaten'], [1, 'Stk', 'rote Paprika'], [1, 'Stk', 'rote Zwiebel'], [3, 'EL', 'Olivenöl'], [1, 'Stk', 'Zitrone'], [1, 'TL', 'Senf'], [1, 'TL', 'Oregano']],
-    steps: ['Fusilli kochen, kalt abschrecken.', 'Hähnchen würzen, braten und in Würfel schneiden.', 'Gurke, Tomaten, Paprika und Zwiebel klein schneiden.', 'Öl, Zitronensaft, Senf, Oregano, Salz und Pfeffer zu einem Dressing verrühren.', 'Alles mischen, Feta darüberbröseln und in 4 Dosen füllen.'],
-    tip: 'Hält 3 bis 4 Tage. Perfekt für die Halle oder die Schule.',
-    art: { bg: '#e4efe0', pasta: 'fusilli', pc: '#eac46c', sauce: '#f5edd6', top: [['#d8332a', 8, 'dot'], ['#7fb35a', 8, 'chunk'], ['#ffffff', 8, 'cube'], ['#f3e6c4', 6, 'chunk']] } },
-  { id: 'onepot', t: 'One-Pot-Tomatenpasta mit Hähnchen', tags: ['nudeln', 'prep'], time: 25, base: 2, kcal: 665, p: 53, c: 72, f: 15,
-    ing: [[180, 'g', 'Penne'], [250, 'g', 'Hähnchenbrust'], [400, 'g', 'gehackte Tomaten'], [400, 'ml', 'Gemüsebrühe'], [1, 'Stk', 'Zwiebel'], [2, 'Zehe', 'Knoblauch'], [100, 'g', 'Babyspinat'], [125, 'g', 'Mozzarella light'], [1, 'EL', 'Olivenöl'], [1, 'TL', 'Oregano']],
-    steps: ['Hähnchen würfeln und im Öl im großen Topf anbraten.', 'Zwiebel und Knoblauch dazu, kurz mitbraten.', 'Tomaten, Brühe, Oregano und die rohen Penne dazugeben.', '12 bis 14 Minuten offen köcheln, oft umrühren, bis die Pasta al dente ist und die Soße eindickt.', 'Spinat unterheben, Mozzarella darüberzupfen und 2 Minuten mit Deckel schmelzen lassen.'],
-    tip: 'Ein Topf, kaum Abwasch. Die Stärke der Nudeln bindet die Soße.',
-    art: { bg: '#f8ddd3', pasta: 'penne', pc: '#e6b55a', sauce: '#c8462f', top: [['#ffffff', 6, 'blob'], ['#2f7a36', 10, 'leaf'], ['#f3e6c4', 6, 'chunk']] } },
-  { id: 'pre', t: 'Pre-Game-Spaghetti Pomodoro', tags: ['nudeln', 'pre'], time: 20, base: 1, kcal: 660, p: 45, c: 95, f: 9,
-    ing: [[120, 'g', 'Spaghetti'], [100, 'g', 'Hähnchenbrust'], [200, 'g', 'passierte Tomaten'], [1, 'TL', 'Olivenöl'], [1, 'Zehe', 'Knoblauch'], [10, 'g', 'Parmesan'], [null, '', 'Basilikum, Salz']],
-    steps: ['Spaghetti kochen.', 'Hähnchen in dünne Streifen schneiden und im Öl braten.', 'Knoblauch kurz mitbraten, Tomaten dazu und 5 Minuten köcheln.', 'Mit Pasta, Basilikum und wenig Parmesan servieren.'],
-    tip: '2 bis 3 Stunden vor dem Training oder Spiel: viele Kohlenhydrate, wenig Fett und Ballaststoffe. So ist der Magen leer, wenn du springst, und die Speicher sind voll.',
-    art: { bg: '#fbe0d4', pasta: 'spag', pc: '#f0c66e', sauce: '#d24a32', top: [['#2f7a36', 5, 'leaf'], ['#f3e6c4', 5, 'chunk'], ['#fff6dc', 14, 'grate']] } },
-  { id: 'oats', t: 'Skyr-Overnight-Oats mit Beeren', tags: ['frueh', 'prep'], time: 5, base: 1, kcal: 475, p: 30, c: 62, f: 10,
-    ing: [[60, 'g', 'Haferflocken'], [150, 'g', 'Skyr'], [100, 'ml', 'Milch'], [100, 'g', 'Beeren (TK)'], [1, 'EL', 'Chiasamen'], [1, 'TL', 'Honig']],
-    steps: ['Haferflocken, Skyr, Milch, Chia und Honig verrühren.', 'Gefrorene Beeren darauf geben.', 'Über Nacht in den Kühlschrank stellen. Morgens umrühren und essen.'],
-    tip: 'Gleich für 3 Tage vorbereiten: Frühstück in 30 Sekunden.',
-    art: { bg: '#ece0f3', pasta: 'grain', pc: '#e9d8b4', sauce: '#f4ecdc', top: [['#5a2d82', 10, 'dot'], ['#c2273a', 8, 'dot'], ['#2d3f8c', 7, 'dot']] } },
-  { id: 'wrap', t: 'Rührei-Spinat-Wrap', tags: ['frueh'], time: 10, base: 1, kcal: 490, p: 30, c: 32, f: 24,
-    ing: [[3, 'Stk', 'Eier'], [1, 'Stk', 'Vollkorn-Wrap'], [30, 'g', 'Babyspinat'], [30, 'g', 'Feta'], [1, 'Stk', 'Tomate'], [null, '', 'Pfeffer']],
-    steps: ['Eier verquirlen und pfeffern.', 'Spinat in der Pfanne kurz zusammenfallen lassen, Eier dazu und langsam stocken lassen.', 'Wrap kurz in der Pfanne erwärmen.', 'Rührei, Tomatenwürfel und Feta darauf, einrollen.'],
-    tip: 'Eier enthalten alle essenziellen Aminosäuren. Ideal nach einem Morgentraining.',
-    art: { bg: '#fdf1c6', pasta: 'blobs', pc: '#f7d24f', sauce: '#e7c88f', top: [['#2f7a36', 9, 'leaf'], ['#d8332a', 6, 'chunk'], ['#ffffff', 6, 'cube']] } },
-  { id: 'shake', t: 'Recovery-Shake Banane und Kakao', tags: ['post', 'frueh'], time: 5, base: 1, kcal: 450, p: 31, c: 62, f: 7,
-    ing: [[300, 'ml', 'Milch (1,5 %)'], [150, 'g', 'Skyr'], [1, 'Stk', 'Banane'], [30, 'g', 'Haferflocken'], [1, 'TL', 'Kakao']],
-    steps: ['Alles in den Mixer geben.', '30 Sekunden mixen, fertig.'],
-    tip: 'Direkt nach dem Training: Eiweiß für die Muskeln, Kohlenhydrate für die leeren Speicher.',
-    art: { bg: '#efe2d6', pasta: 'foam', pc: '#a0714f', sauce: '#c9a27f', top: [['#6b4329', 24, 'grate']] } },
-  { id: 'ofen', t: 'Ofen-Lachs mit Süßkartoffeln und Joghurt-Dip', tags: ['post'], time: 35, base: 2, kcal: 630, p: 41, c: 58, f: 24,
-    ing: [[250, 'g', 'Lachsfilet'], [500, 'g', 'Süßkartoffeln'], [300, 'g', 'Brokkoli'], [1, 'EL', 'Olivenöl'], [150, 'g', 'griechischer Joghurt (2 %)'], [1, 'Stk', 'Zitrone'], [1, 'Zehe', 'Knoblauch'], [1, 'TL', 'Paprikapulver']],
-    steps: ['Ofen auf 200 °C vorheizen. Süßkartoffeln würfeln, mit Öl und Paprika aufs Blech.', '20 Minuten backen.', 'Brokkoli und Lachs dazulegen, Lachs mit Zitrone und Salz würzen, weitere 12 Minuten backen.', 'Joghurt mit Knoblauch, Zitronensaft und Salz verrühren und dazu servieren.'],
-    tip: 'Ein Blech, wenig Arbeit. Süßkartoffeln füllen die Speicher, Lachs liefert Omega-3.',
-    art: { bg: '#fde2cf', pasta: 'cube', pc: '#ec8a3d', sauce: '#f6efe2', top: [['#f08b68', 1, 'fillet'], ['#3c8a3a', 5, 'flor'], ['#ffffff', 1, 'dip']] } }
+/* Zutaten: Rohwerte pro 100 g (BLS/USDA-Mittelwerte) und geschätzter Preis pro kg bzw. Liter bei Discounter-Eigenmarken, Stand Dezember 2026.
+   key|Name|kcal|Eiweiß|KH|Fett|Ballaststoffe|€/kg|Einheit|Stückgewicht:Stückname|Regal|Ernährung (m Fleisch/Fisch, v vegetarisch, g vegan)|Farbe|Form */
+const ING_ROWS = [
+  'hafer|Haferflocken|372|13.5|58.7|7|10|1.2|g|500:Packung|t|g|#e2cfa3|grate',
+  'quark|Magerquark|67|12|4|0.3|0|2|g|500:Becher|k|v|#ffffff|blob', 'skyr|Skyr|63|11|4|0.2|0|2.6|g|450:Becher|k|v|#fbfbf7|blob',
+  'joghurt|Naturjoghurt 1,5 %|47|3.5|4.7|1.5|0|1.6|g|500:Becher|k|v|#fbfbf7|blob', 'griech|Griechischer Joghurt 2 %|72|9|4|2|0|3.6|g|500:Becher|k|v|#fbfbf7|blob',
+  'huette|Körniger Frischkäse|98|12|2.6|4.3|0|3.8|g|200:Becher|k|v|#ffffff|dot', 'frisch|Frischkäse light|120|8|5|7.5|0|4.6|g|200:Packung|k|v|#fdfbf3|blob',
+  'milch|Milch 1,5 %|47|3.4|4.8|1.5|0|1|ml|1000:Liter|k|v|#ffffff|', 'soja|Sojadrink ungesüßt|33|3.3|0.4|1.9|0.5|1.3|ml|1000:Liter|k|g|#f4ecd6|',
+  'ei|Eier|143|12.6|0.7|9.5|0|3.5|g|60:Stk|k|v|#f7d24f|blob', 'feta|Feta|262|15|1|21|0|7|g|200:Packung|k|v|#ffffff|cube',
+  'mozz|Mozzarella light|165|19|1|9|0|5.5|g|125:Kugel|k|v|#ffffff|blob', 'gouda|Gouda gerieben|360|25|0|28|0|7.5|g|200:Beutel|k|v|#f2c14e|grate',
+  'parm|Parmesan|392|33|0|29|0|16|g||k|v|#fff6dc|grate', 'butter|Butter|741|0.7|0.6|83|0|4|g|250:Stück|k|v|#f6dd8a|dot',
+  'haehn|Hähnchenbrust|110|23|0|1.5|0|9.5|g||f|m|#f3e6c4|chunk', 'pute|Putenbrust|107|24|0|1|0|10.5|g||f|m|#f0dfc0|chunk',
+  'rind|Rinderhack mager (5 %)|125|21|0|5|0|11|g|500:Packung|f|m|#8c4a2f|chunk', 'rinds|Rinderhüfte|120|22|0|3.5|0|22|g||f|m|#8c4a2f|chunk',
+  'lachs|Lachsfilet|208|20|0|13.6|0|15|g||f|m|#f08b68|chunk', 'fisch|Seelachsfilet (TK)|76|17|0|0.9|0|9|g|400:Packung|z|m|#f4efe2|chunk',
+  'thun|Thunfisch naturell, abgetropft|116|26|0|1|0|8.6|g|150:Dose|d|m|#d9c4a0|chunk', 'schinken|Kochschinken|110|19|1|3.5|0|10|g||k|m|#f2a5a0|chunk',
+  'garnele|Garnelen (TK)|70|16|0.5|0.8|0|17|g||z|m|#f2865f|shrimp', 'tofu|Tofu natur|130|14|1.5|7.5|1|6|g|200:Packung|k|g|#f4ecd6|cube',
+  'linsenr|Rote Linsen (trocken)|340|24|50|1.5|11|2.8|g|500:Packung|t|g|#d0773a|dot', 'linsenb|Tellerlinsen (trocken)|330|24|48|1.5|15|2.6|g|500:Packung|t|g|#7a5a3a|dot',
+  'kicher|Kichererbsen (Dose, abgetropft)|135|7.5|17|2.5|6|2.6|g|265:Dose|d|g|#e6c98d|bean', 'kidney|Kidneybohnen (Dose, abgetropft)|105|7.5|14|0.6|6.5|2.6|g|250:Dose|d|g|#8b2c2c|bean',
+  'wbohne|Weiße Bohnen (Dose, abgetropft)|100|7|13|0.5|6|2.6|g|250:Dose|d|g|#f4efe2|bean',
+  'reis|Reis|350|7|78|0.6|1.3|1.4|g|1000:Packung|t|g|#f4efe2|', 'vkreis|Vollkornreis|350|7.5|74|2.5|3.5|2.2|g|1000:Packung|t|g|#e3d3b0|',
+  'nudel|Nudeln|355|12.5|71|1.5|3|1.3|g|500:Packung|t|g|#e8bb62|', 'vknudel|Vollkornnudeln|340|13|64|2.5|8|1.8|g|500:Packung|t|g|#c99a52|',
+  'cous|Couscous|360|12|72|1.5|5|2|g|500:Packung|t|g|#e9c97a|', 'kart|Kartoffeln|75|2|16|0.1|1.6|0.9|g|2500:Netz|o|g|#e8c26a|cube',
+  'suess|Süßkartoffeln|86|1.6|20|0.1|3|2.5|g|300:Stk|o|g|#ec8a3d|cube', 'vkbrot|Vollkornbrot|220|7.5|39|1.5|8|2.8|g|50:Scheibe|b|g|#8a5a2b|cube',
+  'wrap|Tortilla-Wraps|300|8|50|7|3|3.2|g|62:Stk|b|g|#e8c98a|blob', 'banane|Banane|93|1.1|20|0.2|2|1.6|g|120:Stk|o|g|#f3e08a|dot',
+  'apfel|Apfel|54|0.3|12|0.1|2.3|2.2|g|150:Stk|o|g|#e6d38a|chunk', 'beeren|Beerenmischung (TK)|45|1|7|0.4|4.5|4.5|g|750:Beutel|z|g|#5a2d82|dot',
+  'gemuese|Gemüsemischung (TK)|40|2.4|5|0.4|3|2.4|g|750:Beutel|z|g|#6aa84f|chunk', 'brok|Brokkoli (TK)|30|3|2.5|0.3|3|2.6|g|450:Beutel|z|g|#3c8a3a|flor',
+  'spinat|Blattspinat (TK)|20|2.5|0.6|0.3|2|2.6|g|450:Packung|z|g|#2f7a36|leaf', 'bspinat|Babyspinat|23|2.9|0.6|0.4|2.2|10|g|125:Beutel|o|g|#2f7a36|leaf',
+  'erbsen|Erbsen (TK)|75|5.5|10|0.5|5|2.4|g|750:Beutel|z|g|#5aa33f|dot', 'mais|Mais (Dose, abgetropft)|85|2.9|15|1.2|3|3|g|285:Dose|d|g|#f2c230|dot',
+  'paprika|Paprika|31|1|5|0.3|2|4|g|160:Stk|o|g|#d8332a|chunk', 'zwiebel|Zwiebeln|30|1.2|5|0.1|1.8|1.2|g|80:Stk|o|g|#e9d7e8|',
+  'knobi|Knoblauch|140|6|28|0.1|2|8|g|4:Zehe|o|g|#f4efe2|', 'karotte|Karotten|36|0.9|6.7|0.2|3|1.2|g|80:Stk|o|g|#ef8d3b|chunk',
+  'sellerie|Staudensellerie|16|0.7|2.2|0.2|1.6|3|g|50:Stange|o|g|#9cc46a|chunk', 'tomate|Tomaten|18|0.9|2.6|0.2|1.2|3|g|100:Stk|o|g|#d8332a|chunk',
+  'ctomate|Kirschtomaten|22|1|3|0.2|1.5|6|g|250:Schale|o|g|#d8332a|dot', 'gurke|Gurke|14|0.6|2|0.1|0.5|2.5|g|400:Stk|o|g|#7fb35a|chunk',
+  'zucchini|Zucchini|17|1.3|2.2|0.4|1|2.5|g|250:Stk|o|g|#6aa84f|chunk', 'pilze|Champignons|22|3|0.6|0.3|2|5|g|250:Schale|o|g|#c9a27f|chunk',
+  'salat|Blattsalat|15|1.3|1.5|0.2|1.5|5|g||o|g|#7cae5a|leaf', 'fzwiebel|Frühlingszwiebeln|30|1.8|5|0.2|2|6|g|100:Bund|o|g|#7cae5a|dot',
+  'avocado|Avocado|160|2|1.9|15|6.7|6|g|150:Stk|o|g|#8fbf4f|chunk', 'zitrone|Zitrone|35|0.7|3|0.6|0|3|g|100:Stk|o|g|#f2d64a|',
+  'ingwer|Ingwer|80|1.8|16|0.8|2|8|g||o|g|#e6c98d|', 'passata|Passierte Tomaten|30|1.4|5|0.2|1.2|1.2|g|500:Packung|d|g|#c4452f|',
+  'tomdose|Gehackte Tomaten (Dose)|22|1.1|3.5|0.2|1|1.4|g|400:Dose|d|g|#c4452f|', 'tmark|Tomatenmark|82|4.5|13|0.5|3|4|g||d|g|#b8402b|',
+  'kokos|Kokosmilch light|75|0.7|2.5|7|0|4.5|ml|400:Dose|d|g|#f6f0e2|', 'bruehe|Gemüsebrühe (zubereitet)|5|0.2|0.5|0.3|0|0.4|ml||t|g|#e8d39a|',
+  'raps|Rapsöl|884|0|0|100|0|2.5|ml||t|g||', 'oliv|Olivenöl|884|0|0|100|0|8|ml||t|g||', 'sojas|Sojasauce|60|8|5|0|0.8|5|ml||t|g||',
+  'oliven|Schwarze Oliven|145|1|0.5|15|3|8|g||d|g|#2b2b2b|dot', 'pnut|Erdnussmus|600|25|13|50|7|5.5|g|340:Glas|t|g|#b8834a|dot',
+  'honig|Honig|304|0.3|82|0|0|8|g||t|v||', 'chia|Chiasamen|490|17|8|31|34|10|g||t|g|#3a3a3a|dot', 'nuss|Walnüsse|650|15|7|65|6|12.5|g|200:Beutel|t|g|#a7774a|chunk',
+  'kerne|Sonnenblumenkerne|580|21|12|49|9|5|g||t|g|#c9b08a|dot', 'kakao|Kakaopulver|380|20|12|22|28|9|g||t|g|#6b4329|grate',
+  'whey|Proteinpulver (Whey)|380|75|8|6|0|25|g||t|v||'
 ];
+const ING = {};
+ING_ROWS.forEach(r => { const p = r.split('|'), pc = p[9] ? p[9].split(':') : null; ING[p[0]] = { k: p[0], n: p[1], v: p.slice(2, 7).map(Number), pr: +p[7], u: p[8], pc: pc ? +pc[0] : 0, pcn: pc ? pc[1] : '', cat: p[10], diet: p[11], col: p[12], sh: p[13] }; });
+const SHOPCAT = { o: 'Obst und Gemüse', k: 'Kühlregal', f: 'Fleisch und Fisch', z: 'Tiefkühl', t: 'Trockenware', d: 'Dosen und Gläser', b: 'Brot', s: 'Sonstiges' };
+const PRICEF = { d: [1, 'Discounter'], s: [1.3, 'Supermarkt'], b: [1.9, 'Bio'] };
+const PRICE_DATE = 'Dezember 2026';
+/* Rezept: id, Titel, Kategorie, Portionen, Gesamtzeit, aktive Zeit, Zutaten "key Gramm, …", Gewürze, Schritte, Extras
+   Extras: d Beschreibung, tip Tipp, mp [Tage im Kühlschrank, einfrierbar, kalt essbar], st eigener Lagerhinweis, tags, art (Zeichnung) */
+const RX = [];
+const R = (id, t, cat, n, time, act, ing, sp, steps, x) => RX.push(Object.assign({ id, t, cat, base: n, time, act, ingS: ing, sp, steps }, x || {}));
+/* — bestehende Rezepte, jetzt aus echten Zutatenmengen berechnet — */
+R('chick', 'Zitronen-Hähnchen-Pasta mit Brokkoli', 'mittag', 2, 25, 20, 'vknudel 200, haehn 300, brok 300, knobi 8, oliv 10, parm 30, zitrone 60', 'Chiliflocken, Salz, Pfeffer',
+  ['Nudelwasser aufsetzen und gut salzen. Hähnchen in Streifen schneiden, salzen und pfeffern.', 'Penne kochen. 4 Minuten vor Ende den Brokkoli mit ins Wasser geben.', 'Hähnchen im Öl 5 bis 6 Minuten goldbraun braten, Knoblauch und Chili 1 Minute mitbraten.', 'Eine Tasse Nudelwasser abnehmen, Pasta und Brokkoli abgießen und in die Pfanne geben.', 'Zitronenabrieb, 2 EL Zitronensaft, Parmesan und etwas Nudelwasser unterrühren, bis die Soße cremig ist.'],
+  { d: 'Frisch, sättigend und in 25 Minuten fertig.', tip: 'Das stärkehaltige Nudelwasser macht die Soße cremig, ganz ohne Sahne.', tags: ['post'], mp: [3, 0, 1],
+    art: { bg: '#e7f0d8', pasta: 'penne', pc: '#d8a657', sauce: '#efe2b8', top: [['#3c8a3a', 7, 'flor'], ['#f3e6c4', 9, 'chunk'], ['#fff6dc', 26, 'grate']] } });
+R('bolo', 'Linsen-Bolognese', 'mittag', 3, 40, 15, 'nudel 250, rind 250, linsenr 80, zwiebel 80, karotte 80, knobi 8, tmark 15, passata 500, oliv 10', 'Oregano, Basilikum, Salz, Pfeffer',
+  ['Zwiebel, Karotte und Knoblauch fein würfeln.', 'Hack im Öl krümelig braten, Gemüse dazugeben und 3 Minuten mitbraten.', 'Tomatenmark kurz anrösten, dann Tomaten, Linsen, Oregano und 250 ml Wasser dazu.', '20 Minuten leise köcheln lassen, bis die Linsen weich sind. Abschmecken.', 'Spaghetti al dente kochen und mit der Soße und frischem Basilikum servieren.'],
+  { d: 'Klassische Bolognese, mit Linsen gestreckt: mehr Ballaststoffe, weniger Kosten.', tip: 'Die Linsen machen die Soße sämig und strecken das Fleisch.', mp: [4, 1, 0],
+    art: { bg: '#f6dccf', pasta: 'spag', pc: '#e6b85c', sauce: '#b8402b', top: [['#8c2a1c', 18, 'chunk'], ['#3f8c3f', 4, 'leaf'], ['#fff6dc', 20, 'grate']] } });
+R('salmon', 'Lachs-Spinat-Pasta mit Zitrone', 'abend', 2, 20, 20, 'nudel 180, lachs 250, bspinat 200, frisch 100, knobi 4, zitrone 60', 'Dill, Salz, Pfeffer',
+  ['Tagliatelle kochen. Lachs in Würfel schneiden, salzen.', 'Lachs in einer beschichteten Pfanne 3 Minuten anbraten, herausnehmen.', 'Knoblauch kurz anschwitzen, Frischkäse mit 100 ml Nudelwasser glatt rühren.', 'Spinat darin zusammenfallen lassen, Zitronenabrieb und Saft dazu.', 'Pasta und Lachs unterheben, mit Dill und Pfeffer servieren.'],
+  { d: 'Cremig ohne Sahne, mit Omega-3 aus dem Lachs.', tip: 'Lachs liefert Omega-3-Fettsäuren, die Entzündungsprozesse dämpfen können.',
+    art: { bg: '#fde3d6', pasta: 'spag', pc: '#ecc36e', sauce: '#f2e6c9', top: [['#f08b68', 10, 'chunk'], ['#2f7a36', 10, 'leaf'], ['#7cae5a', 6, 'dot']] } });
+R('tuna', '15-Minuten-Thunfisch-Nudeln', 'mittag', 2, 15, 15, 'nudel 180, thun 300, tomdose 400, oliven 30, knobi 8, oliv 10', 'Kapern, Petersilie, Salz, Pfeffer',
+  ['Nudeln kochen.', 'Knoblauch im Öl anschwitzen, Tomaten, Kapern und Oliven dazu und 8 Minuten köcheln.', 'Thunfisch grob zerzupft unterheben, nur noch erwärmen.', 'Pasta mit etwas Nudelwasser in die Soße geben, Petersilie darüber.'],
+  { d: 'Aus dem Vorratsschrank, schnell und sehr eiweißreich.', tip: 'Thunfisch aus der Dose ist eine der günstigsten Eiweißquellen.', mp: [3, 0, 1],
+    art: { bg: '#f8e0d6', pasta: 'spag', pc: '#e8bb62', sauce: '#c4452f', top: [['#d9c4a0', 12, 'chunk'], ['#2b2b2b', 7, 'dot'], ['#3f8c3f', 8, 'leaf']] } });
+R('fagioli', 'Pasta e Fagioli', 'mittag', 3, 35, 15, 'nudel 200, wbohne 250, zwiebel 80, karotte 160, sellerie 100, knobi 8, tomdose 400, bruehe 800, oliv 10, parm 40', 'Rosmarin, Salz, Pfeffer',
+  ['Zwiebel, Karotten und Sellerie klein würfeln und im Öl 5 Minuten anschwitzen.', 'Knoblauch und Rosmarin kurz mitgaren, Tomaten und Brühe dazu.', 'Bohnen abspülen und dazugeben, die Hälfte davon vorher grob zerdrücken.', 'Nudeln direkt im Topf 10 Minuten mitgaren, bei Bedarf Wasser nachgießen.', 'Mit Parmesan und einem Faden Olivenöl servieren.'],
+  { d: 'Italienischer Bohnen-Nudel-Eintopf, wärmt und macht lange satt.', tip: 'Schmeckt am zweiten Tag noch besser.', mp: [4, 1, 0],
+    art: { bg: '#f7e4cf', pasta: 'mac', pc: '#efc76c', sauce: '#d4733c', top: [['#f4efe2', 14, 'bean'], ['#ef8d3b', 10, 'chunk'], ['#fff6dc', 18, 'grate']] } });
+R('mac', 'Protein-Mac-and-Cheese', 'abend', 2, 25, 20, 'nudel 160, brok 200, huette 200, gouda 60, milch 150', 'Senf, Paprikapulver, Muskat, Salz, Pfeffer',
+  ['Makkaroni kochen, 4 Minuten vor Ende den Brokkoli dazugeben.', 'Körnigen Frischkäse, Milch und 1 TL Senf glatt pürieren.', 'Die Creme im Topf sanft erwärmen und den Käse darin schmelzen. Nicht kochen lassen.', 'Mit Muskat, Salz und Pfeffer abschmecken, Pasta und Brokkoli unterrühren.', 'Mit Paprikapulver bestäuben.'],
+  { d: 'Cremig wie das Original, aber mit doppelt so viel Eiweiß.', tip: 'Der pürierte Frischkäse ersetzt die Sahne.', mp: [3, 0, 0],
+    art: { bg: '#fdf0c8', pasta: 'mac', pc: '#f2c14e', sauce: '#f6d978', top: [['#3c8a3a', 6, 'flor'], ['#d2622d', 22, 'grate']] } });
+R('pesto', 'Erbsen-Pesto-Pasta mit Hähnchen', 'mittag', 2, 25, 20, 'nudel 180, erbsen 200, haehn 200, parm 30, kerne 20, oliv 10, knobi 4, zitrone 30', 'Basilikum, Salz, Pfeffer',
+  ['Kerne ohne Fett rösten. Nudeln kochen, 3 Minuten vor Ende die Erbsen dazugeben.', 'Hähnchen in Streifen braten.', 'Zwei Drittel der Erbsen mit Basilikum, Parmesan, Kernen, Knoblauch, Öl, Zitronensaft und 4 EL Nudelwasser pürieren.', 'Pasta, restliche Erbsen, Pesto und Hähnchen mischen.'],
+  { d: 'Grünes Pesto aus TK-Erbsen: günstig, süßlich und eiweißreich.', tip: 'Vegetarisch: das Hähnchen durch eine Dose weiße Bohnen ersetzen.', mp: [3, 0, 1],
+    art: { bg: '#e2f0d6', pasta: 'fusilli', pc: '#e3b75e', sauce: '#86b85e', top: [['#5aa33f', 16, 'dot'], ['#f3e6c4', 7, 'chunk'], ['#2f7a36', 5, 'leaf']] } });
+R('shrimp', 'Garnelen-Zucchini-Linguine', 'abend', 2, 20, 20, 'nudel 180, garnele 250, zucchini 500, ctomate 200, knobi 8, oliv 10, zitrone 60', 'Chiliflocken, Petersilie, Salz',
+  ['Linguine kochen. Zucchini in Halbmonde schneiden, Tomaten halbieren.', 'Zucchini im Öl 4 Minuten scharf anbraten.', 'Garnelen, Knoblauch und Chili dazu, 2 bis 3 Minuten braten, bis sie rosa sind.', 'Tomaten kurz mitschwenken, Pasta mit etwas Nudelwasser dazu.', 'Mit Zitronensaft und Petersilie abschmecken.'],
+  { d: 'Leicht, schnell und viel Gemüse.', tip: 'Garnelen nicht zu lange braten, sonst werden sie zäh.',
+    art: { bg: '#fde4d4', pasta: 'spag', pc: '#ecc36e', sauce: '#f1dcab', top: [['#f2865f', 8, 'shrimp'], ['#6aa84f', 9, 'chunk'], ['#d8332a', 6, 'dot']] } });
+R('asia', 'Sesam-Nudelpfanne mit Rind', 'abend', 2, 25, 25, 'vknudel 160, rinds 250, paprika 160, gemuese 150, karotte 80, sojas 45, raps 10, ingwer 10, knobi 8, fzwiebel 30, zitrone 40', 'Sesam',
+  ['Nudeln kochen. Rind in dünne Streifen, Gemüse in feine Streifen schneiden.', 'Rind im heißen Öl 2 Minuten scharf anbraten, herausnehmen.', 'Gemüse, Ingwer und Knoblauch 3 Minuten unter Rühren braten.', 'Nudeln, Rind, Sojasauce und Limetten- oder Zitronensaft dazu und durchschwenken.', 'Mit Frühlingszwiebeln und Sesam bestreuen.'],
+  { d: 'Wok-Gericht mit magerem Rind und knackigem Gemüse.', tip: 'Rind liefert Eisen und Zink für Ausdauer und Regeneration.',
+    art: { bg: '#f3e1cc', pasta: 'spag', pc: '#c99a52', sauce: '#8f4f25', top: [['#d8332a', 8, 'chunk'], ['#4f9a3a', 9, 'chunk'], ['#6b3a1d', 8, 'chunk'], ['#fff3d6', 20, 'grate']] } });
+R('salad', 'Meal-Prep-Nudelsalat mit Hähnchen und Feta', 'mittag', 4, 30, 25, 'nudel 300, haehn 400, feta 150, gurke 400, ctomate 250, paprika 160, zwiebel 80, oliv 30, zitrone 60', 'Senf, Oregano, Salz, Pfeffer',
+  ['Nudeln kochen, kalt abschrecken.', 'Hähnchen würzen, braten und in Würfel schneiden.', 'Gurke, Tomaten, Paprika und Zwiebel klein schneiden.', 'Öl, Zitronensaft, 1 TL Senf, Oregano, Salz und Pfeffer zu einem Dressing verrühren.', 'Alles mischen, Feta darüberbröseln und in 4 Dosen füllen.'],
+  { d: 'Kalt essbar, perfekt für Halle, Schule oder Arbeit.', tip: 'Das Dressing erst am Morgen dazugeben, dann bleibt das Gemüse knackig.', mp: [4, 0, 1],
+    art: { bg: '#e4efe0', pasta: 'fusilli', pc: '#eac46c', sauce: '#f5edd6', top: [['#d8332a', 8, 'dot'], ['#7fb35a', 8, 'chunk'], ['#ffffff', 8, 'cube'], ['#f3e6c4', 6, 'chunk']] } });
+R('onepot', 'One-Pot-Tomatenpasta mit Hähnchen', 'abend', 2, 25, 15, 'nudel 180, haehn 250, tomdose 400, bruehe 400, zwiebel 80, knobi 8, bspinat 100, mozz 125, oliv 10', 'Oregano, Salz, Pfeffer',
+  ['Hähnchen würfeln und im Öl im großen Topf anbraten.', 'Zwiebel und Knoblauch dazu, kurz mitbraten.', 'Tomaten, Brühe, Oregano und die rohen Nudeln dazugeben.', '12 bis 14 Minuten offen köcheln, oft umrühren, bis die Pasta al dente ist.', 'Spinat unterheben, Mozzarella darüberzupfen und 2 Minuten mit Deckel schmelzen lassen.'],
+  { d: 'Ein Topf, kaum Abwasch.', tip: 'Die Stärke der Nudeln bindet die Soße.', mp: [3, 0, 0],
+    art: { bg: '#f8ddd3', pasta: 'penne', pc: '#e6b55a', sauce: '#c8462f', top: [['#ffffff', 6, 'blob'], ['#2f7a36', 10, 'leaf'], ['#f3e6c4', 6, 'chunk']] } });
+R('pre', 'Pre-Game-Spaghetti Pomodoro', 'mittag', 1, 20, 15, 'nudel 120, haehn 100, passata 200, oliv 5, knobi 4, parm 10', 'Basilikum, Salz',
+  ['Spaghetti kochen.', 'Hähnchen in dünne Streifen schneiden und im Öl braten.', 'Knoblauch kurz mitbraten, Tomaten dazu und 5 Minuten köcheln.', 'Mit Pasta, Basilikum und wenig Parmesan servieren.'],
+  { d: 'Viele Kohlenhydrate, wenig Fett: ideal 2 bis 3 Stunden vor Training oder Spiel.', tip: 'Wenig Fett und Ballaststoffe, damit der Magen leer ist, wenn du springst.', tags: ['pre'],
+    art: { bg: '#fbe0d4', pasta: 'spag', pc: '#f0c66e', sauce: '#d24a32', top: [['#2f7a36', 5, 'leaf'], ['#f3e6c4', 5, 'chunk'], ['#fff6dc', 14, 'grate']] } });
+R('oats', 'Skyr-Overnight-Oats mit Beeren', 'frueh', 1, 5, 5, 'hafer 60, skyr 150, milch 100, beeren 100, chia 12, honig 7', '',
+  ['Haferflocken, Skyr, Milch, Chia und Honig verrühren.', 'Gefrorene Beeren darauf geben.', 'Über Nacht in den Kühlschrank stellen. Morgens umrühren und essen.'],
+  { d: 'Frühstück in 30 Sekunden, am Abend vorbereitet.', tip: 'Gleich für 3 Tage in Gläser füllen.', mp: [3, 0, 1],
+    art: { bg: '#ece0f3', pasta: 'grain', pc: '#e9d8b4', sauce: '#f4ecdc', top: [['#5a2d82', 10, 'dot'], ['#c2273a', 8, 'dot'], ['#2d3f8c', 7, 'dot']] } });
+R('wrap', 'Rührei-Spinat-Wrap', 'frueh', 1, 10, 10, 'ei 180, wrap 62, bspinat 30, feta 30, tomate 100', 'Pfeffer',
+  ['Eier verquirlen und pfeffern.', 'Spinat in der Pfanne kurz zusammenfallen lassen, Eier dazu und langsam stocken lassen.', 'Wrap kurz in der Pfanne erwärmen.', 'Rührei, Tomatenwürfel und Feta darauf, einrollen.'],
+  { d: 'Warmes Frühstück zum Mitnehmen.', tip: 'Eier enthalten alle essenziellen Aminosäuren.',
+    art: { bg: '#fdf1c6', pasta: 'blobs', pc: '#f7d24f', sauce: '#e7c88f', top: [['#2f7a36', 9, 'leaf'], ['#d8332a', 6, 'chunk'], ['#ffffff', 6, 'cube']] } });
+R('shake', 'Recovery-Shake Banane und Kakao', 'snack', 1, 5, 5, 'milch 300, skyr 150, banane 120, hafer 30, kakao 5', '',
+  ['Alles in den Mixer geben.', '30 Sekunden mixen, fertig.'],
+  { d: 'Direkt nach dem Training: Eiweiß und Kohlenhydrate zum Trinken.', tip: 'Gekühlt hält er sich bis zum nächsten Tag.', tags: ['post'], mp: [1, 0, 1],
+    art: { bg: '#efe2d6', pasta: 'foam', pc: '#a0714f', sauce: '#c9a27f', top: [['#6b4329', 24, 'grate']] } });
+R('ofen', 'Ofen-Lachs mit Süßkartoffeln und Joghurt-Dip', 'abend', 2, 35, 10, 'lachs 250, suess 500, brok 300, oliv 10, griech 150, zitrone 40, knobi 4', 'Paprikapulver, Salz',
+  ['Ofen auf 200 °C vorheizen. Süßkartoffeln würfeln, mit Öl und Paprika aufs Blech.', '20 Minuten backen.', 'Brokkoli und Lachs dazulegen, Lachs mit Zitrone und Salz würzen, weitere 12 Minuten backen.', 'Joghurt mit Knoblauch, Zitronensaft und Salz verrühren und dazu servieren.'],
+  { d: 'Ein Blech, wenig Arbeit.', tip: 'Süßkartoffeln füllen die Speicher, Lachs liefert Omega-3.', tags: ['post'], mp: [2, 0, 0],
+    art: { bg: '#fde2cf', pasta: 'cube', pc: '#ec8a3d', sauce: '#f6efe2', top: [['#f08b68', 1, 'fillet'], ['#3c8a3a', 5, 'flor'], ['#ffffff', 1, 'dip']] } });
+/* — Frühstück — */
+R('porridge', 'Protein-Porridge mit Banane', 'frueh', 1, 8, 8, 'hafer 70, milch 250, quark 100, banane 60', 'Zimt, Prise Salz',
+  ['Haferflocken mit Milch und einer Prise Salz aufkochen und 4 Minuten unter Rühren köcheln.', 'Vom Herd nehmen und den Quark unterrühren, so bleibt er cremig.', 'Banane in Scheiben darauf, mit Zimt bestreuen.'],
+  { d: 'Warm, cremig und mit über 30 g Eiweiß.', tip: 'Für 3 Tage vorkochen und mit etwas Milch aufwärmen.', mp: [3, 0, 0] });
+R('ooats', 'Apfel-Zimt-Overnight-Oats', 'frueh', 1, 5, 5, 'hafer 60, joghurt 150, milch 100, apfel 100, chia 10', 'Zimt',
+  ['Haferflocken, Joghurt, Milch, Chia und Zimt verrühren.', 'Apfel reiben und unterheben.', 'Über Nacht kalt stellen.'],
+  { d: 'Wie Apfelkuchen zum Frühstück, nur ohne Backen.', mp: [3, 0, 1] });
+R('skyrb', 'Skyr-Bowl mit Beeren und Hafer', 'frueh', 1, 5, 5, 'skyr 250, beeren 100, hafer 30, nuss 10, honig 7', '',
+  ['Skyr in eine Schale geben.', 'Beeren (aufgetaut oder gefroren), Haferflocken und gehackte Walnüsse darauf.', 'Mit Honig beträufeln.'],
+  { d: 'Fünf Minuten, fast 35 g Eiweiß.', mp: [2, 0, 1], st: 'Hafer und Nüsse erst kurz vor dem Essen darüber, sonst werden sie weich.' });
+R('quarkb', 'Magerquark-Bowl Banane und Erdnuss', 'frueh', 1, 5, 5, 'quark 250, milch 50, banane 120, pnut 15, kakao 5', '',
+  ['Quark mit Milch und Kakao cremig rühren.', 'Banane in Scheiben darauf.', 'Erdnussmus darüber träufeln.'],
+  { d: 'Schmeckt wie Dessert, liefert 35 g Eiweiß.', mp: [2, 0, 1], st: 'Banane erst frisch dazu, sie wird sonst braun.' });
+R('ppanc', 'Protein-Pancakes mit Quark', 'frueh', 2, 20, 20, 'quark 250, ei 120, hafer 60, milch 50, beeren 100, raps 5', 'Backpulver, Vanille',
+  ['Quark, Eier, Haferflocken, Milch, 1 TL Backpulver und Vanille glatt pürieren. 5 Minuten quellen lassen.', 'Eine beschichtete Pfanne mit wenig Öl auspinseln.', 'Kleine Pancakes bei mittlerer Hitze je 2 Minuten pro Seite backen.', 'Mit den aufgetauten Beeren servieren.'],
+  { d: 'Fluffig, sättigend und ohne Mehl.', mp: [2, 1, 1], st: 'Abgekühlt zwischen Backpapier in einer Dose lagern. Im Toaster oder in der Pfanne aufwärmen.' });
+R('bpanc', 'Bananen-Hafer-Pancakes', 'frueh', 2, 20, 20, 'banane 240, ei 180, hafer 80, skyr 150, raps 5', 'Zimt, Backpulver',
+  ['Bananen zerdrücken, mit Eiern, Haferflocken, Zimt und 1 TL Backpulver verrühren.', 'In wenig Öl kleine Pancakes ausbacken, je 2 Minuten pro Seite.', 'Mit einem Klecks Skyr servieren.'],
+  { d: 'Nur drei Hauptzutaten, natürlich süß.', mp: [2, 1, 1], st: 'Zwischen Backpapier lagern, kurz in der Pfanne aufwärmen.' });
+R('ruehr', 'Rührei mit Vollkornbrot', 'frueh', 1, 10, 10, 'ei 180, milch 30, vkbrot 100, ctomate 100, fzwiebel 15, butter 5', 'Salz, Pfeffer',
+  ['Eier mit Milch, Salz und Pfeffer verquirlen.', 'In der Butter bei kleiner Hitze langsam stocken lassen, dabei schieben statt rühren.', 'Mit Brot, Tomaten und Frühlingszwiebeln servieren.'],
+  { d: 'Der Klassiker, cremig gegart.' });
+R('fwrap', 'Frühstücks-Wraps mit Ei und Bohnen', 'frueh', 2, 15, 15, 'wrap 124, ei 240, kidney 125, gouda 40, paprika 80, raps 5', 'Paprikapulver, Salz',
+  ['Paprika klein würfeln und im Öl 2 Minuten braten.', 'Eier verquirlen, mit Bohnen dazugeben und stocken lassen. Würzen.', 'Wraps erwärmen, Füllung und Käse darauf, fest einrollen.'],
+  { d: 'Herzhaftes Frühstück zum Mitnehmen.', mp: [3, 1, 0], st: 'Einzeln in Folie wickeln. Gefroren bis 2 Monate, in der Pfanne oder Mikrowelle aufwärmen.' });
+R('emuff', 'Eier-Muffins mit Gemüse', 'frueh', 3, 30, 10, 'ei 480, huette 150, paprika 160, bspinat 60, zwiebel 40, gouda 40', 'Salz, Pfeffer, Paprikapulver',
+  ['Ofen auf 180 °C vorheizen, ein Muffinblech (12 Mulden) einfetten oder Papierförmchen nutzen.', 'Paprika, Zwiebel und Spinat klein schneiden und auf die Mulden verteilen.', 'Eier mit Frischkäse und Gewürzen verquirlen und darüber gießen. Käse darauf.', '20 Minuten backen, bis die Mitte fest ist.'],
+  { d: '12 Muffins, 4 pro Portion. Kalt oder warm.', mp: [4, 1, 1] });
+R('baked', 'Baked Oats mit Beeren', 'frueh', 2, 30, 5, 'hafer 100, banane 120, ei 60, skyr 200, milch 100, beeren 100', 'Backpulver, Zimt',
+  ['Ofen auf 180 °C vorheizen.', 'Banane zerdrücken, mit Hafer, Ei, Skyr, Milch, 1 TL Backpulver und Zimt verrühren.', 'In eine kleine Auflaufform geben, Beeren darauf drücken.', '25 Minuten backen, bis die Oberfläche goldbraun ist.'],
+  { d: 'Wie Kuchen, aber Frühstück.', mp: [3, 1, 1] });
+R('burrito', 'Frühstücks-Burritos', 'frueh', 4, 30, 20, 'wrap 248, ei 360, kart 300, kidney 250, gouda 60, paprika 160, raps 10', 'Paprikapulver, Kreuzkümmel, Salz',
+  ['Kartoffeln klein würfeln und im Öl 10 Minuten knusprig braten. Paprika dazu.', 'Bohnen und Gewürze dazu, dann die verquirlten Eier unterrühren und stocken lassen.', 'Auf die Wraps verteilen, Käse darauf, seitlich einschlagen und fest rollen.', 'In der trockenen Pfanne rundum anrösten.'],
+  { d: 'Sattmacher für lange Vormittage, ideal zum Einfrieren.', mp: [3, 1, 0], st: 'Einzeln in Backpapier und Folie wickeln. Gefroren bis 2 Monate, aus dem Gefrierfach in der Mikrowelle oder im Ofen aufwärmen.' });
+R('htoast', 'Hüttenkäse-Toast mit Tomate', 'frueh', 1, 5, 5, 'vkbrot 100, huette 150, tomate 100, gurke 60', 'Pfeffer, Kräuter',
+  ['Brot toasten.', 'Hüttenkäse darauf streichen.', 'Mit Tomate, Gurke, Pfeffer und Kräutern belegen.'],
+  { d: 'Herzhaft, frisch und in fünf Minuten fertig.' });
+/* — Mittagessen — */
+R('crbowl', 'Hähnchen-Reis-Bowl mit Joghurt-Soße', 'mittag', 4, 30, 20, 'reis 280, haehn 600, brok 450, mais 140, griech 200, sojas 30, raps 10, knobi 4', 'Paprikapulver, Salz, Pfeffer',
+  ['Reis nach Packung kochen. Brokkoli in den letzten 5 Minuten im Dampf oder Wasser garen.', 'Hähnchen würfeln, mit Paprika und Salz würzen und im Öl 6 bis 8 Minuten braten. Mit Sojasauce ablöschen.', 'Joghurt mit Knoblauch und Salz verrühren.', 'Reis, Hähnchen, Brokkoli und Mais auf 4 Dosen verteilen, Soße separat.'],
+  { d: 'Das Meal-Prep-Grundrezept: einfach, günstig, eiweißreich.', mp: [4, 1, 0], st: 'Die Joghurt-Soße getrennt lagern. Reis schnell abkühlen lassen und innerhalb von 4 Tagen essen.' });
+R('hackreis', 'Reis mit Hackfleisch und Gemüse', 'mittag', 4, 30, 20, 'reis 280, rind 500, gemuese 750, zwiebel 80, tmark 30, sojas 30, raps 10', 'Paprikapulver, Salz, Pfeffer',
+  ['Reis kochen.', 'Zwiebel würfeln, Hack im Öl krümelig braten, Zwiebel mitbraten.', 'Tomatenmark kurz anrösten, Gemüse dazu und 8 Minuten braten.', 'Mit Sojasauce, Paprika und Pfeffer abschmecken, mit dem Reis mischen.'],
+  { d: 'Eine Pfanne, vier Mahlzeiten.', mp: [4, 1, 0] });
+R('chili', 'Chili con Carne', 'mittag', 4, 45, 15, 'rind 500, kidney 250, mais 140, tomdose 800, zwiebel 160, paprika 160, knobi 8, tmark 30, raps 10, reis 240', 'Chili, Kreuzkümmel, Paprikapulver, Salz',
+  ['Zwiebeln, Knoblauch und Paprika würfeln.', 'Hack im Öl krümelig braten, Gemüse und Tomatenmark kurz mitbraten.', 'Tomaten, Bohnen, Mais und Gewürze dazu, 25 Minuten köcheln lassen.', 'Reis kochen und dazu servieren.'],
+  { d: 'Wird mit jedem Tag besser.', mp: [4, 1, 0] });
+R('chisin', 'Chili sin Carne', 'mittag', 4, 40, 15, 'linsenr 150, kidney 250, mais 140, tomdose 800, zwiebel 160, paprika 160, knobi 8, tmark 30, raps 10, reis 240', 'Chili, Kreuzkümmel, Paprikapulver, Kakao, Salz',
+  ['Zwiebeln, Knoblauch und Paprika würfeln und im Öl anschwitzen.', 'Tomatenmark kurz anrösten, Tomaten, Linsen, 300 ml Wasser und Gewürze dazu.', '15 Minuten köcheln, dann Bohnen und Mais dazu und weitere 10 Minuten.', 'Mit Reis servieren.'],
+  { d: 'Die Linsen ersetzen das Hack, ganz ohne Fleisch.', mp: [5, 1, 0] });
+R('kartpf', 'Kartoffel-Hähnchen-Pfanne', 'mittag', 3, 35, 20, 'kart 750, haehn 450, paprika 160, zucchini 250, zwiebel 80, raps 15, joghurt 150', 'Paprikapulver, Rosmarin, Salz',
+  ['Kartoffeln in Würfel schneiden und 8 Minuten vorkochen.', 'In einer großen Pfanne im Öl 10 Minuten knusprig braten.', 'Hähnchenwürfel, Paprika, Zucchini und Zwiebel dazu und 8 Minuten mitbraten. Würzen.', 'Mit dem Joghurt als Dip servieren.'],
+  { d: 'Bauernpfanne mit magerem Fleisch.', mp: [3, 0, 0] });
+R('putreis', 'Puten-Reis-Pfanne mit Erbsen', 'mittag', 3, 25, 15, 'reis 210, pute 450, erbsen 200, karotte 160, zwiebel 80, sojas 30, raps 10', 'Currypulver, Salz',
+  ['Reis kochen.', 'Pute würfeln und im Öl anbraten, Zwiebel und Karottenwürfel 4 Minuten mitbraten.', 'Erbsen, Reis, Sojasauce und Curry dazu, alles durchbraten.'],
+  { d: 'Wie gebratener Reis vom Asiaten, nur leichter.', mp: [4, 1, 0] });
+R('cousb', 'Couscous-Bowl mit Kichererbsen und Feta', 'mittag', 3, 15, 15, 'cous 180, kicher 265, gurke 200, ctomate 250, feta 100, zitrone 60, oliv 15', 'Kreuzkümmel, Minze, Salz, Pfeffer',
+  ['Couscous mit 200 ml kochendem Wasser übergießen und 5 Minuten quellen lassen.', 'Gurke und Tomaten klein schneiden, Kichererbsen abspülen.', 'Mit Zitronensaft, Öl und Gewürzen mischen, Feta darüber.'],
+  { d: 'Kein Herd nötig außer dem Wasserkocher.', mp: [4, 0, 1] });
+R('hwrap', 'Wraps mit Hähnchen und Joghurt-Soße', 'mittag', 2, 20, 20, 'wrap 248, haehn 300, salat 60, tomate 100, gurke 100, griech 150, knobi 4, raps 5', 'Paprikapulver, Salz',
+  ['Hähnchen in Streifen schneiden, würzen und im Öl braten.', 'Joghurt mit Knoblauch und Salz verrühren.', 'Wraps mit Soße, Salat, Gemüse und Hähnchen füllen und einrollen.'],
+  { d: 'Schnell gerollt, gut mitzunehmen.', mp: [2, 0, 1], st: 'Füllung und Soße getrennt lagern, die Wraps erst kurz vorher rollen.' });
+R('lcurry', 'Linsen-Curry mit Süßkartoffel', 'mittag', 4, 35, 15, 'linsenr 250, suess 400, kokos 400, spinat 200, zwiebel 80, knobi 8, ingwer 10, raps 10, reis 240', 'Currypulver, Salz',
+  ['Zwiebel, Knoblauch und Ingwer im Öl anschwitzen, 2 TL Curry kurz mitrösten.', 'Süßkartoffelwürfel, Linsen, Kokosmilch und 400 ml Wasser dazu.', '20 Minuten köcheln, bis alles weich ist. Spinat unterrühren.', 'Mit Reis servieren.'],
+  { d: 'Cremig, mild, vegan.', mp: [5, 1, 0] });
+R('gemreis', 'Gemüse-Reis-Pfanne mit Ei', 'mittag', 3, 25, 15, 'reis 210, gemuese 750, ei 240, sojas 30, raps 15, fzwiebel 30', 'Salz, Pfeffer',
+  ['Reis kochen, am besten schon am Vortag.', 'Gemüse im Öl 5 Minuten braten.', 'Reis dazu und anbraten, dann zur Seite schieben und die Eier darin stocken lassen.', 'Alles mischen, mit Sojasauce und Frühlingszwiebeln abschmecken.'],
+  { d: 'Restereis wird zum Lieblingsessen.', mp: [3, 0, 0] });
+/* — Abendessen — */
+R('omel', 'Protein-Omelette mit Pilzen', 'abend', 1, 10, 10, 'ei 180, huette 100, bspinat 40, pilze 80, gouda 20, raps 3', 'Salz, Pfeffer',
+  ['Pilze in Scheiben im Öl 3 Minuten braten, Spinat kurz mitgaren.', 'Eier mit Frischkäse, Salz und Pfeffer verquirlen und darüber gießen.', 'Bei kleiner Hitze mit Deckel stocken lassen, Käse darauf, zusammenklappen.'],
+  { d: 'Wenig Kohlenhydrate, viel Eiweiß, schnell gemacht.' });
+R('ofenkart', 'Ofenkartoffeln mit Kräuterquark', 'abend', 2, 45, 10, 'kart 700, quark 300, milch 50, raps 15, gurke 100, knobi 4', 'Kräuter, Salz, Pfeffer, Paprikapulver',
+  ['Ofen auf 200 °C vorheizen. Kartoffeln halbieren, mit Öl, Salz und Paprika aufs Blech.', '35 Minuten backen, bis sie goldbraun sind.', 'Quark mit Milch, Knoblauch, Kräutern, Salz und Pfeffer glatt rühren, Gurke fein würfeln und unterheben.'],
+  { d: 'Kartoffeln und Quark: eines der günstigsten Gerichte mit viel Eiweiß.', mp: [3, 0, 0], st: 'Quark und Kartoffeln getrennt lagern. Kartoffeln im Ofen oder in der Pfanne aufwärmen.' });
+R('hgpf', 'Hähnchen-Gemüse-Pfanne', 'abend', 2, 20, 20, 'haehn 400, paprika 160, zucchini 250, brok 200, zwiebel 80, sojas 20, raps 10', 'Paprikapulver, Salz, Pfeffer',
+  ['Hähnchen in Streifen schneiden und im heißen Öl 5 Minuten braten.', 'Gemüse dazu und 6 Minuten bissfest braten.', 'Mit Sojasauce und Gewürzen abschmecken.'],
+  { d: 'Leichtes Abendessen mit viel Eiweiß und wenig Kalorien.', mp: [3, 1, 0] });
+R('vkhack', 'Vollkornnudeln mit Tomaten-Hack-Soße', 'abend', 4, 30, 15, 'vknudel 400, rind 400, passata 700, zwiebel 80, karotte 80, knobi 8, tmark 30, raps 10, parm 20', 'Oregano, Salz, Pfeffer',
+  ['Zwiebel, Karotte und Knoblauch fein würfeln.', 'Hack im Öl braten, Gemüse und Tomatenmark mitbraten.', 'Passierte Tomaten und Oregano dazu, 15 Minuten köcheln.', 'Vollkornnudeln kochen und mit Soße und Parmesan servieren.'],
+  { d: 'Mehr Ballaststoffe als die weiße Variante, gleich viel Geschmack.', mp: [4, 1, 0] });
+R('thsal', 'Thunfisch-Salat mit Bohnen und Ei', 'abend', 2, 15, 15, 'thun 300, wbohne 250, ei 120, salat 100, gurke 200, ctomate 200, zwiebel 40, oliv 15, zitrone 40', 'Senf, Essig, Salz, Pfeffer',
+  ['Eier 9 Minuten hart kochen, abschrecken und vierteln.', 'Salat, Gurke, Tomaten und Zwiebel schneiden, Bohnen abspülen.', 'Öl, Zitronensaft, Senf, Essig, Salz und Pfeffer verrühren.', 'Alles mischen, Thunfisch und Eier darauf.'],
+  { d: 'Satt machender Salat mit über 50 g Eiweiß pro Portion.', mp: [2, 0, 1], st: 'Dressing getrennt aufbewahren und erst kurz vor dem Essen dazugeben.' });
+R('frit', 'Gemüse-Frittata mit Feta', 'abend', 3, 35, 15, 'ei 480, milch 60, kart 300, paprika 160, zucchini 250, zwiebel 80, feta 80, raps 10', 'Salz, Pfeffer, Oregano',
+  ['Kartoffeln in dünne Scheiben schneiden und im Öl in einer ofenfesten Pfanne 8 Minuten braten.', 'Gemüse dazu und 4 Minuten mitbraten.', 'Eier mit Milch und Gewürzen verquirlen, darüber gießen, Feta darauf.', 'Bei kleiner Hitze 5 Minuten stocken lassen, dann 10 Minuten bei 200 °C im Ofen fertig backen.'],
+  { d: 'In Stücke geschnitten auch kalt ein guter Snack.', mp: [3, 1, 1] });
+R('pwrap', 'Protein-Wraps mit Pute und Kräuter-Skyr', 'abend', 2, 15, 15, 'wrap 248, skyr 150, pute 250, salat 50, paprika 160, mais 70, raps 5', 'Kräuter, Salz, Pfeffer',
+  ['Pute in Streifen braten und würzen.', 'Skyr mit Kräutern, Salz und Pfeffer verrühren.', 'Wraps mit Skyr bestreichen, mit Salat, Paprika, Mais und Pute füllen und rollen.'],
+  { d: 'Skyr statt Mayo: leicht und eiweißreich.', mp: [2, 0, 1], st: 'Füllung getrennt lagern, Wraps frisch rollen.' });
+R('tofupf', 'Tofu-Gemüse-Pfanne mit Reis', 'abend', 2, 25, 20, 'tofu 400, gemuese 450, brok 200, sojas 30, raps 15, ingwer 10, knobi 8, reis 140', 'Chili, Salz',
+  ['Reis kochen. Tofu trocken tupfen und würfeln.', 'Tofu im Öl rundum 8 Minuten knusprig braten, herausnehmen.', 'Gemüse, Ingwer und Knoblauch 5 Minuten braten.', 'Tofu und Sojasauce dazu, mit Reis servieren.'],
+  { d: 'Knuspriger Tofu, knackiges Gemüse, vegan.', mp: [3, 0, 0] });
+R('lachsk', 'Lachs mit Kartoffeln und Brokkoli', 'abend', 2, 30, 10, 'lachs 250, kart 600, brok 300, skyr 100, zitrone 40, oliv 10', 'Dill, Salz, Pfeffer',
+  ['Kartoffeln in Salzwasser 20 Minuten kochen, Brokkoli die letzten 5 Minuten mitgaren.', 'Lachs salzen und im Öl auf der Hautseite 4 Minuten, dann 2 Minuten auf der anderen Seite braten.', 'Skyr mit Dill, Zitronensaft und Salz verrühren und dazu servieren.'],
+  { d: 'Klassisch, ausgewogen, gut für die Regeneration.', mp: [2, 0, 0] });
+R('gefp', 'Gefüllte Paprika mit Hack und Reis', 'abend', 4, 50, 20, 'paprika 640, rind 300, reis 120, tomdose 400, zwiebel 80, gouda 60, raps 5', 'Paprikapulver, Oregano, Salz, Pfeffer',
+  ['Ofen auf 190 °C vorheizen. Reis halbgar kochen (10 Minuten).', 'Hack mit Zwiebel im Öl braten, Reis und die Hälfte der Tomaten untermischen und würzen.', 'Paprika aushöhlen, füllen und in eine Form mit den restlichen Tomaten stellen.', 'Mit Käse bestreuen und 30 Minuten backen.'],
+  { d: 'Ofengericht für vier, sehr gut aufzuwärmen.', mp: [4, 1, 0] });
+/* — Snacks — */
+R('pquark', 'Protein-Quark mit Vanille und Beeren', 'snack', 1, 5, 5, 'quark 250, milch 40, beeren 100, honig 7', 'Vanille',
+  ['Quark mit Milch und Vanille cremig rühren.', 'Beeren darauf, mit Honig süßen.'],
+  { d: 'Der günstigste Eiweiß-Snack: 30 g Protein für unter einen Euro.', mp: [2, 0, 1] });
+R('skyrf', 'Skyr mit Früchten', 'snack', 1, 5, 5, 'skyr 200, banane 60, apfel 75, nuss 10', '',
+  ['Obst klein schneiden.', 'Mit dem Skyr in eine Schale geben, Nüsse darüber.'],
+  { d: 'Frisch, schnell, eiweißreich.', mp: [1, 0, 1] });
+R('huettg', 'Hüttenkäse mit Gemüsesticks', 'snack', 1, 5, 5, 'huette 200, paprika 80, gurke 100, karotte 80', 'Pfeffer, Kräuter',
+  ['Gemüse in Sticks schneiden.', 'Hüttenkäse mit Pfeffer und Kräutern würzen und als Dip dazu essen.'],
+  { d: 'Knackig, kalorienarm, 25 g Eiweiß.', mp: [2, 0, 1], st: 'Gemüsesticks in einer Dose mit etwas Wasser lagern, so bleiben sie knackig.' });
+R('priegel', 'Selbstgemachte Proteinriegel', 'snack', 8, 75, 15, 'hafer 200, pnut 120, whey 90, honig 60, milch 60, kakao 10', 'Prise Salz',
+  ['Erdnussmus und Honig kurz erwärmen, damit sie flüssig werden.', 'Haferflocken, Proteinpulver, Kakao und Salz mischen, Erdnuss-Honig und Milch unterkneten.', 'In eine mit Backpapier ausgelegte Form drücken.', 'Mindestens 1 Stunde kalt stellen und in 8 Riegel schneiden.'],
+  { d: 'Billiger als gekaufte Riegel, ohne Backen.', mp: [7, 1, 1] });
+R('bqmuff', 'Bananen-Quark-Muffins', 'snack', 6, 35, 10, 'banane 240, quark 250, ei 120, hafer 150, milch 60, beeren 100', 'Backpulver, Zimt',
+  ['Ofen auf 180 °C vorheizen, 12 Muffinförmchen vorbereiten.', 'Bananen zerdrücken, mit Quark, Eiern und Milch verrühren.', 'Haferflocken, 2 TL Backpulver und Zimt unterheben, Beeren vorsichtig unterziehen.', 'In die Förmchen füllen und 22 bis 25 Minuten backen.'],
+  { d: '12 Muffins, 2 pro Portion. Ohne Zucker und Mehl.', mp: [4, 1, 1] });
+R('smooth', 'Protein-Smoothie Beeren', 'snack', 1, 5, 5, 'beeren 150, skyr 200, milch 200, banane 60, hafer 20', '',
+  ['Alle Zutaten in den Mixer geben.', '30 bis 60 Sekunden cremig mixen.'],
+  { d: 'Kalt, fruchtig, 30 g Eiweiß.', mp: [1, 0, 1], tags: ['post'] });
+R('eisnack', 'Eier mit Senf-Joghurt-Dip und Gemüse', 'snack', 2, 15, 5, 'ei 240, joghurt 100, karotte 160, gurke 200', 'Senf, Salz, Pfeffer',
+  ['Eier 9 Minuten kochen und abschrecken.', 'Joghurt mit 1 TL Senf, Salz und Pfeffer verrühren.', 'Gemüse in Sticks schneiden und mit Eiern und Dip essen.'],
+  { d: 'Ein Snack, der wirklich satt macht.', mp: [4, 0, 1], st: 'Gekochte Eier ungeschält im Kühlschrank bis zu einer Woche, Dip bis 4 Tage.' });
+R('jbowl', 'Joghurt-Bowl mit Apfel und Hafer', 'snack', 1, 5, 5, 'griech 250, hafer 30, apfel 100, nuss 10, honig 7', 'Zimt',
+  ['Joghurt in eine Schale geben.', 'Apfel würfeln, mit Hafer, Nüssen, Zimt und Honig darauf geben.'],
+  { d: 'Cremig und knackig zugleich.', mp: [1, 0, 1] });
+R('kroest', 'Geröstete Kichererbsen', 'snack', 4, 40, 5, 'kicher 530, raps 15', 'Paprikapulver, Kreuzkümmel, Salz',
+  ['Ofen auf 200 °C vorheizen. Kichererbsen abspülen und sehr gut trocken tupfen.', 'Mit Öl und Gewürzen mischen, auf einem Blech verteilen.', '30 bis 35 Minuten rösten, zwischendurch schütteln, bis sie knusprig sind.'],
+  { d: 'Knuspriger Snack statt Chips.', mp: [5, 0, 1], st: 'Ganz auskühlen lassen und offen oder in einem Glas ohne Deckel lagern, sonst werden sie weich.' });
+/* — Vegetarisch und vegan — */
+R('tofub', 'Tofu-Bowl mit Erdnusssoße', 'mittag', 2, 25, 20, 'tofu 400, reis 140, brok 300, karotte 160, pnut 30, sojas 30, zitrone 30, raps 10', 'Chili',
+  ['Reis kochen, Brokkoli die letzten 5 Minuten mitgaren.', 'Tofu würfeln und im Öl knusprig braten.', 'Erdnussmus mit Sojasauce, Zitronensaft und 3 EL warmem Wasser glatt rühren.', 'Reis, Brokkoli, Karottenraspel und Tofu anrichten, Soße darüber.'],
+  { d: 'Vegan, cremig, knusprig.', mp: [4, 0, 1], st: 'Soße getrennt lagern.' });
+R('linsent', 'Linseneintopf mit Kartoffeln', 'mittag', 4, 50, 15, 'linsenb 250, kart 500, karotte 240, sellerie 100, zwiebel 80, bruehe 1500, tmark 30, raps 10', 'Majoran, Lorbeer, Essig, Salz, Pfeffer',
+  ['Zwiebel, Karotten und Sellerie würfeln und im Öl anschwitzen, Tomatenmark kurz mitrösten.', 'Linsen, Kartoffelwürfel, Brühe, Lorbeer und Majoran dazu.', '35 Minuten köcheln, bis die Linsen weich sind.', 'Mit Essig, Salz und Pfeffer abschmecken.'],
+  { d: 'Omas Eintopf, vegan und sehr günstig.', mp: [5, 1, 0] });
+R('kcurry', 'Kichererbsen-Curry mit Spinat', 'abend', 4, 35, 15, 'kicher 530, kokos 400, tomdose 400, spinat 200, zwiebel 80, knobi 8, ingwer 10, reis 240, raps 10', 'Currypulver, Kreuzkümmel, Salz',
+  ['Zwiebel, Knoblauch und Ingwer im Öl anschwitzen, Gewürze 1 Minute mitrösten.', 'Tomaten, Kokosmilch und Kichererbsen dazu und 15 Minuten köcheln.', 'Spinat unterrühren, bis er zusammenfällt.', 'Mit Reis servieren.'],
+  { d: 'Wärmend und vegan, schmeckt am nächsten Tag noch besser.', mp: [5, 1, 0] });
+R('vpasta', 'Vegane Protein-Pasta mit Linsensoße und Tofu', 'mittag', 2, 25, 15, 'vknudel 180, linsenr 80, passata 500, tofu 200, zwiebel 80, knobi 8, raps 10', 'Oregano, Salz, Pfeffer',
+  ['Zwiebel und Knoblauch im Öl anschwitzen, zerbröselten Tofu dazu und 5 Minuten braten.', 'Passierte Tomaten, Linsen, 200 ml Wasser und Oregano dazu, 15 Minuten köcheln.', 'Nudeln kochen und mit der Soße mischen.'],
+  { d: 'Fast 40 g Eiweiß pro Teller, komplett pflanzlich.', mp: [4, 1, 0] });
+R('bchili', 'Bohnen-Chili mit Süßkartoffel', 'abend', 4, 45, 15, 'kidney 250, wbohne 250, suess 400, tomdose 800, mais 140, zwiebel 160, paprika 160, knobi 8, raps 10', 'Chili, Kreuzkümmel, Paprikapulver, Kakao, Salz',
+  ['Zwiebeln, Knoblauch und Paprika im Öl anschwitzen.', 'Süßkartoffelwürfel, Tomaten, Gewürze und 200 ml Wasser dazu, 20 Minuten köcheln.', 'Bohnen und Mais dazu und weitere 10 Minuten köcheln.'],
+  { d: 'Drei Sorten Bohnen-Power, vegan und rauchig.', mp: [5, 1, 0] });
+R('dal', 'Linsen-Dal mit Reis', 'abend', 4, 35, 10, 'linsenr 300, tomdose 400, zwiebel 160, knobi 12, ingwer 15, reis 240, raps 15, zitrone 30', 'Kurkuma, Garam Masala, Kreuzkümmel, Salz',
+  ['Zwiebeln, Knoblauch und Ingwer im Öl anschwitzen, Gewürze kurz mitrösten.', 'Linsen, Tomaten und 800 ml Wasser dazu, 20 Minuten köcheln und öfter umrühren.', 'Mit Zitronensaft und Salz abschmecken, mit Reis servieren.'],
+  { d: 'Indisches Alltagsessen: vegan, günstig, sättigend.', mp: [5, 1, 0] });
+R('gcous', 'Gemüse-Couscous mit Kichererbsen', 'mittag', 3, 25, 15, 'cous 180, kicher 265, zucchini 250, paprika 160, zwiebel 80, tmark 15, bruehe 250, oliv 15, zitrone 30', 'Kreuzkümmel, Zimt, Salz',
+  ['Zwiebel, Zucchini und Paprika würfeln und im Öl 6 Minuten braten.', 'Tomatenmark, Gewürze und Kichererbsen dazu, kurz mitbraten.', 'Heiße Brühe dazu gießen, Couscous einrühren, vom Herd nehmen und 5 Minuten quellen lassen.', 'Mit Zitronensaft abschmecken.'],
+  { d: 'Orientalisch gewürzt, warm oder kalt.', mp: [4, 0, 1] });
+R('tofureis', 'Tofu-Reis-Pfanne mit Erbsen', 'abend', 3, 25, 15, 'tofu 400, reis 210, erbsen 200, paprika 160, karotte 80, sojas 40, raps 15, fzwiebel 30', 'Chili, Salz',
+  ['Reis kochen.', 'Tofu zerbröseln und im Öl goldbraun braten.', 'Gemüse dazu und 5 Minuten braten, dann Reis und Sojasauce untermischen.', 'Mit Frühlingszwiebeln servieren.'],
+  { d: 'Wie Fried Rice, mit Tofu-Rührei statt Ei.', mp: [4, 0, 0] });
+/* Rechnen: Nährwerte und Kosten aus Zutaten */
+const r1 = x => Math.round(x * 10) / 10;
+RX.forEach(r => {
+  r.items = r.ingS.split(',').map(s => s.trim().split(/\s+/)).map(a => ({ k: a[0], g: +a[1] })).filter(x => ING[x.k] && x.g > 0);
+  const tot = [0, 0, 0, 0, 0]; let cost = 0, meat = false, vegan = true;
+  r.items.forEach(x => { const I = ING[x.k]; I.v.forEach((v, j) => { tot[j] += v * x.g / 100; }); cost += I.pr * x.g / 1000; if (I.diet === 'm') meat = true; if (I.diet !== 'g') vegan = false; });
+  const n = r.base;
+  r.kcal = Math.round(tot[0] / n); r.p = Math.round(tot[1] / n); r.c = Math.round(tot[2] / n); r.f = Math.round(tot[3] / n); r.fb = r1(tot[4] / n);
+  r.cost = cost; r.cpp = cost / n; r.veg = !meat; r.vegan = vegan;
+  r.ing = r.items.map(x => [x.g, ING[x.k].u === 'ml' ? 'ml' : 'g', ING[x.k].n]);
+  r.mp = r.mp || [0, 0, 0];
+  r.tags = (r.tags || []).slice();
+  if (r.items.some(x => x.k === 'nudel' || x.k === 'vknudel')) r.tags.push('nudeln');
+  if (r.mp[0] >= 3) r.tags.push('prep');
+  if (r.veg) r.tags.push('veg');
+  if (r.cat === 'frueh') r.tags.push('frueh');
+  if (r.p >= 35) r.tags.push('protein');
+  if (r.time <= 20) r.tags.push('schnell');
+  r.tip = r.tip || '';
+  if (!r.art) r.art = artFor(r);
+});
+const RECIPES = RX;
 const TAGL = { alle: 'Alle', fav: 'Favoriten', nudeln: 'Nudeln', protein: 'Viel Eiweiß', schnell: 'Schnell', pre: 'Vor dem Training', post: 'Nach dem Training', prep: 'Meal Prep', veg: 'Vegetarisch', frueh: 'Frühstück' };
-RECIPES.forEach(r => { if (r.p >= 35) r.tags.push('protein'); if (r.time <= 20) r.tags.push('schnell'); });
 const RBY = Object.fromEntries(RECIPES.map(r => [r.id, r]));
+/* Zeichnung für neue Rezepte aus den Hauptzutaten */
+function artFor(r) {
+  let h = 0; for (let i = 0; i < r.id.length; i++) h = (h * 31 + r.id.charCodeAt(i)) >>> 0;
+  const BG = { frueh: ['#fdf1c6', '#ece0f3', '#efe2d6'], mittag: ['#e7f0d8', '#f6dccf', '#f7e4cf'], abend: ['#fde3d6', '#e4efe0', '#f3e1cc'], snack: ['#ece0f3', '#e0e8ff', '#fdf0c8'] }[r.cat] || ['#f3e1cc'];
+  const has = k => r.items.some(x => x.k === k), g = k => (r.items.find(x => x.k === k) || {}).g || 0;
+  const sauceOf = () => has('tomdose') || has('passata') ? '#c4452f' : has('kokos') ? '#efdcae' : has('linsenr') && !has('nudel') ? '#d98a3d' : has('griech') || has('joghurt') || has('quark') || has('skyr') ? '#f7f4ec' : '#efe7d6';
+  let base = 'plain', pc = '#e8bb62', used = {};
+  const pastaK = ['nudel', 'vknudel'].find(has), grainK = ['reis', 'vkreis', 'cous'].find(has), potK = ['kart', 'suess'].find(has);
+  if (/smoothie|shake/i.test(r.t)) { base = 'foam'; pc = has('beeren') ? '#8a4a9a' : '#a0714f'; }
+  else if (pastaK) { base = ['penne', 'spag', 'fusilli', 'mac'][h % 4]; pc = ING[pastaK].col; used[pastaK] = 1; }
+  else if (/pancake|wrap|burrito/i.test(r.t)) { base = 'blobs'; pc = has('wrap') ? '#e8c98a' : '#d9a45b'; used.wrap = 1; }
+  else if ((has('ei') && g('ei') >= 180 && !grainK) || /omelette|frittata|muffin|rührei/i.test(r.t)) { base = 'blobs'; pc = /bananen-quark/i.test(r.t) ? '#d9a45b' : '#f7d24f'; used.ei = 1; }
+  else if (grainK) { base = 'grain'; pc = ING[grainK].col; used[grainK] = 1; }
+  else if (potK) { base = 'cube'; pc = ING[potK].col; used[potK] = 1; }
+  else if (has('hafer') && r.cat === 'frueh') { base = 'grain'; pc = '#e2cfa3'; used.hafer = 1; }
+  const top = r.items.filter(x => !used[x.k] && ING[x.k].sh && ['milch', 'soja', 'bruehe', 'kokos', 'passata', 'tomdose', 'raps', 'oliv', 'sojas', 'knobi', 'ingwer', 'zwiebel', 'zitrone', 'honig', 'whey', 'tmark'].indexOf(x.k) < 0)
+    .sort((a, b) => b.g - a.g).slice(0, 3).map(x => { const I = ING[x.k], sh = I.sh === 'grate' ? 'grate' : I.sh; return [I.col, sh === 'grate' ? 22 : Math.max(4, Math.min(14, Math.round(x.g / 30))), sh]; });
+  return { bg: BG[h % BG.length], pasta: base, pc, sauce: sauceOf(), top };
+}
 
 /* ================= Hilfen ================= */
 const $ = (s, r = document) => r.querySelector(s);
@@ -1140,7 +1460,7 @@ function normTpl(t) {
 const defTpl = () => { const o = {}; Object.keys(T0).forEach(k => { o[k] = normTpl(T0[k]); }); return o; };
 function fresh() {
   return { v: 4, ts: 0, since: today(), set: { name: '', kg: null, goal: null, prot: 1.8, water: 10, sched: SCHED0.slice(), phase: 1, phaseFrom: today(), mode: 'gym', fit: 2 },
-    tpl: defTpl(), custom: {}, log: {}, knee: {}, jump: [], body: [], food: {}, favs: [], shop: [], hlv: {}, vb: [], chk: {} };
+    tpl: defTpl(), custom: {}, log: {}, knee: {}, jump: [], body: [], food: {}, favs: [], shop: [], hlv: {}, vb: [], chk: {}, mplan: {}, shopL: [] };
 }
 function sanitize(p) {
   const s = fresh(); if (!isObj(p)) return s;
@@ -1161,11 +1481,14 @@ function sanitize(p) {
     if (Array.isArray(q.sched) && q.sched.length === 7) s.set.sched = q.sched.map(String);
     if (q.mode === 'home' || q.mode === 'gym') s.set.mode = q.mode;
     if ([1, 2, 3].indexOf(q.fit) >= 0) s.set.fit = q.fit;
+    if (PRICEF[q.pf]) s.set.pf = q.pf;
   }
   if (isObj(p.custom)) Object.keys(p.custom).forEach(id => { const c = p.custom[id]; if (isObj(c) && typeof c.name === 'string') s.custom[id] = { name: c.name.slice(0, 80), sets: String(c.sets || ''), load: !!c.load, hint: String(c.hint || '') }; });
   if (isObj(p.tpl)) Object.keys(p.tpl).forEach(k => { const t = p.tpl[k]; if (isObj(t) && Array.isArray(t.items) && typeof t.name === 'string') s.tpl[k] = normTpl(t); });
   ['log', 'knee', 'food'].forEach(k => { if (isObj(p[k])) s[k] = p[k]; });
   if (Array.isArray(p.vb)) s.vb = p.vb.filter(x => isObj(x) && okISO(x.d) && VBT[x.t]).map(x => ({ id: String(x.id || Math.random()), d: x.d, t: x.t, time: typeof x.time === 'string' && /^\d{2}:\d{2}$/.test(x.time) ? x.time : '', dur: isN(x.dur) ? x.dur : 0, int: [1, 2, 3].indexOf(x.int) >= 0 ? x.int : 0, note: typeof x.note === 'string' ? x.note.slice(0, 80) : '', rid: typeof x.rid === 'string' ? x.rid : '', done: x.done ? 1 : 0, off: x.off ? 1 : 0 }));
+  if (isObj(p.mplan)) Object.keys(p.mplan).forEach(d => { const L = p.mplan[d]; if (okISO(d) && Array.isArray(L)) s.mplan[d] = L.filter(x => isObj(x) && typeof x.r === 'string').map(x => ({ r: x.r, n: isN(x.n) && x.n >= 1 && x.n <= 20 ? Math.round(x.n) : 1, sh: x.sh ? 1 : 0 })); });
+  if (Array.isArray(p.shopL)) s.shopL = p.shopL.filter(l => isObj(l) && typeof l.n === 'string' && Array.isArray(l.items)).slice(0, 12).map(l => ({ n: l.n.slice(0, 40), d: okISO(l.d) ? l.d : today(), items: l.items.filter(x => isObj(x) && typeof x.n === 'string') }));
   if (isObj(p.chk)) Object.keys(p.chk).forEach(d => { const c = p.chk[d]; if (okISO(d) && isObj(c)) s.chk[d] = c; });
   if (isObj(p.hlv)) Object.keys(p.hlv).forEach(f => { if (HF[f] && isN(p.hlv[f])) s.hlv[f] = Math.max(0, Math.min(HF[f].v.length - 1, Math.round(p.hlv[f]))); });
   if (Array.isArray(p.jump)) s.jump = p.jump.filter(e => e && okISO(e.date) && isN(e.cm)).map(e => ({ id: e.id || Math.random(), date: e.date, cm: e.cm, type: ['stand', 'anlauf', 'reach'].indexOf(e.type) >= 0 ? e.type : 'stand' }));
@@ -1846,7 +2169,7 @@ function lineChart(el, pts, o) {
 }
 
 /* ================= Bausteine ================= */
-const ui = { tab: 'heute', date: today(), pseg: 'woche', edit: null, lq: '', lcat: 'alle', rq: '', rtag: 'alle', rseg: 'rezepte', eseg: 'heute', fdate: today(), jt: 'stand', kx: null, open: {}, sheet: null, portions: {}, cam: null };
+const ui = { tab: 'heute', date: today(), pseg: 'woche', edit: null, lq: '', lcat: 'alle', rq: '', rtag: 'alle', rseg: 'rezepte', eseg: 'heute', fdate: today(), jt: 'stand', kx: null, open: {}, sheet: null, portions: {}, cam: null, rf: [], rsort: 'std', mpd: 0, mpf: [] };
 const TITLES = { heute: 'Heute', plan: 'Plan', fortschritt: 'Fortschritt', essen: 'Essen', rezepte: 'Rezepte' };
 const GTEXT = {
   schlag: 'Breiter Rücken, Rumpf-Rotation und schnelle Würfe für einen härteren Angriffsschlag, dazu Schulterschutz.',
@@ -2042,8 +2365,8 @@ function jumpCard() {
     h += '<div class="tiles" style="margin-top:10px"><div class="tile"><b>' + fmt(best) + ' cm</b><span>Bestwert</span></div><div class="tile"><b>' + signed(last.cm - first.cm) + ' cm</b><span>seit ' + shortDate(first.date) + '</span></div></div>';
     h += list.length > 1 ? fig('cjump', list.map(j => ({ d: j.date, v: j.cm })), { unit: 'cm', color: 'var(--court)', label: 'Sprunghöhe' }) : '<p class="note">Ab der zweiten Messung erscheint die Kurve.</p>';
   } else h += '<p class="empty">Noch keine Messung. Miss alle 2 bis 4 Wochen unter gleichen Bedingungen.</p>';
-  h += '<div class="addrow"><label class="f" style="margin:0">Datum<input type="date" id="jd" value="' + today() + '"></label><label class="f" style="margin:0">cm<input type="text" inputmode="decimal" id="jcm" placeholder="52"></label><button type="button" class="btn" data-a="jadd">Speichern</button></div>';
-  h += list.slice(-5).reverse().map(j => '<div class="entry"><span>' + shortDate(j.date) + '</span><b>' + fmt(j.cm) + ' cm</b><button type="button" class="xbtn" data-a="jdel" data-v="' + j.id + '" aria-label="Messung löschen">' + I.x + '</button></div>').join('');
+  h += '<div class="wform"><label class="f">Höhe in cm<input type="text" inputmode="decimal" id="jcm" placeholder="52" enterkeyhint="done" autocomplete="off" data-enter="jadd"></label><label class="f">Datum<input type="date" id="jd" value="' + today() + '" max="' + today() + '"></label><p class="ferr" id="jerr" role="alert" hidden></p><button type="button" class="btn" data-a="jadd">Speichern</button></div>';
+  h += list.slice(-5).reverse().map(j => '<div class="entry' + (ui.freshB === j.id ? ' fresh' : '') + '"><span>' + shortDate(j.date) + '</span><b>' + fmt(j.cm) + ' cm</b><button type="button" class="xbtn" data-a="jdel" data-v="' + j.id + '" aria-label="Messung löschen">' + I.x + '</button></div>').join('');
   h += '<details style="margin-top:10px"><summary class="sm" style="cursor:pointer;font-weight:600">So misst du</summary><p class="note">Standsprung: an der Wand die Reichhöhe im Stand markieren, dann mit Armschwung so hoch wie möglich springen und abschlagen. Die Differenz ist die Sprunghöhe. Oder eine Video-App wie My Jump nutzen. Anlauf: genauso, aber mit deinem Angriffsanlauf. Reichhöhe: die absolute Höhe, die du beim Angriff mit der Schlaghand erreichst. Immer aufwärmen, 3 Versuche, der beste zählt.</p></details></section>';
   return h;
 }
@@ -2077,8 +2400,8 @@ function bodyCard() {
   const list = S.body.slice().sort((a, b) => a.date < b.date ? -1 : 1);
   let h = '<section class="card"><div class="ch"><h2>Körpergewicht</h2>' + (list.length ? '<b>' + fmt(list[list.length - 1].kg) + ' kg</b>' : '') + '</div>';
   if (list.length > 1) h += fig('cbody', list.map(b => ({ d: b.date, v: b.kg })), { unit: 'kg', color: 'var(--blue)', label: 'Körpergewicht' });
-  h += '<div class="addrow"><label class="f" style="margin:0">Datum<input type="date" id="bd" value="' + today() + '"></label><label class="f" style="margin:0">kg<input type="text" inputmode="decimal" id="bkg" placeholder="78"></label><button type="button" class="btn" data-a="badd">Speichern</button></div>';
-  h += list.slice(-3).reverse().map(b => '<div class="entry"><span>' + shortDate(b.date) + '</span><b>' + fmt(b.kg) + ' kg</b><button type="button" class="xbtn" data-a="bdel" data-v="' + b.id + '" aria-label="Eintrag löschen">' + I.x + '</button></div>').join('');
+  h += '<div class="wform"><label class="f">Gewicht in kg<input type="text" inputmode="decimal" id="bkg" placeholder="' + (S.set.kg ? fmt(S.set.kg) : '78,5') + '" enterkeyhint="done" autocomplete="off" data-enter="badd"></label><label class="f">Datum<input type="date" id="bd" value="' + today() + '" max="' + today() + '"></label><p class="ferr" id="berr" role="alert" hidden></p><button type="button" class="btn" data-a="badd">Speichern</button></div>';
+  h += list.slice(-3).reverse().map(b => '<div class="entry' + (ui.freshB === b.id ? ' fresh' : '') + '"><span>' + shortDate(b.date) + '</span><b>' + fmt(b.kg) + ' kg</b><button type="button" class="xbtn" data-a="bdel" data-v="' + b.id + '" aria-label="Eintrag löschen">' + I.x + '</button></div>').join('');
   return h + '<p class="note">Das neueste Gewicht bestimmt dein Eiweißziel.</p></section>';
 }
 function badges() {
@@ -2094,13 +2417,15 @@ function badges() {
 VIEW.essen = () => {
   let h = seg('eseg', [['heute', 'Tagebuch'], ['wissen', 'Wissen']], ui.eseg);
   if (ui.eseg === 'wissen') return h + '<div class="know">' + KNOW.map(k => '<section class="card"><h3>' + k[0] + '</h3><p>' + k[1] + '</p></section>').join('') + '</div>';
-  const d = ui.fdate, t = today(), f = food(d), pt = protTarget(), pg = protOf(d), hc = habitCount(d);
+  const d = ui.fdate, t = today(), f = food(d), pt = protTarget(), pg = protOf(d), hc = habitCount(d), nm = (f.meals || []).length;
+  const freshMeal = ui.lastMeals && ui.lastMeals.d === d && nm > ui.lastMeals.n ? nm - 1 : -1; ui.lastMeals = { d, n: nm };
   h += '<div class="ch" style="margin-top:12px"><button type="button" class="ib" data-a="fday" data-v="-1" aria-label="Vortag">' + I.back + '</button><h2 style="text-align:center">' + (d === t ? 'Heute' : longDate(d)) + '</h2><button type="button" class="ib" data-a="fday" data-v="1" aria-label="Nächster Tag"' + (d >= t ? ' disabled style="opacity:.35"' : '') + '>' + I.chev + '</button></div>';
   const dx = dayExtra(d); if (dx.k) h += '<div class="banner" style="background:var(--blue-soft)"><b>' + dx.t + ': mehr Energie einplanen</b>Die Ziele heute sind um ' + dx.k + ' kcal, ' + dx.c + ' g Kohlenhydrate und ' + fmt(dx.w * .25, 2) + ' l Wasser erhöht. Nach dem Volleyball: Eiweiß und Kohlenhydrate zusammen.</div>';
+  h += planCard(d);
   h += '<button type="button" class="camcta" data-a="cam"><span class="camic">' + CAMIC + '</span><span class="t"><b>Essen fotografieren</b><span>KI erkennt Zutaten und berechnet die Nährwerte</span></span>' + I.chev + '</button>';
   h += '<section class="card"><div class="ring">' + ring(pg, pt) + '<div><h2>Eiweiß</h2><p class="note">Ziel ' + pt + ' g' + (S.set.kg ? ' (' + fmt(S.set.prot) + ' g pro kg bei ' + fmt(S.set.kg) + ' kg)' : '. Trag dein Gewicht in den Einstellungen ein, dann passt das Ziel genau.') + '</p><p class="sm" style="margin-top:6px">' + kcalOf(d) + ' kcal aus erfassten Mahlzeiten</p></div></div>' +
     '<h3 style="margin-top:16px">Schnell hinzufügen</h3><div class="qadd">' + SNACKS.map((s, i) => '<button type="button" data-a="snack" data-v="' + i + '"><b>' + s[0] + '</b>' + s[1] + ' g Eiweiß</button>').join('') + '<button type="button" data-a="mealform"><b>Eigenes</b>Name und Gramm</button></div>' +
-    ((f.meals || []).length ? '<h3 style="margin-top:16px">Gegessen</h3>' + f.meals.map((m, i) => '<div class="entry">' + (Array.isArray(m.it) ? '<button type="button" class="entbtn" data-a="mopen" data-v="' + i + '" aria-label="' + esc(m.n) + ' bearbeiten">' + CAMIC + '<span>' + esc(m.n) + '<small>' + (m.t ? m.t + ' · ' : '') + fmt(m.k || 0, 0) + ' kcal · ' + fmt(m.c || 0, 0) + ' g KH · ' + fmt(m.f || 0, 0) + ' g Fett</small></span></button>' : '<span>' + esc(m.n) + '</span>') + '<b>' + m.p + ' g</b><button type="button" class="xbtn" data-a="mdel" data-v="' + i + '" aria-label="Entfernen">' + I.x + '</button></div>').join('') : '<p class="note">Rezepte kannst du im Rezept mit „Heute gegessen“ eintragen.</p>') + '</section>';
+    ((f.meals || []).length ? '<h3 style="margin-top:16px">Gegessen</h3>' + f.meals.map((m, i) => '<div class="entry' + (i === freshMeal ? ' fresh' : '') + '">' + (Array.isArray(m.it) ? '<button type="button" class="entbtn" data-a="mopen" data-v="' + i + '" aria-label="' + esc(m.n) + ' bearbeiten">' + CAMIC + '<span>' + esc(m.n) + '<small>' + (m.t ? m.t + ' · ' : '') + fmt(m.k || 0, 0) + ' kcal · ' + fmt(m.c || 0, 0) + ' g KH · ' + fmt(m.f || 0, 0) + ' g Fett</small></span></button>' : '<span>' + esc(m.n) + '</span>') + '<b>' + m.p + ' g</b><button type="button" class="xbtn" data-a="mdel" data-v="' + i + '" aria-label="Entfernen">' + I.x + '</button></div>').join('') : '<p class="note">Rezepte kannst du im Rezept mit „Heute gegessen“ eintragen.</p>') + '</section>';
   h += '<section class="card"><div class="ch"><h2>Nährwerte</h2><span class="sm mut">Tagesziele</span></div>' + ['k', 'p', 'c', 'f'].map(k => mbar(k, sumOf(d, k), 0, k === 'k' ? 'kcal' : 'g')).join('') +
     '<p class="sm mut" style="margin-top:10px">Ballaststoffe ' + fmt(sumOf(d, 'fb'), 1) + ' g · Zucker ' + fmt(sumOf(d, 'su'), 1) + ' g · Salz ' + fmt(sumOf(d, 'sa'), 1) + ' g</p></section>';
   h += '<section class="card"><div class="ch"><h2>Wasser</h2><b>' + fmt(f.water * .25, 2) + ' / ' + fmt(waterT(d) * .25, 2) + ' l</b></div><div class="glasses">' + Array.from({ length: Math.max(waterT(d), f.water) }, (_, i) => '<button type="button" class="gl" data-a="water" data-v="' + (i + 1) + '" aria-label="' + (i + 1) + ' Gläser">' + glassIc(i < f.water) + '</button>').join('') + '</div><p class="sm mut" style="margin-top:6px">Ein Glas sind 250 ml. Tippe auf ein Glas, um bis dorthin aufzufüllen.</p></section>';
@@ -2110,20 +2435,156 @@ VIEW.essen = () => {
 };
 
 /* ================= Ansicht: Rezepte ================= */
+
+/* ================= Rezepte: Preise, Filter, Mengen ================= */
+const pf = () => (PRICEF[S.set.pf] || PRICEF.d)[0];
+const eur = x => x.toLocaleString('de-DE', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' €';
+const rcost = (r, n) => r.cost * (n || r.base) / r.base * pf();
+const rcpp = r => r.cpp * pf();
+const RFL = [
+  ['fav', 'Favoriten', r => S.favs.indexOf(r.id) >= 0], ['frueh', 'Frühstück', r => r.cat === 'frueh'], ['mittag', 'Mittagessen', r => r.cat === 'mittag'],
+  ['abend', 'Abendessen', r => r.cat === 'abend'], ['snack', 'Snacks', r => r.cat === 'snack'], ['hp', 'High Protein', r => r.p >= 30 || r.p * 4 >= r.kcal * .3],
+  ['budget', 'Budget-Friendly', r => r.cpp <= 1.5], ['mp', 'Meal Prep', r => r.mp[0] >= 3], ['veg', 'Vegetarisch', r => r.veg], ['vegan', 'Vegan', r => r.vegan],
+  ['t15', 'Unter 15 Min.', r => r.time <= 15], ['t30', 'Unter 30 Min.', r => r.time <= 30], ['few', 'Wenige Zutaten', r => r.items.length <= 5],
+  ['low', 'Kalorienarm', r => r.kcal <= 400], ['mus', 'Muskelaufbau', r => r.p >= 35 && r.kcal >= 450], ['pre', 'Vor dem Training', r => r.tags.indexOf('pre') >= 0],
+  ['post', 'Nach dem Training', r => r.tags.indexOf('post') >= 0], ['nudeln', 'Nudeln', r => r.tags.indexOf('nudeln') >= 0]
+];
+const RFF = {}; RFL.forEach(f => { RFF[f[0]] = f; });
+const RSORT = [['std', 'Empfohlen'], ['p', 'Meiste Eiweiß'], ['cost', 'Günstigste'], ['kcal', 'Wenigste Kalorien'], ['time', 'Schnellste']];
+const CATL = { frueh: 'Frühstück', mittag: 'Mittagessen', abend: 'Abendessen', snack: 'Snack' };
+const PKG = { Packung: 1, Becher: 1, Beutel: 1, Dose: 1, Glas: 1, Netz: 1, Liter: 1, Schale: 1, Bund: 1, 'Stück': 1, Kugel: 1 };
+function fracTxt(x) { const q = Math.round(x * 2) / 2; if (q <= 0) return '½'; const w = Math.floor(q); return (w ? w : '') + (q - w ? '½' : ''); }
+/* Menge mit Grammangabe und hilfreichem Zusatz (Stück, Esslöffel) */
+function ingQty(k, g) {
+  const I = ING[k], gg = g >= 100 ? Math.round(g / 5) * 5 : Math.max(1, Math.round(g)), u = I.u === 'ml' ? 'ml' : 'g';
+  let hint = '';
+  if (k === 'raps' || k === 'oliv' || k === 'sojas') hint = fracTxt(g / 10) + ' EL';
+  else if (k === 'honig') hint = fracTxt(g / 7) + ' TL';
+  else if (I.pc && !PKG[I.pcn]) { const n = g / I.pc; hint = '≈ ' + fracTxt(n) + ' ' + (n > 1.25 && I.pcn === 'Zehe' ? 'Zehen' : n > 1.25 && I.pcn === 'Scheibe' ? 'Scheiben' : n > 1.25 && I.pcn === 'Stange' ? 'Stangen' : I.pcn); }
+  else if (I.pc && (I.pcn === 'Dose' || I.pcn === 'Kugel')) { const n = g / I.pc; hint = '≈ ' + fracTxt(n) + ' ' + (n > 1.25 ? (I.pcn === 'Dose' ? 'Dosen' : 'Kugeln') : I.pcn); }
+  return { t: fmt(gg, 0) + ' ' + u, hint };
+}
+function rMatch(r, q) {
+  if (!q) return true;
+  const hay = (r.t + ' ' + (r.d || '') + ' ' + r.sp + ' ' + r.items.map(x => ING[x.k].n).join(' ') + ' ' + CATL[r.cat] + ' ' + RFL.filter(f => f[0] !== 'fav' && f[2](r)).map(f => f[1]).join(' ') + (r.cpp <= 1.5 ? ' günstig billig budget' : '')).toLowerCase();
+  return q.split(/\s+/).filter(Boolean).every(w => hay.indexOf(w) >= 0);
+}
+function rSorted(list, s) {
+  const by = { p: (a, b) => b.p - a.p, cost: (a, b) => a.cpp - b.cpp, kcal: (a, b) => a.kcal - b.kcal, time: (a, b) => a.time - b.time }[s];
+  return by ? list.slice().sort(by) : list;
+}
+const rcard = (r, extra) => '<button type="button" class="rc" data-a="ropen" data-v="' + r.id + '"><span class="art" style="background:' + r.art.bg + '">' + dish(r) + (S.favs.indexOf(r.id) >= 0 ? '<span class="heart">' + I.heart + '</span>' : '') + (r.cpp <= 1.5 ? '<span class="rbadge">' + eur(rcpp(r)) + '</span>' : '') + '</span>' +
+  '<span class="rb"><b>' + esc(r.t) + '</b><span>' + r.time + ' Min. · ' + r.p + ' g Eiweiß · ' + r.kcal + ' kcal</span><span class="rcost">' + eur(rcpp(r)) + ' pro Portion' + (extra || '') + '</span></span></button>';
 VIEW.rezepte = () => {
   const open = S.shop.filter(x => !x.on).length;
-  let h = seg('rseg', [['rezepte', 'Rezepte'], ['einkauf', 'Einkaufsliste' + (open ? ' (' + open + ')' : '')]], ui.rseg);
+  let h = seg('rseg', [['rezepte', 'Rezepte'], ['prep', 'Meal Prep'], ['einkauf', 'Einkauf' + (open ? ' (' + open + ')' : '')]], ui.rseg);
   if (ui.rseg === 'einkauf') return h + viewShop();
-  h += '<input type="search" data-i="rq" placeholder="Rezept oder Zutat suchen" value="' + esc(ui.rq) + '" style="margin-top:10px" aria-label="Rezepte durchsuchen">';
-  h += '<div class="scroll" style="margin-top:8px">' + Object.keys(TAGL).map(k => '<button type="button" class="fchip" data-a="rtag" data-v="' + k + '" aria-pressed="' + (ui.rtag === k) + '">' + TAGL[k] + '</button>').join('') + '</div>';
-  return h + '<div id="rlist">' + rlist() + '</div><p class="sm mut" style="margin-top:12px">Nährwerte sind Circa-Werte pro Portion.</p>';
+  if (ui.rseg === 'prep') return h + viewPrep();
+  const rf = ui.rf || [];
+  h += '<input type="search" data-i="rq" placeholder="Name, Zutat oder Eigenschaft" value="' + esc(ui.rq) + '" style="margin-top:10px" aria-label="Rezepte durchsuchen">';
+  h += '<div class="scroll fbar" style="margin-top:8px" role="group" aria-label="Filter">' + RFL.map(f => '<button type="button" class="fchip" data-a="rf" data-v="' + f[0] + '" aria-pressed="' + (rf.indexOf(f[0]) >= 0) + '">' + f[1] + '</button>').join('') + '</div>';
+  h += '<div class="rtools"><label class="rsort"><span class="sm mut">Sortieren</span><select data-i="rsort" aria-label="Sortierung">' + RSORT.map(s => '<option value="' + s[0] + '"' + ((ui.rsort || 'std') === s[0] ? ' selected' : '') + '>' + s[1] + '</option>').join('') + '</select></label>' +
+    '<label class="rsort"><span class="sm mut">Preise</span><select data-i="rpf" aria-label="Preisniveau">' + Object.keys(PRICEF).map(k => '<option value="' + k + '"' + ((S.set.pf || 'd') === k ? ' selected' : '') + '>' + PRICEF[k][1] + '</option>').join('') + '</select></label></div>';
+  return h + '<div id="rlist">' + rlist() + '</div><p class="sm mut" style="margin-top:12px">Nährwerte sind aus den Zutatenmengen berechnet (Mittelwerte aus Nährwerttabellen). Preise sind Schätzwerte für Eigenmarken, Stand ' + PRICE_DATE + '. Angebote, Region und Markt verändern sie. Gewürze sind nicht eingerechnet.</p>';
 };
 function rlist() {
-  const q = ui.rq.trim().toLowerCase();
-  const rs = RECIPES.filter(r => (ui.rtag === 'alle' || (ui.rtag === 'fav' ? S.favs.indexOf(r.id) >= 0 : r.tags.indexOf(ui.rtag) >= 0)) && (!q || r.t.toLowerCase().indexOf(q) >= 0 || r.ing.some(i => i[2].toLowerCase().indexOf(q) >= 0)));
-  if (!rs.length) return '<p class="empty">' + (ui.rtag === 'fav' ? 'Noch keine Favoriten. Tippe im Rezept auf das Herz.' : 'Nichts gefunden.') + '</p>';
-  return '<div class="rgrid">' + rs.map(r => '<button type="button" class="rc" data-a="ropen" data-v="' + r.id + '"><span class="art" style="background:' + r.art.bg + '">' + dish(r) + (S.favs.indexOf(r.id) >= 0 ? '<span class="heart">' + I.heart + '</span>' : '') + '</span><span class="rb"><b>' + esc(r.t) + '</b><span>' + r.time + ' Min. · ' + r.p + ' g Eiweiß · ' + r.kcal + ' kcal</span></span></button>').join('') + '</div>';
+  const q = ui.rq.trim().toLowerCase(), rf = ui.rf || [];
+  const rs = rSorted(RECIPES.filter(r => rf.every(f => RFF[f] && RFF[f][2](r)) && rMatch(r, q)), ui.rsort || 'std');
+  const head = '<div class="rcount" aria-live="polite">' + rs.length + ' ' + (rs.length === 1 ? 'Rezept' : 'Rezepte') + (rf.length || q ? ' <button type="button" class="lnk" data-a="rfclear">Filter zurücksetzen</button>' : '') + '</div>';
+  if (!rs.length) return head + '<p class="empty">' + (rf.indexOf('fav') >= 0 && !S.favs.length ? 'Noch keine Favoriten. Tippe im Rezept auf das Herz.' : 'Keine Rezepte mit diesen Filtern. Nimm einen Filter heraus.') + '</p>';
+  return head + '<div class="rgrid">' + rs.map(r => rcard(r)).join('') + '</div>';
 }
+/* Meal Prep */
+const MPF = [['fz', 'Einfrierbar', r => r.mp[1]], ['cold', 'Ohne Aufwärmen', r => r.mp[2]], ['quick', 'Schnell vorbereitet', r => r.act <= 15], ['cheap', 'Besonders günstig', r => r.cpp <= 1.2], ['hp', 'High Protein', r => r.p >= 30]];
+function viewPrep() {
+  const d = ui.mpd || 0, mf = ui.mpf || [];
+  let h = '<section class="card"><h2>Meal Prep</h2><p class="note">Einmal kochen, mehrere Tage essen. Wähle, für wie viele Tage du vorkochst: die Portionen passen sich an, die Rezepte halten mindestens so lange im Kühlschrank.</p>' +
+    '<div class="seg" role="group" style="margin-top:10px">' + [[0, 'Alle'], [2, '2 Tage'], [3, '3 Tage'], [4, '4 Tage'], [5, '5 Tage']].map(o => '<button type="button" data-a="mpd" data-v="' + o[0] + '" aria-pressed="' + (d === o[0]) + '">' + o[1] + '</button>').join('') + '</div>' +
+    '<div class="scroll" style="margin-top:8px">' + MPF.map(f => '<button type="button" class="fchip" data-a="mpf" data-v="' + f[0] + '" aria-pressed="' + (mf.indexOf(f[0]) >= 0) + '">' + f[1] + '</button>').join('') + '</div></section>';
+  const rs = rSorted(RECIPES.filter(r => r.mp[0] >= Math.max(2, d) && mf.every(k => MPF.find(f => f[0] === k)[2](r))), ui.rsort === 'std' ? 'cost' : ui.rsort || 'cost');
+  if (!rs.length) return h + '<p class="empty">Keine Meal-Prep-Rezepte mit diesen Filtern.</p>';
+  return h + '<div class="rcount">' + rs.length + ' Rezepte, sortiert nach Preis</div><div class="mplist">' + rs.map(r => {
+    const n = d || r.base;
+    return '<button type="button" class="mpc" data-a="ropen" data-v="' + r.id + '" data-n="' + n + '"><span class="art" style="background:' + r.art.bg + '">' + dish(r) + '</span><span class="t"><b>' + esc(r.t) + '</b>' +
+      '<span>' + n + ' Portionen · ' + r.time + ' Min. gesamt, ' + r.act + ' aktiv</span><span>' + r.p + ' g Eiweiß · ' + r.kcal + ' kcal pro Portion</span>' +
+      '<span class="mptags"><i>hält ' + r.mp[0] + ' Tage</i>' + (r.mp[1] ? '<i>einfrierbar</i>' : '') + (r.mp[2] ? '<i>kalt essbar</i>' : '') + '<i class="mpcost">' + eur(rcost(r, n)) + ' gesamt · ' + eur(rcpp(r)) + '/Portion</i></span></span></button>';
+  }).join('') + '</div>';
+}
+/* Rezept-Detail */
+function storeTxt(r) {
+  if (r.st) return r.st;
+  const a = ['Abgekühlt in luftdichten Dosen bis zu ' + r.mp[0] + ' Tage im Kühlschrank.'];
+  if (r.mp[1]) a.push('Portionsweise einfrieren, bis zu 3 Monate. Über Nacht im Kühlschrank auftauen.');
+  a.push(r.mp[2] ? 'Schmeckt auch kalt.' : 'Gut durcherhitzen, bis es dampft.');
+  return a.join(' ');
+}
+/* Ernährungsplan */
+function planItems(d) { return (S.mplan[d] || []).filter(x => RBY[x.r]); }
+function planCard(d) {
+  if (!planItems(d).length) return '';
+  return '<section class="card"><div class="ch"><h2>Geplant</h2><button type="button" class="lnk" data-a="tab" data-v="rezepte">Rezepte</button></div>' + (S.mplan[d] || []).map((x, i) => {
+    const r = RBY[x.r]; if (!r) return '';
+    return '<div class="entry plan"><button type="button" class="entbtn" data-a="ropen" data-v="' + r.id + '"><span>' + esc(r.t) + '<small>' + x.n + (x.n === 1 ? ' Portion' : ' Portionen') + ' · ' + r.p + ' g Eiweiß pro Portion</small></span></button>' +
+      '<button type="button" class="btn sm" data-a="planeat" data-v="' + i + '">Gegessen</button><button type="button" class="xbtn" data-a="planrm" data-v="' + i + '" aria-label="' + esc(r.t) + ' aus dem Plan nehmen">' + I.x + '</button></div>';
+  }).join('') + '</section>';
+}
+function mealOf(r, n) {
+  const k = n || 1;
+  return { n: r.t, p: Math.round(r.p * k), k: Math.round(r.kcal * k), c: Math.round(r.c * k), f: Math.round(r.f * k), fb: r1(r.fb * k), r: r.id };
+}
+/* Einkaufsliste */
+function shopMerge(k, g, rid) {
+  const ex = S.shop.find(x => !x.on && x.k === k);
+  if (ex) { ex.q = (ex.q || 0) + g; if (rid && ex.r.indexOf(rid) < 0) ex.r.push(rid); }
+  else S.shop.push({ k, n: ING[k].n, u: ING[k].u === 'ml' ? 'ml' : 'g', q: g, r: rid ? [rid] : [], on: false });
+}
+function shopAddRecipe(r, n) { const f = n / r.base; r.items.forEach(x => shopMerge(x.k, x.g * f, r.id)); }
+function shopQty(x) {
+  if (!x.k || !ING[x.k]) return x.q != null ? qtyTxt(x.q, x.u) : '';
+  const I = ING[x.k], g = x.q || 0, base = fmt(g >= 1000 ? Math.round(g / 10) * 10 : g >= 100 ? Math.round(g / 5) * 5 : Math.max(1, Math.round(g)), 0) + ' ' + (I.u === 'ml' ? 'ml' : 'g');
+  if (I.pc && PKG[I.pcn]) { const n = Math.max(1, Math.ceil(g / I.pc - .05)); return base + ' · ' + n + ' ' + (n > 1 ? { Packung: 'Packungen', Becher: 'Becher', Beutel: 'Beutel', Dose: 'Dosen', Glas: 'Gläser', Netz: 'Netze', Liter: 'Liter', Schale: 'Schalen', Bund: 'Bund', 'Stück': 'Stück', Kugel: 'Kugeln' }[I.pcn] : I.pcn); }
+  if (I.pc) { const n = g / I.pc; return base + ' · ≈ ' + fracTxt(n) + ' ' + (n > 1.25 && I.pcn === 'Zehe' ? 'Zehen' : n > 1.25 && I.pcn === 'Scheibe' ? 'Scheiben' : I.pcn); }
+  return base;
+}
+function shopCost(items) {
+  let used = 0, packs = 0;
+  items.forEach(x => { const I = x.k && ING[x.k]; if (!I) return; const g = x.q || 0; used += I.pr * g / 1000; packs += I.pr * (I.pc && PKG[I.pcn] ? Math.max(1, Math.ceil(g / I.pc - .05)) * I.pc : g) / 1000; });
+  return { used: used * pf(), packs: packs * pf(), n: items.filter(x => x.k && ING[x.k]).length };
+}
+function viewShop() {
+  const L = S.shop.map((x, i) => ({ x, i })), open = L.filter(o => !o.x.on), done = L.filter(o => o.x.on), t = today();
+  let h = '';
+  /* geplante Rezepte */
+  const days = Array.from({ length: 7 }, (_, i) => addD(t, i)).filter(d => planItems(d).length);
+  const unshop = days.reduce((a, d) => a + planItems(d).filter(x => !x.sh).length, 0);
+  h += '<section class="card"><div class="ch"><h2>Wochenplan</h2><span class="sm mut">nächste 7 Tage</span></div>';
+  h += days.length ? days.map(d => '<div class="entry"><span><b>' + (d === t ? 'Heute' : DS[wdOf(d)] + ' ' + shortDate(d)) + '</b><small style="display:block" class="mut">' + planItems(d).map(x => esc(RBY[x.r].t) + ' (' + x.n + ')').join(', ') + '</small></span></div>').join('') +
+    (unshop ? '<button type="button" class="btn wide" data-a="shopplan">Zutaten für ' + unshop + (unshop === 1 ? ' geplantes Rezept' : ' geplante Rezepte') + ' hinzufügen</button>' : '<p class="note">Alle geplanten Rezepte sind schon auf der Liste.</p>')
+    : '<p class="empty">Noch nichts geplant. Öffne ein Rezept und tippe auf „Einplanen“. Dann kannst du hier mit einem Tipp die Einkaufsliste für die Woche erstellen.</p>';
+  h += '</section>';
+  /* Liste */
+  const c = shopCost(open.map(o => o.x));
+  h += '<section class="card"><div class="ch"><h2>Einkaufsliste</h2><span class="sm mut">' + open.length + ' offen</span></div>';
+  if (c.n) h += '<div class="shopsum"><div><span>Geschätzt</span><b>' + eur(c.packs) + '</b><small>in ganzen Packungen</small></div><div><span>Davon verbraucht</span><b>' + eur(c.used) + '</b><small>der Rest bleibt im Vorrat</small></div></div><p class="sm mut">' + (PRICEF[S.set.pf] || PRICEF.d)[1] + '-Preise, Schätzwerte (Stand ' + PRICE_DATE + '). ' + (S.set.pf === 'd' || !S.set.pf ? 'Im Supermarkt etwa ' + eur(c.packs * 1.3) + '.' : 'Beim Discounter etwa ' + eur(c.packs / pf()) + '.') + '</p>';
+  if (!L.length) h += '<p class="empty">Die Liste ist leer. Füge Zutaten aus einem Rezept oder dem Wochenplan hinzu.</p>';
+  const groups = {}; open.forEach(o => { const g = o.x.k && ING[o.x.k] ? ING[o.x.k].cat : 's'; (groups[g] = groups[g] || []).push(o); });
+  Object.keys(SHOPCAT).forEach(g => { if (!groups[g]) return; h += '<h3 class="shopg">' + SHOPCAT[g] + '</h3>' + groups[g].map(shopRow).join(''); });
+  if (done.length) h += '<h3 class="shopg">Erledigt</h3>' + done.map(shopRow).join('');
+  h += '<div class="addrow one"><input type="text" id="shopin" placeholder="Eigener Eintrag, z. B. Bananen" aria-label="Eigener Eintrag" enterkeyhint="done"><button type="button" class="btn" data-a="shopadd2">Hinzufügen</button></div></section>';
+  if (L.length) h += '<div class="row2" style="margin-top:12px"><button type="button" class="btn ghost" data-a="shopcopy">Liste kopieren</button><button type="button" class="btn ghost" data-a="shopclean"' + (done.length ? '' : ' disabled') + '>Erledigte entfernen</button></div><button type="button" class="lnk" data-a="shopclear" style="margin-top:6px">Ganze Liste löschen</button>';
+  /* gespeicherte Listen */
+  h += '<section class="card"><h2>Gespeicherte Listen</h2>' + (L.length ? '<div class="addrow one"><input type="text" id="shopname" placeholder="Name, z. B. Meal Prep Woche" aria-label="Name der Liste" enterkeyhint="done"><button type="button" class="btn soft" data-a="shopsave">Speichern</button></div>' : '') +
+    ((S.shopL || []).length ? S.shopL.map((l, i) => '<div class="entry"><span>' + esc(l.n) + '<small class="mut" style="display:block">' + shortDate(l.d) + ' · ' + l.items.length + ' Einträge</small></span><button type="button" class="btn sm soft" data-a="shopload" data-v="' + i + '">Laden</button><button type="button" class="xbtn" data-a="shopldel" data-v="' + i + '" aria-label="Liste ' + esc(l.n) + ' löschen">' + I.x + '</button></div>').join('') : '<p class="note">Speichere eine Liste, um sie nächste Woche wieder zu laden, zum Beispiel deinen Standard-Einkauf.</p>') + '</section>';
+  return h;
+}
+function shopRow(o) {
+  const x = o.x, G = x.k && ING[x.k];
+  return '<div class="shop' + (x.on ? ' on' : '') + '"><button type="button" class="chk" data-a="shoptog" data-v="' + o.i + '" aria-pressed="' + !!x.on + '" aria-label="' + esc(x.n) + ' abhaken">' + I.check + '</button>' +
+    '<span class="t"><b style="font-weight:600">' + esc(x.n) + '</b><span>' + esc(shopQty(x)) + (G ? ' · ca. ' + eur(G.pr * pf() * (G.pc && PKG[G.pcn] ? Math.max(1, Math.ceil((x.q || 0) / G.pc - .05)) * G.pc : (x.q || 0)) / 1000) : '') + (x.r && x.r.length ? ' · ' + x.r.map(id => RBY[id] ? esc(RBY[id].t) : '').filter(Boolean).slice(0, 2).join(', ') + (x.r.length > 2 ? ' +' + (x.r.length - 2) : '') : '') + '</span></span>' +
+    '<button type="button" class="xbtn" data-a="shopdel" data-v="' + o.i + '" aria-label="' + esc(x.n) + ' entfernen">' + I.x + '</button></div>';
+}
+
+
 const PL = { Dose: 'Dosen', Zehe: 'Zehen', Zweig: 'Zweige', Prise: 'Prisen' };
 function qtyTxt(q, u) {
   if (q == null) return '';
@@ -2131,15 +2592,6 @@ function qtyTxt(q, u) {
   q = Math.max(.5, Math.round(q * 2) / 2);
   const w = Math.floor(q), hf = q - w > 0 ? '½' : '', n = (w ? w : '') + hf;
   return u === 'Stk' ? n : n + ' ' + (q > 1 && PL[u] ? PL[u] : u);
-}
-function viewShop() {
-  const L = S.shop.map((x, i) => ({ x, i })).sort((a, b) => (a.x.on ? 1 : 0) - (b.x.on ? 1 : 0));
-  let h = '<section class="card">';
-  if (!L.length) h += '<p class="empty">Die Liste ist leer. Öffne ein Rezept und tippe auf „Zutaten auf die Einkaufsliste“.</p>';
-  h += L.map(o => '<div class="shop' + (o.x.on ? ' on' : '') + '"><button type="button" class="chk" data-a="shoptog" data-v="' + o.i + '" aria-pressed="' + !!o.x.on + '" aria-label="' + esc(o.x.n) + ' abhaken">' + I.check + '</button><span class="t"><b style="font-weight:600">' + esc(qtyTxt(o.x.q, o.x.u)) + '</b> ' + esc(o.x.n) + (o.x.r && o.x.r.length ? '<span>' + o.x.r.map(id => RBY[id] ? esc(RBY[id].t) : '').filter(Boolean).join(', ') + '</span>' : '') + '</span><button type="button" class="xbtn" data-a="shopdel" data-v="' + o.i + '" aria-label="Entfernen">' + I.x + '</button></div>').join('');
-  h += '<div class="addrow" style="grid-template-columns:minmax(0,1fr) auto"><input type="text" id="shopin" placeholder="Eigener Eintrag, z. B. Bananen" aria-label="Eigener Eintrag"><button type="button" class="btn" data-a="shopadd2">Hinzufügen</button></div></section>';
-  if (L.length) h += '<div class="row2" style="margin-top:12px"><button type="button" class="btn ghost" data-a="shopcopy">Liste kopieren</button><button type="button" class="btn ghost" data-a="shopclean">Erledigte entfernen</button></div><button type="button" class="lnk" data-a="shopclear" style="margin-top:6px">Ganze Liste löschen</button>';
-  return h;
 }
 
 /* ================= Blätter (Bottom Sheets) ================= */
@@ -2162,7 +2614,7 @@ SHEET.settings = () => {
   const gh = ghCfg();
   return head('Einstellungen') +
     '<label class="f">Name<input type="text" data-i="sname" value="' + esc(S.set.name) + '" placeholder="optional"></label>' +
-    '<label class="f">Körpergewicht in kg<input type="text" inputmode="decimal" data-i="skg" value="' + (S.set.kg ? fmt(S.set.kg) : '') + '" placeholder="78"></label>' +
+    '<label class="f">Körpergewicht in kg<input type="text" inputmode="decimal" enterkeyhint="done" autocomplete="off" data-i="skg" value="' + (S.set.kg ? fmt(S.set.kg) : '') + '" placeholder="78"></label>' +
     '<div class="f">Eiweiß pro kg Körpergewicht</div><div class="seg" style="margin-top:6px">' + [1.6, 1.8, 2].map(v => '<button type="button" data-a="sprot" data-v="' + v + '" aria-pressed="' + (S.set.prot === v) + '">' + fmt(v) + ' g</button>').join('') + '</div>' +
     '<div class="f">Wasserziel</div><div class="stepper" style="margin-top:6px"><button type="button" data-a="swater" data-v="-1" aria-label="Weniger">−</button><b>' + fmt(S.set.water * .25, 2) + ' l</b><button type="button" data-a="swater" data-v="1" aria-label="Mehr">+</button></div>' +
     '<div class="f">Tagesziele</div><p class="sm mut">Leer lassen für automatische Werte aus Gewicht und Eiweißziel.</p><div class="row3">' +
@@ -2211,14 +2663,28 @@ SHEET.ex = o => {
 };
 SHEET.recipe = o => {
   const r = RBY[o.id], n = ui.portions[r.id] || r.base, f = n / r.base, fav = S.favs.indexOf(r.id) >= 0;
-  return '<div class="ph"><h2>' + esc(r.t) + '</h2><button type="button" class="ib" data-a="fav" data-v="' + r.id + '" aria-label="Als Favorit merken" aria-pressed="' + fav + '" style="color:var(--red)">' + (fav ? I.heart : I.heartO) + '</button><button type="button" class="ib" data-a="close" aria-label="Schließen">' + I.x + '</button></div>' +
-    '<div class="chips">' + r.tags.map(t => '<span class="chip">' + TAGL[t] + '</span>').join('') + '</div><div class="rart" style="background:' + r.art.bg + '">' + dish(r) + '</div>' +
-    '<div class="macros"><div><b>' + r.kcal + '</b><span>kcal</span></div><div><b>' + r.p + ' g</b><span>Eiweiß</span></div><div><b>' + r.c + ' g</b><span>Kohlenh.</span></div><div><b>' + r.f + ' g</b><span>Fett</span></div></div><p class="sm mut" style="margin-top:6px">Circa pro Portion · ' + r.time + ' Minuten</p>' +
-    '<div class="ch" style="margin-top:18px"><h3>Zutaten für ' + (n === 1 ? '1 Portion' : n + ' Portionen') + '</h3><div class="stepper"><button type="button" data-a="port" data-v="-1" aria-label="Weniger Portionen">−</button><b>' + n + '</b><button type="button" data-a="port" data-v="1" aria-label="Mehr Portionen">+</button></div></div>' +
-    '<ul class="ing">' + r.ing.map(i => '<li><span>' + esc(qtyTxt(i[0] == null ? null : i[0] * f, i[1])) + '</span>' + esc(i[2]) + '</li>').join('') + '</ul>' +
-    '<h3 style="margin-top:18px">Zubereitung</h3><ol class="steps">' + r.steps.map(s => '<li><span>' + esc(s) + '</span></li>').join('') + '</ol>' +
-    '<div class="banner" style="background:var(--court-soft)"><b>Tipp</b>' + esc(r.tip) + '</div>' +
-    '<button type="button" class="btn wide" data-a="eat" data-v="' + r.id + '">Heute gegessen (1 Portion)</button><button type="button" class="btn ghost wide" data-a="shopadd" data-v="' + r.id + '">Zutaten auf die Einkaufsliste</button>';
+  const chips = [CATL[r.cat], r.vegan ? 'Vegan' : r.veg ? 'Vegetarisch' : ''].concat(RFL.filter(x => ['hp', 'budget', 'mp', 'low', 'mus', 'pre', 'post'].indexOf(x[0]) >= 0 && x[2](r)).map(x => x[1])).filter(Boolean);
+  const T = k => fmt(Math.round(r[k] * n), 0);
+  let h = '<div class="ph"><h2>' + esc(r.t) + '</h2><button type="button" class="ib" data-a="fav" data-v="' + r.id + '" aria-label="Als Favorit merken" aria-pressed="' + fav + '" style="color:var(--red)">' + (fav ? I.heart : I.heartO) + '</button><button type="button" class="ib" data-a="close" aria-label="Schließen">' + I.x + '</button></div>' +
+    '<div class="rart" style="background:' + r.art.bg + '">' + dish(r) + '</div>' + (r.d ? '<p class="rdesc">' + esc(r.d) + '</p>' : '') +
+    '<div class="chips">' + chips.map(c => '<span class="chip">' + c + '</span>').join('') + '</div>' +
+    '<div class="macros m5"><div><b>' + r.kcal + '</b><span>kcal</span></div><div><b>' + r.p + ' g</b><span>Eiweiß</span></div><div><b>' + r.c + ' g</b><span>Kohlenh.</span></div><div><b>' + r.f + ' g</b><span>Fett</span></div><div><b>' + fmt(r.fb, 0) + ' g</b><span>Ballastst.</span></div></div>' +
+    '<p class="sm mut" style="margin-top:6px">Pro Portion, berechnet aus den Zutaten.</p>' +
+    '<div class="rfacts"><div><span>Zeit</span><b>' + r.time + ' Min.</b><small>' + r.act + ' Min. aktiv</small></div><div><span>Pro Portion</span><b>' + eur(rcpp(r)) + '</b><small>geschätzt</small></div><div><span>Gesamt (' + n + ')</span><b>' + eur(rcost(r, n)) + '</b><small>' + (PRICEF[S.set.pf] || PRICEF.d)[1] + '-Preise</small></div></div>' +
+    '<div class="ch" style="margin-top:18px"><h3>Zutaten für ' + (n === 1 ? '1 Portion' : n + ' Portionen') + '</h3><div class="stepper"><button type="button" data-a="port" data-v="-1" aria-label="Weniger Portionen"' + (n <= 1 ? ' disabled' : '') + '>−</button><b>' + n + '</b><button type="button" data-a="port" data-v="1" aria-label="Mehr Portionen"' + (n >= 20 ? ' disabled' : '') + '>+</button></div></div>' +
+    '<ul class="ing">' + r.items.map(x => { const q = ingQty(x.k, x.g * f); return '<li><span>' + q.t + '</span>' + esc(ING[x.k].n) + (q.hint ? ' <small>' + q.hint + '</small>' : '') + '</li>'; }).join('') + '</ul>' +
+    (r.sp ? '<p class="sm mut" style="margin-top:6px">Außerdem: ' + esc(r.sp) + '</p>' : '') +
+    (n !== 1 ? '<p class="sm" style="margin-top:8px">Alle ' + n + ' Portionen zusammen: <b>' + T('kcal') + ' kcal</b>, ' + T('p') + ' g Eiweiß, ' + T('c') + ' g Kohlenhydrate, ' + T('f') + ' g Fett.</p>' : '') +
+    '<h3 style="margin-top:18px">Zubereitung</h3><ol class="steps">' + r.steps.map(s => '<li><span>' + esc(s) + '</span></li>').join('') + '</ol>';
+  if (r.mp[0]) h += '<div class="mpbox"><h3>Aufbewahrung</h3><div class="mpgrid"><div><span>Kühlschrank</span><b>' + r.mp[0] + (r.mp[0] === 1 ? ' Tag' : ' Tage') + '</b></div><div><span>Einfrieren</span><b>' + (r.mp[1] ? 'Ja' : 'Nein') + '</b></div><div><span>Kalt essbar</span><b>' + (r.mp[2] ? 'Ja' : 'Nein') + '</b></div></div><p>' + esc(storeTxt(r)) + '</p></div>';
+  if (r.tip) h += '<div class="banner" style="background:var(--court-soft)"><b>Tipp</b>' + esc(r.tip) + '</div>';
+  h += '<button type="button" class="btn wide" data-a="eat" data-v="' + r.id + '">Heute gegessen (1 Portion)</button>' +
+    '<div class="row2" style="margin-top:10px"><button type="button" class="btn ghost" data-a="planopen" aria-expanded="' + !!ui.planOpen + '">Einplanen</button><button type="button" class="btn ghost" data-a="shopadd" data-v="' + r.id + '">Auf die Einkaufsliste</button></div>';
+  if (ui.planOpen) {
+    const t = today();
+    h += '<div class="planpick"><span class="sm mut">Für welchen Tag? (' + n + (n === 1 ? ' Portion' : ' Portionen') + ')</span><div class="chips">' + Array.from({ length: 7 }, (_, i) => { const d = addD(t, i); return '<button type="button" class="fchip" data-a="plan" data-v="' + d + '">' + (i === 0 ? 'Heute' : i === 1 ? 'Morgen' : DS[wdOf(d)] + ' ' + pd(d).getDate() + '.') + '</button>'; }).join('') + '</div></div>';
+  }
+  return h;
 };
 SHEET.meal = () => head('Mahlzeit eintragen') + '<label class="f">Was?<input type="text" id="mn" placeholder="z. B. Döner mit Hähnchen"></label><div class="row2"><label class="f">Eiweiß in g<input type="text" inputmode="decimal" id="mp" placeholder="30"></label><label class="f">kcal (optional)<input type="text" inputmode="decimal" id="mk" placeholder="600"></label></div><button type="button" class="btn wide" data-a="madd">Eintragen</button>';
 SHEET.confirm = o => head(o.title) + '<p style="margin-top:6px">' + o.msg + '</p><button type="button" class="btn danger wide" data-a="' + o.yes + '">' + o.label + '</button><button type="button" class="btn ghost wide" data-a="close">Abbrechen</button>';
@@ -2665,19 +3131,25 @@ function render() {
   drawCharts();
 }
 function renderSheet() { if (!ui.sheet) return; memo = {}; charts = []; const p = $('#panel'), y = p.scrollTop; p.innerHTML = sheetHTML(); p.scrollTop = y; drawCharts(); }
-function openSheet(o) { ui.sheet = o; $('#panel').scrollTop = 0; renderSheet(); $('#sheet').hidden = false; document.body.style.overflow = 'hidden'; $('#panel').focus(); }
-function closeSheet() { const c = ui.cam; if (c && c.ctl) { c.ctl.abort(); c.ctl = null; } if (c && (c.edit || c.st !== 'res')) ui.cam = null; ui.sheet = null; $('#sheet').hidden = true; document.body.style.overflow = ''; render(); }
+function openSheet(o) { clearTimeout(closeT); $('#sheet').classList.remove('closing'); ui.sheet = o; $('#panel').scrollTop = 0; renderSheet(); $('#sheet').hidden = false; document.body.style.overflow = 'hidden'; $('#panel').focus(); }
+function closeSheet() { const c = ui.cam; if (c && c.ctl) { c.ctl.abort(); c.ctl = null; } if (c && (c.edit || c.st !== 'res')) ui.cam = null; ui.sheet = null;
+  const sh = $('#sheet'), done = () => { if (ui.sheet) return; sh.hidden = true; sh.classList.remove('closing'); document.body.style.overflow = ''; };
+  if (motionOK() && !sh.hidden) { sh.classList.add('closing'); clearTimeout(closeT); closeT = setTimeout(done, 180); } else done();
+  render(); }
 let toastT = null;
-function toast(m) { const el = $('#toast'); el.textContent = m; el.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => { el.hidden = true; }, 2400); }
+function toast(m) { const el = $('#toast'); el.textContent = m; el.hidden = false; el.classList.remove('tin'); void el.offsetWidth; el.classList.add('tin'); clearTimeout(toastT); toastT = setTimeout(() => { el.hidden = true; }, 2400); }
 function go(tab) {
   ui.tab = TITLES[tab] ? tab : 'heute'; if (ui.tab !== 'plan') ui.edit = null;
   try { if (location.hash !== '#' + ui.tab) history.replaceState(null, '', '#' + ui.tab); } catch (e) { /* ignorieren */ }
-  render(); window.scrollTo(0, 0);
+  render(); window.scrollTo(0, 0); enterFx();
 }
 function future() { if (ui.date > today()) { toast('Dieser Tag kommt noch. Abhaken geht ab ' + DL[wdOf(ui.date)] + '.'); return true; } return false; }
 function findItem(id) { let f = null; session(ui.date).secs.forEach(sc => sc.items.forEach(it => { if (it.id === id && !f) f = it; })); return f; }
 function afterTick() {
+  const pi = $('#ses .prog i'), old = pi ? pi.style.width : '';
   homeTick(); save(); render();
+  const ni = $('#ses .prog i'); if (ni && old && motionOK()) { const nw = ni.style.width; ni.style.transition = 'none'; ni.style.width = old; void ni.offsetWidth; ni.style.transition = ''; ni.style.width = nw; }
+  if (tickSel && motionOK()) { const el = document.querySelector(tickSel); if (el) el.classList.add('tick'); } tickSel = null;
   const p = prog(ui.date), e = S.log[ui.date];
   if (p.tot && p.got === p.tot && e && !e.fin) toast('Alles erledigt. Tippe auf „Training abschließen“.');
 }
@@ -2692,6 +3164,60 @@ function importData(txt) {
   S = o.v === 4 ? sanitize(o) : sanitize(migrate(o)); libSync(); save(); closeSheet(); toast('Backup wiederhergestellt');
 }
 
+/* ================= Bedienung: Tastatur, Animationen, Feedback ================= */
+const motionOK = () => { try { return matchMedia('(prefers-reduced-motion: no-preference)').matches; } catch (e) { return false; } };
+let enterT = null, closeT = null, tickSel = null;
+/* Seitenwechsel: Inhalte sanft einblenden, Balken wachsen, Zahlen zählen hoch */
+function enterFx() {
+  const m = $('#main'); if (!m || !motionOK()) return;
+  m.classList.remove('vin'); void m.offsetWidth; m.classList.add('vin');
+  clearTimeout(enterT); enterT = setTimeout(() => m.classList.remove('vin'), 700);
+  countUp(m);
+}
+function countUp(root) {
+  root.querySelectorAll('.tile b, .mbar .lab b, .ring .rv, .hero .big, .ckin ~ .x, .shopsum b').forEach(el => {
+    const tn = Array.from(el.childNodes).find(n => n.nodeType === 3 && /\d/.test(n.nodeValue)); if (!tn) return;
+    const m = /^(\D*)(\d[\d.]*)(,\d+)?(.*)$/.exec(tn.nodeValue); if (!m || m[3]) return;
+    const target = parseInt(m[2].replace(/\./g, ''), 10); if (!(target > 3) || target > 100000) return;
+    const t0 = performance.now(), dur = 450;
+    const step = now => { const k = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - k, 3); tn.nodeValue = m[1] + Math.round(target * e).toLocaleString('de-DE') + m[4]; if (k < 1) requestAnimationFrame(step); };
+    tn.nodeValue = m[1] + '0' + m[4]; requestAnimationFrame(step);
+  });
+}
+function listFx(box) { if (!box || !motionOK()) return; box.classList.remove('fx'); void box.offsetWidth; box.classList.add('fx'); setTimeout(() => box.classList.remove('fx'), 320); }
+/* Eingabefehler sanft am Feld anzeigen */
+function fieldErr(inputId, errId, msg) {
+  const inp = $('#' + inputId), er = $('#' + errId);
+  if (er) { er.textContent = msg; er.hidden = false; }
+  if (inp) { inp.classList.add('bad'); inp.setAttribute('aria-invalid', 'true'); if (er) inp.setAttribute('aria-describedby', errId); if (motionOK()) { inp.classList.remove('shake'); void inp.offsetWidth; inp.classList.add('shake'); } inp.focus(); }
+}
+/* Tastatur: sichtbaren Bereich messen, Sheets darüber halten, Navigation beim Tippen ausblenden */
+const VV = window.visualViewport || null;
+function vvSync() {
+  if (!VV) return;
+  const kb = Math.max(0, Math.round(window.innerHeight - VV.height - VV.offsetTop));
+  const st = document.documentElement.style; st.setProperty('--kb', kb + 'px'); st.setProperty('--vvh', Math.round(VV.height) + 'px');
+}
+if (VV) { VV.addEventListener('resize', vvSync); VV.addEventListener('scroll', vvSync); }
+const isField = el => !!el && el.matches && el.matches('input:not([type=checkbox]):not([type=radio]):not([type=file]):not([type=button]),textarea,select');
+document.addEventListener('focusin', ev => {
+  const el = ev.target; if (!isField(el)) return;
+  document.body.classList.add('typing');
+  setTimeout(() => {
+    if (document.activeElement !== el) return; vvSync();
+    const r = el.getBoundingClientRect(), vh = VV ? VV.height : window.innerHeight;
+    if (r.bottom > vh - 24 || r.top < 64) el.scrollIntoView({ block: 'center', behavior: motionOK() ? 'smooth' : 'auto' });
+  }, 320);
+});
+document.addEventListener('focusout', () => setTimeout(() => { if (!isField(document.activeElement)) { document.body.classList.remove('typing'); vvSync(); } }, 80));
+/* Enter speichert in einzeiligen Formularen */
+document.addEventListener('keydown', ev => {
+  if (ev.key !== 'Enter') return; const el = ev.target;
+  if (el && el.dataset && el.dataset.enter && ACT[el.dataset.enter]) { ev.preventDefault(); ACT[el.dataset.enter](el.dataset.v, el); }
+  else if (el && el.id === 'shopin') { ev.preventDefault(); ACT.shopadd2(); }
+});
+document.addEventListener('input', ev => { const el = ev.target; if (el && el.classList && el.classList.contains('bad')) { el.classList.remove('bad'); el.removeAttribute('aria-invalid'); const er = el.getAttribute('aria-describedby') && $('#' + el.getAttribute('aria-describedby')); if (er) er.hidden = true; } });
+
 /* ================= Aktionen ================= */
 const ACT = {
   tab: v => { if (v === 'heute') ui.date = today(); if (v === 'plan') ui.edit = null; if (ui.sheet) { ui.sheet = null; $('#sheet').hidden = true; document.body.style.overflow = ''; } go(v); },
@@ -2701,9 +3227,9 @@ const ACT = {
   today: () => { ui.date = today(); render(); },
   gotoday: v => { ui.date = v; go('heute'); },
   kneetab: () => { ui.pseg = 'knie'; go('plan'); },
-  seg: (v, b) => { ui[b.dataset.k] = v; render(); },
-  set: (v, b) => { if (future()) return; const it = findItem(v); if (!it) return; const e = E(ui.date), i = +b.dataset.i, cur = Math.min(it.n, e.done[v] || 0); e.done[v] = cur > i ? i : i + 1; if (!e.done[v]) delete e.done[v]; afterTick(); },
-  all: v => { if (future()) return; const it = findItem(v); if (!it) return; const e = E(ui.date), cur = Math.min(it.n, e.done[v] || 0); if (cur >= it.n) delete e.done[v]; else e.done[v] = it.n; afterTick(); },
+  seg: (v, b) => { ui[b.dataset.k] = v; render(); enterFx(); },
+  set: (v, b) => { if (future()) return; const it = findItem(v); if (!it) return; tickSel = '[data-a=set][data-v="' + v + '"][data-i="' + b.dataset.i + '"]'; const e = E(ui.date), i = +b.dataset.i, cur = Math.min(it.n, e.done[v] || 0); e.done[v] = cur > i ? i : i + 1; if (!e.done[v]) delete e.done[v]; afterTick(); },
+  all: v => { if (future()) return; const it = findItem(v); if (!it) return; tickSel = '[data-a=all][data-v="' + v + '"]'; const e = E(ui.date), cur = Math.min(it.n, e.done[v] || 0); if (cur >= it.n) delete e.done[v]; else e.done[v] = it.n; afterTick(); },
   exopen: v => { ui.open[v] = !ui.open[v]; render(); },
   knee: (v, b) => { if (future()) return; const f = b.dataset.f, n = +v, k = S.knee[ui.date] || (S.knee[ui.date] = {}); if (k[f] === n) delete k[f]; else k[f] = n; if (!Object.keys(k).length) delete S.knee[ui.date]; save(); render(); },
   finish: () => openSheet({ k: 'finish' }),
@@ -2774,9 +3300,9 @@ const ACT = {
   lcat: v => { ui.lcat = v; ui.lq = ui.lq || ''; if (ui.sheet && ui.sheet.k === 'pick') renderSheet(); else render(); },
   exinfo: v => openSheet({ k: 'ex', id: v }),
   exto: v => { const tid = $('#exto').value, t = S.tpl[tid], L = LIB[v]; if (!t || !L) return; const sec = t.kind === 'rest' ? 'items' : L.ph ? 'jumps' : L.cat === 'dehnen' ? 'cool' : 'items'; t[sec].push({ id: v }); save(); toast('Zu „' + t.name + '“ hinzugefügt'); },
-  jadd: () => { const cm = num($('#jcm').value), d = $('#jd').value || today(); if (!(cm > 0 && cm < 400) || !okISO(d)) { toast('Bitte eine Höhe in cm eingeben.'); return; } S.jump.push({ id: Date.now(), date: d, cm: Math.round(cm * 10) / 10, type: ui.jt }); save(); render(); toast('Messung gespeichert'); },
+  jadd: () => { const cm = num($('#jcm').value), d = $('#jd').value || today(); if (!(cm > 0 && cm < 400)) { fieldErr('jcm', 'jerr', 'Bitte eine Höhe zwischen 1 und 400 cm eingeben, zum Beispiel 52.'); return; } if (!okISO(d) || d > today()) { fieldErr('jd', 'jerr', 'Bitte ein Datum bis heute wählen.'); return; } const id = Date.now(); S.jump.push({ id, date: d, cm: Math.round(cm * 10) / 10, type: ui.jt }); ui.freshB = id; save(); render(); toast('Messung gespeichert: ' + fmt(Math.round(cm * 10) / 10) + ' cm'); },
   jdel: v => { S.jump = S.jump.filter(j => String(j.id) !== v); save(); render(); },
-  badd: () => { const kg = num($('#bkg').value), d = $('#bd').value || today(); if (!(kg > 30 && kg < 200) || !okISO(d)) { toast('Bitte ein Gewicht in kg eingeben.'); return; } S.body.push({ id: Date.now(), date: d, kg: Math.round(kg * 10) / 10 }); const last = S.body.slice().sort((a, b) => a.date < b.date ? -1 : 1).pop(); S.set.kg = last.kg; save(); render(); toast('Gewicht gespeichert'); },
+  badd: () => { const kg = num($('#bkg').value), d = $('#bd').value || today(); if (!(kg >= 30 && kg <= 250)) { fieldErr('bkg', 'berr', 'Bitte ein Gewicht zwischen 30 und 250 kg eingeben, zum Beispiel 78,5.'); return; } if (!okISO(d) || d > today()) { fieldErr('bd', 'berr', 'Bitte ein Datum bis heute wählen.'); return; } const bid = Date.now(); ui.freshB = bid; S.body.push({ id: bid, date: d, kg: Math.round(kg * 10) / 10 }); const last = S.body.slice().sort((a, b) => a.date < b.date ? -1 : 1).pop(); S.set.kg = last.kg; save(); render(); toast('Gewicht gespeichert: ' + fmt(Math.round(kg * 10) / 10) + ' kg'); },
   bdel: v => { S.body = S.body.filter(b => String(b.id) !== v); save(); render(); },
   fday: v => { const d = addD(ui.fdate, +v); if (d > today()) return; ui.fdate = d; render(); },
   water: v => { const f = foodW(ui.fdate), n = +v; f.water = f.water === n ? n - 1 : n; save(); render(); },
@@ -2822,27 +3348,31 @@ const ACT = {
   },
   aioff: () => { aiPut({ key: null }); renderSheet(); toast('Schlüssel entfernt'); },
   aimode: v => { aiPut({ mode: v === 'claude' ? 'claude' : null }); if (v === 'claude') sampleInit(); renderSheet(); },
-  rtag: v => { ui.rtag = v; render(); },
-  ropen: v => openSheet({ k: 'recipe', id: v }),
-  port: v => { const r = RBY[ui.sheet.id]; ui.portions[r.id] = Math.max(1, Math.min(12, (ui.portions[r.id] || r.base) + (+v))); renderSheet(); },
+  rf: v => { const a = ui.rf || (ui.rf = []), i = a.indexOf(v); if (i >= 0) a.splice(i, 1); else a.push(v); const box = $('#rlist'); if (box) { document.querySelectorAll('[data-a=rf]').forEach(b => b.setAttribute('aria-pressed', a.indexOf(b.dataset.v) >= 0)); box.innerHTML = rlist(); listFx(box); } else render(); },
+  rfclear: () => { ui.rf = []; ui.rq = ''; render(); },
+  mpd: v => { ui.mpd = +v; render(); },
+  mpf: v => { const a = ui.mpf || (ui.mpf = []), i = a.indexOf(v); if (i >= 0) a.splice(i, 1); else a.push(v); render(); },
+  ropen: (v, b) => { if (!RBY[v]) return; if (b && b.dataset && b.dataset.n) ui.portions[v] = Math.max(1, Math.min(20, +b.dataset.n)); ui.planOpen = false; openSheet({ k: 'recipe', id: v }); },
+  port: v => { const r = RBY[ui.sheet.id]; ui.portions[r.id] = Math.max(1, Math.min(20, (ui.portions[r.id] || r.base) + (+v))); renderSheet(); },
+  eat: v => { const r = RBY[v], d = today(), f = foodW(d); f.meals.push(mealOf(r, 1)); if (r.p >= 25) f.h.prot = 1; ui.fresh = 'm' + (f.meals.length - 1); save(); closeSheet(); toast('Eingetragen: ' + r.p + ' g Eiweiß, ' + r.kcal + ' kcal'); },
+  planopen: () => { ui.planOpen = !ui.planOpen; renderSheet(); },
+  plan: v => { const r = RBY[ui.sheet.id], n = ui.portions[r.id] || r.base; if (!okISO(v)) return; (S.mplan[v] || (S.mplan[v] = [])).push({ r: r.id, n }); ui.planOpen = false; save(); renderSheet(); toast(esc(r.t).slice(0, 40) + ': ' + (v === today() ? 'heute' : DS[wdOf(v)] + ' ' + shortDate(v)) + ' eingeplant'); },
+  planeat: v => { const d = ui.fdate, L = S.mplan[d] || [], x = L[+v], r = x && RBY[x.r]; if (!r) return; const f = foodW(d); f.meals.push(mealOf(r, 1)); if (r.p >= 25) f.h.prot = 1; ui.fresh = 'm' + (f.meals.length - 1); if (x.n > 1) x.n--; else L.splice(+v, 1); if (!L.length) delete S.mplan[d]; save(); render(); toast('Eingetragen: ' + r.p + ' g Eiweiß'); },
+  planrm: v => { const d = ui.fdate, L = S.mplan[d] || []; L.splice(+v, 1); if (!L.length) delete S.mplan[d]; save(); render(); },
+  shopplan: () => { const t = today(); let n = 0; for (let i = 0; i < 7; i++) (S.mplan[addD(t, i)] || []).forEach(x => { if (!x.sh && RBY[x.r]) { shopAddRecipe(RBY[x.r], x.n); x.sh = 1; n++; } }); save(); render(); toast(n ? 'Zutaten für ' + n + (n === 1 ? ' Rezept' : ' Rezepte') + ' zusammengeführt' : 'Nichts Neues hinzuzufügen'); },
+  shopadd: v => { const r = RBY[v], n = ui.portions[r.id] || r.base; shopAddRecipe(r, n); save(); toast('Zutaten für ' + n + (n === 1 ? ' Portion' : ' Portionen') + ' auf der Liste'); render(); },
+  shopsave: () => { const el = $('#shopname'), nm = ((el && el.value) || '').trim().slice(0, 40) || 'Liste vom ' + shortDate(today()); const items = clone(S.shop.filter(x => !x.on)); if (!items.length) { toast('Keine offenen Einträge zum Speichern.'); return; } S.shopL = [{ n: nm, d: today(), items: items.map(x => Object.assign(x, { on: false })) }].concat(S.shopL || []).slice(0, 12); save(); render(); toast('Liste „' + nm + '“ gespeichert'); },
+  shopload: v => { const l = (S.shopL || [])[+v]; if (!l) return; l.items.forEach(x => { if (x.k && ING[x.k]) { shopMerge(x.k, x.q || 0, null); const ex = S.shop.find(y => !y.on && y.k === x.k); (x.r || []).forEach(id => { if (ex.r.indexOf(id) < 0) ex.r.push(id); }); } else if (!S.shop.some(y => !y.on && y.n === x.n)) S.shop.push(Object.assign(clone(x), { on: false })); }); save(); render(); toast('„' + l.n + '“ geladen'); },
+  shopldel: v => { (S.shopL || []).splice(+v, 1); save(); render(); },
+  shopcopy: () => { const open = S.shop.filter(x => !x.on), g = {}; open.forEach(x => { const c = x.k && ING[x.k] ? ING[x.k].cat : 's'; (g[c] = g[c] || []).push(x); }); copyText(Object.keys(SHOPCAT).filter(c => g[c]).map(c => SHOPCAT[c] + ':\n' + g[c].map(x => '- ' + x.n + (shopQty(x) ? ' (' + shopQty(x) + ')' : '')).join('\n')).join('\n\n') || 'Alles erledigt', 'Einkaufsliste'); },
   fav: v => { const i = S.favs.indexOf(v); if (i >= 0) S.favs.splice(i, 1); else S.favs.push(v); save(); render(); },
-  eat: v => { const r = RBY[v], d = today(); foodW(d).meals.push({ n: r.t, p: r.p, k: r.kcal, r: r.id }); const f = foodW(d); if (r.p >= 25) f.h.prot = 1; save(); closeSheet(); toast('+' + r.p + ' g Eiweiß eingetragen'); },
-  shopadd: v => {
-    const r = RBY[v], f = (ui.portions[r.id] || r.base) / r.base;
-    r.ing.forEach(i => {
-      const q = i[0] == null ? null : i[0] * f, ex = S.shop.find(x => !x.on && x.n === i[2] && x.u === i[1]);
-      if (ex) { if (q != null && ex.q != null) ex.q += q; if (ex.r.indexOf(r.id) < 0) ex.r.push(r.id); }
-      else S.shop.push({ n: i[2], u: i[1], q, r: [r.id], on: false });
-    });
-    save(); toast('Zutaten auf der Einkaufsliste'); render();
-  },
   shoptog: v => { const x = S.shop[+v]; if (x) x.on = !x.on; save(); render(); },
   shopdel: v => { S.shop.splice(+v, 1); save(); render(); },
   shopadd2: () => { const el = $('#shopin'), n = el.value.trim(); if (!n) return; S.shop.push({ n: n.slice(0, 80), u: '', q: null, r: [], on: false }); save(); render(); const ni = $('#shopin'); if (ni) ni.focus(); },
   shopclean: () => { S.shop = S.shop.filter(x => !x.on); save(); render(); },
   shopclear: () => openSheet({ k: 'confirm', title: 'Liste löschen?', msg: 'Alle Einträge der Einkaufsliste werden entfernt.', yes: 'shopclear2', label: 'Liste löschen' }),
   shopclear2: () => { S.shop = []; save(); closeSheet(); },
-  shopcopy: () => copyText(S.shop.filter(x => !x.on).map(x => '- ' + (x.q != null ? qtyTxt(x.q, x.u) + ' ' : '') + x.n).join('\n') || 'Alles erledigt', 'Einkaufsliste'),
+
   sprot: v => { S.set.prot = +v; save(); render(); },
   swater: v => { S.set.water = Math.max(4, Math.min(16, S.set.water + (+v))); save(); render(); },
   ghon: () => { const tok = ($('#ghtok').value || '').trim(); if (!tok) { toast('Bitte ein Token einfügen.'); return; } ghSave({ token: tok }); cloudMsg('Verbinde …'); ghStart().then(ok => { toast(ok ? 'Mit GitHub verbunden' : 'Verbindung fehlgeschlagen'); if (!ok) ghSave(null); render(); }); },
@@ -2877,8 +3407,10 @@ document.addEventListener('change', ev => {
   const el = ev.target, k = el.dataset && el.dataset.i; if (!k) return;
   if (k === 'tkind') { S.tpl[ui.edit].kind = el.value; save(); render(); }
   else if (k === 'kx') { ui.kx = el.value; render(); }
+  else if (k === 'rsort') { ui.rsort = el.value; render(); }
+  else if (k === 'rpf') { S.set.pf = PRICEF[el.value] ? el.value : 'd'; save(); render(); }
   else if (k === 'hr') render();
-  else if (k === 'skg') { const n = num(el.value); S.set.kg = n > 30 && n < 200 ? Math.round(n * 10) / 10 : null; save(); render(); }
+  else if (k === 'skg') { const n = num(el.value); if (el.value.trim() && !(n >= 30 && n <= 250)) { toast('Bitte ein Gewicht zwischen 30 und 250 kg eingeben.'); el.classList.add('bad'); return; } S.set.kg = n >= 30 && n <= 250 ? Math.round(n * 10) / 10 : null; save(); render(); toast(S.set.kg ? 'Gewicht gespeichert: ' + fmt(S.set.kg) + ' kg' : 'Gewicht entfernt'); }
   else if (k === 'sname' || k === 'tname') render();
   else if (k === 'camfile') { const fl = el.files && el.files[0]; camFile(fl); el.value = ''; }
   else if (k === 'cg') { const it = ui.cam && ui.cam.items[+el.dataset.v]; if (it) el.value = it.g; }
@@ -2988,7 +3520,7 @@ function initCloud() {
 /* ================= Start ================= */
 load();
 { const h0 = location.hash.slice(1); if (TITLES[h0]) ui.tab = h0; }
-render();
+render(); enterFx(); vvSync();
 if (migrated) toast('Deine bisherigen Daten wurden übernommen');
 initCloud();
 sampleInit();
