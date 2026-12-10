@@ -371,6 +371,38 @@ textarea.dishin:focus{background:var(--sf)}
 .entbtn small{display:block;color:var(--mut);font-size:13px}
 .entbtn svg{width:18px;height:18px;color:var(--court);flex:none}
 @media (max-width:380px){.camsum{grid-template-columns:1fr;justify-items:center}.camsum .leg{width:100%}}
+/* Home Workout */
+.modeseg{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--sf);border-radius:16px;padding:5px;margin-top:12px}
+.modeseg button{display:flex;align-items:center;justify-content:center;gap:6px;min-height:48px;border:0;border-radius:12px;background:none;color:var(--mut);font:700 clamp(13px,4vw,16px)/1 var(--fd);letter-spacing:.02em;padding:0 6px;white-space:nowrap}
+.modeseg button svg{width:18px;height:18px;flex:none}
+@media (max-width:370px){.modeseg button svg{display:none}}
+.modeseg button[aria-pressed=true]{background:var(--ink);color:var(--bg);box-shadow:0 2px 6px rgba(0,0,0,.18)}
+.modeseg button[data-v=home][aria-pressed=true]{background:var(--green);color:#fff}
+.hex .exn{font-weight:600}
+.hmini{display:flex;align-items:center;flex-wrap:wrap;gap:4px 10px;margin-top:4px;font-size:13px;color:var(--mut)}
+.hmini .more{color:var(--court);font-weight:600}
+.diff{display:inline-flex;gap:3px;vertical-align:middle}
+.diff i{width:7px;height:7px;border-radius:50%;background:var(--line)}
+.diff i.on{background:var(--court)}
+.hdet{margin-top:8px}
+.hanim{display:block;width:100%;max-width:300px;height:auto;background:var(--sf);border-radius:14px;margin:4px 0 2px}
+.hanim line{stroke-linecap:round;stroke-width:4.5}
+.hanim .t,.hanim .l,.hanim .a{stroke:var(--ink)}
+.hanim .b{stroke:var(--mut);opacity:.6}
+.hanim .gr{stroke:var(--line);stroke-width:2}
+.hanim .hd{fill:var(--ink)}
+.hmeta{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:8px;font-size:14px;font-weight:600}
+.hdet .btn svg{width:18px;height:18px}
+.vlink{display:inline-flex;align-items:center;min-height:44px;font-weight:600;color:var(--court)}
+.hadv{display:flex;align-items:center;gap:10px;margin-top:10px;padding:10px 12px;border-radius:12px;background:var(--green-soft);font-size:14px;color:var(--ink)}
+.hadv span{flex:1}
+.hadv.down{background:var(--amber-soft)}
+.hadv .btn{flex:none}
+.mrow{display:grid;grid-template-columns:9.5em minmax(0,1fr) 2.2em;align-items:center;gap:10px;margin-top:8px;font-size:14px}
+.mrow .tr{height:10px;border-radius:99px;background:var(--sf);overflow:hidden}
+.mrow .tr i{display:block;height:100%;background:var(--green);border-radius:99px}
+.mrow b{text-align:right;font:700 17px var(--fd)}
+.c.home{background:var(--green)}
 </style>
 </head>
 <body>
@@ -675,6 +707,175 @@ const T0 = {
 };
 const SCHED0 = ['vb', 'ober', 'vb', 'bein', 'power', 'sprung', 'rest'];
 
+/* ================= Home Workout: Übungen ohne Geräte ================= */
+/* Familie = Stufenleiter einer Bewegung. Variante: [Name, Ausführung, Wdh. von, bis, Einheit r|s, je Seite 0|1, Pause Sek., Schwierigkeit 1–5, Animation, Video-Suchbegriff, optionale Alternative] */
+const HF = {
+  push: { n: 'Liegestütze', m: 'brust trizeps schulter', v: [
+    ['Liegestütze auf den Knien', 'Hände etwas breiter als die Schultern, Knie am Boden. Von Knie bis Kopf eine Linie, die Brust bis knapp über den Boden senken.', 8, 15, 'r', 0, 60, 1, 'push', 'knee push up'],
+    ['Liegestütze', 'Hände unter den Schultern, Körper fest wie ein Brett. Ellbogen etwa 45° vom Körper, Brust bis kurz über den Boden.', 8, 15, 'r', 0, 75, 2, 'push', 'push up proper form'],
+    ['Füße erhöhte Liegestütze', 'Füße auf Sofa, Bett oder Stuhl. Trainiert wie Schrägbankdrücken die obere Brust und die Schultern stärker.', 8, 12, 'r', 0, 90, 3, 'push', 'decline push up'],
+    ['Diamond Push-ups', 'Daumen und Zeigefinger bilden unter der Brust eine Raute. Ellbogen eng am Körper, viel Trizeps.', 6, 12, 'r', 0, 90, 3, 'push', 'diamond push up'],
+    ['Archer Push-ups', 'Hände sehr breit. Den Körper zu einer Hand absenken, der andere Arm bleibt fast gestreckt. Abwechselnd.', 5, 8, 'r', 1, 90, 4, 'push', 'archer push up'],
+    ['Einarmige Liegestütze, negativ', 'Beine breit, eine Hand hinter dem Rücken. 3 bis 5 Sek. langsam absenken, mit beiden Händen hochdrücken.', 3, 5, 'r', 1, 120, 5, 'push', 'one arm push up negative']] },
+  pull: { n: 'Zug (Latissimus)', m: 'ruecken bizeps schulter', v: [
+    ['Reverse Snow Angels', 'Bauchlage, Stirn knapp über dem Boden. Arme gestreckt in einem großen Bogen von den Hüften über den Kopf führen, ohne den Boden zu berühren.', 10, 15, 'r', 0, 60, 1, 'prone', 'reverse snow angels'],
+    ['Superman Pulls', 'Bauchlage, Arme nach vorn gestreckt und leicht angehoben. Ellbogen wie beim Latzug kräftig zur Hüfte ziehen, Schulterblätter zusammen, wieder strecken.', 10, 15, 'r', 0, 60, 2, 'prone', 'superman pulls lat pulldown'],
+    ['Superman Pulls mit 3 Sek. Halten', 'Wie Superman Pulls, aber in der gezogenen Position 3 Sek. fest halten. Brust und Beine bleiben leicht angehoben.', 8, 12, 'r', 0, 75, 3, 'prone', 'superman pull hold'],
+    ['Superman Pulls und Reverse Snow Angels', 'Supersatz: erst die Pulls, direkt danach die Snow Angels, ohne Pause abzulegen.', 8, 10, 'r', 0, 90, 4, 'prone', 'superman pulls reverse snow angels']], opt: 'Optional mit stabilem Tisch: Tischrudern (Australian Pull-ups) unter der Tischkante.' },
+  row: { n: 'Rudern', m: 'ruecken bizeps schulter', v: [
+    ['Rudern in Bauchlage', 'Bauchlage, Arme hängen seitlich. Ellbogen nach oben ziehen, als würdest du eine Hantel rudern. Schulterblätter zusammen, 1 Sek. halten.', 12, 15, 'r', 0, 60, 1, 'prone', 'prone row bodyweight'],
+    ['Ellbogen-Rückdrücken', 'Rückenlage, Ellbogen gebeugt neben dem Körper. Ellbogen in den Boden drücken, bis sich der obere Rücken abhebt. Oben 2 Sek. halten.', 8, 12, 'r', 0, 60, 2, 'bridge', 'elbow bridge back exercise'],
+    ['Reverse Plank (umgekehrter Stütz)', 'Sitzen, Hände hinter dem Gesäß. Hüfte hochdrücken, bis der Körper gerade ist, Schulterblätter zusammen. Halten.', 20, 40, 's', 0, 60, 3, 'bridge', 'reverse plank']], opt: 'Optional mit Rucksack: Rucksack mit Büchern oder Wasserflaschen füllen und vorgebeugt rudern.' },
+  pike: { n: 'Schulterdrücken', m: 'schulter trizeps', v: [
+    ['Pike Push-ups auf den Knien', 'Aus dem Vierfüßlerstand die Hüfte hoch, Kopf zwischen die Hände Richtung Boden senken und wieder hochdrücken.', 6, 10, 'r', 0, 60, 1, 'pike', 'kneeling pike push up'],
+    ['Pike Push-ups', 'Umgekehrtes V, Hüfte hoch. Den Kopf vor die Hände Richtung Boden senken, Ellbogen nach hinten, kräftig hochdrücken.', 6, 10, 'r', 0, 90, 2, 'pike', 'pike push up'],
+    ['Füße erhöhte Pike Push-ups', 'Füße auf Sofa oder Stuhl, Hüfte über den Schultern. Mehr Körpergewicht lastet auf den Schultern.', 6, 10, 'r', 0, 90, 3, 'pike', 'elevated pike push up'],
+    ['Handstand an der Wand halten', 'Mit dem Bauch zur Wand hochlaufen, Arme gestreckt, Rumpf fest. Ruhig atmen.', 20, 40, 's', 0, 90, 4, 'pike', 'wall handstand hold'],
+    ['Handstand-Liegestütze, negativ', 'Im Wandhandstand 3 bis 5 Sek. langsam den Kopf zum Boden senken, dann abrollen oder herunterlaufen.', 3, 5, 'r', 0, 120, 5, 'pike', 'negative handstand push up']] },
+  tri: { n: 'Trizeps', m: 'trizeps brust', v: [
+    ['Enge Liegestütze auf den Knien', 'Hände schulterbreit, Ellbogen streifen beim Absenken die Rippen.', 8, 12, 'r', 0, 60, 1, 'push', 'close grip knee push up'],
+    ['Enge Liegestütze', 'Hände schulterbreit, Ellbogen eng am Körper, Körper gerade.', 8, 12, 'r', 0, 75, 2, 'push', 'close grip push up'],
+    ['Diamond Push-ups', 'Daumen und Zeigefinger bilden eine Raute unter der Brust.', 6, 12, 'r', 0, 90, 3, 'push', 'diamond push up'],
+    ['Sphinx Push-ups', 'Aus dem Unterarmstütz nur mit den Armen in den hohen Stütz drücken und zurück.', 6, 10, 'r', 0, 90, 4, 'plank', 'sphinx push up']], opt: 'Optional mit stabilem Stuhl: Dips am Stuhl.' },
+  bic: { n: 'Bizeps isometrisch', m: 'bizeps unterarm', v: [
+    ['Isometrischer Curl Hand gegen Hand', 'Ellbogen 90° gebeugt, Handfläche nach oben. Die andere Hand drückt von oben dagegen. 80 % Kraft halten, dann Seite wechseln.', 20, 30, 's', 1, 45, 1, 'curl', 'isometric bicep curl hand'],
+    ['Isometrischer Curl unter dem Oberschenkel', 'Im Sitzen eine Hand unter den Oberschenkel greifen und kräftig nach oben ziehen, das Bein drückt dagegen.', 20, 30, 's', 1, 45, 2, 'curl', 'isometric bicep curl leg'],
+    ['Isometrischer Curl mit Pulsen', 'Wie oben, aber in drei Winkeln je 10 Sek. halten: tief, 90°, hoch.', 30, 30, 's', 1, 60, 3, 'curl', 'isometric bicep exercise']], opt: 'Optional mit Rucksack oder Wasserflasche: normale Curls.' },
+  squat: { n: 'Kniebeuge', m: 'quad gesaess', v: [
+    ['Bodyweight Squats', 'Füße schulterbreit, Gewicht auf den Fersen, Knie zeigen über die Zehen. Nur so tief, wie das Knie ruhig bleibt.', 12, 20, 'r', 0, 60, 1, 'squat', 'bodyweight squat'],
+    ['Tempo-Squats 3-1-3', '3 Sek. runter, 1 Sek. Pause unten, 3 Sek. hoch. Langsame Arbeit macht die Patellasehne belastbar.', 10, 15, 'r', 0, 75, 2, 'squat', 'tempo squat'],
+    ['Bulgarian Split Squats', 'Hinterer Fuß auf Sofa oder Stuhl. Senkrecht nach unten, das vordere Knie bleibt stabil über dem Fuß.', 8, 12, 'r', 1, 90, 3, 'lunge', 'bulgarian split squat'],
+    ['Shrimp Squats', 'Auf einem Bein, das andere Knie hinten nach unten zum Boden führen. Mit Hand an der Wand anfangen.', 5, 8, 'r', 1, 90, 4, 'lunge', 'shrimp squat progression'],
+    ['Pistol-Squat-Progression zum Sofa', 'Einbeinig langsam auf das Sofa setzen und ohne Schwung wieder aufstehen. Die Sitzhöhe nach und nach verringern.', 4, 6, 'r', 1, 120, 5, 'squat', 'pistol squat progression box']] },
+  split: { n: 'Einbeinige Beinkraft', m: 'quad gesaess', v: [
+    ['Split Squats', 'Großer Schritt, beide Füße am Boden. Senkrecht nach unten, das hintere Knie fast zum Boden.', 8, 12, 'r', 1, 60, 1, 'lunge', 'split squat'],
+    ['Bulgarian Split Squats', 'Hinterer Fuß auf Sofa oder Stuhl. Ersetzt die Beinpresse: viel Last auf einem Bein ohne Gewicht.', 8, 12, 'r', 1, 90, 2, 'lunge', 'bulgarian split squat'],
+    ['Bulgarian Split Squats 3-1-3', 'Langsam: 3 Sek. runter, 1 Sek. Pause, 3 Sek. hoch.', 6, 10, 'r', 1, 90, 3, 'lunge', 'tempo bulgarian split squat'],
+    ['Shrimp Squats', 'Auf einem Bein, das hintere Knie zum Boden führen.', 5, 8, 'r', 1, 90, 4, 'lunge', 'shrimp squat']] },
+  lunge: { n: 'Ausfallschritte', m: 'quad gesaess', v: [
+    ['Ausfallschritte rückwärts', 'Nach hinten treten, beide Knie etwa 90°. Der Schritt nach hinten schont das Knie.', 8, 12, 'r', 1, 60, 1, 'lunge', 'reverse lunge'],
+    ['Ausfallschritte rückwärts mit Kniehub', 'Aus dem Ausfallschritt kräftig hochkommen und das hintere Knie bis zur Hüfte ziehen.', 8, 12, 'r', 1, 60, 2, 'lunge', 'reverse lunge knee drive'],
+    ['Ausfallschritte rückwärts 3-1-3', 'Langsam absenken, unten 1 Sek. halten, langsam hoch.', 6, 10, 'r', 1, 75, 3, 'lunge', 'slow reverse lunge']] },
+  stepup: { n: 'Step-up-Ersatz', m: 'quad gesaess', v: [
+    ['Ausfallschritt rückwärts mit Kniehub', 'Nach hinten treten, dann explosiv auf das vordere Bein und das Knie hochziehen. Ersetzt den Step-up.', 8, 12, 'r', 1, 60, 1, 'lunge', 'reverse lunge knee drive'],
+    ['Einbeiniges Aufstehen vom Sofa', 'Auf einem Bein vom Sofa aufstehen, oben die Hüfte ganz strecken, langsam wieder setzen.', 6, 10, 'r', 1, 75, 3, 'squat', 'single leg box squat']], opt: 'Optional mit Treppe: Step-ups auf eine hohe Stufe.' },
+  lateral: { n: 'Seitliche Beinarbeit', m: 'adduktoren quad gesaess', v: [
+    ['Seitliche Ausfallschritte', 'Weit zur Seite treten, Hüfte nach hinten, das Knie zeigt über den Fuß. Das andere Bein bleibt gestreckt.', 8, 10, 'r', 1, 60, 1, 'lunge', 'lateral lunge'],
+    ['Cossack Squats', 'Breiter Stand, tief zu einer Seite sinken, die Ferse bleibt am Boden, das andere Bein gestreckt.', 6, 8, 'r', 1, 75, 3, 'lunge', 'cossack squat']] },
+  hinge: { n: 'Hüftbeuge', m: 'beinbeuger gesaess ruecken', v: [
+    ['Good Mornings ohne Gewicht', 'Hände an den Kopf, Knie leicht gebeugt. Hüfte nach hinten schieben, Rücken gerade, bis die Oberschenkelrückseite zieht.', 12, 15, 'r', 0, 60, 1, 'hinge', 'bodyweight good morning'],
+    ['Einbeiniges Kreuzheben', 'Auf einem Bein, Hüfte nach hinten, das freie Bein geht gestreckt nach hinten. Becken bleibt gerade.', 8, 12, 'r', 1, 60, 2, 'hinge', 'single leg rdl bodyweight'],
+    ['Einbeiniges Kreuzheben, 3 Sek. absenken', 'Wie oben, aber sehr langsam nach unten und unten kurz halten.', 6, 10, 'r', 1, 75, 3, 'hinge', 'slow single leg rdl']], opt: 'Optional mit Rucksack: den Rucksack in die Hände nehmen.' },
+  glute: { n: 'Gesäß', m: 'gesaess beinbeuger', v: [
+    ['Glute Bridge', 'Rückenlage, Füße nah am Gesäß. Hüfte hoch, bis der Körper gerade ist, oben das Gesäß fest anspannen.', 12, 15, 'r', 0, 60, 1, 'bridge', 'glute bridge'],
+    ['Glute Bridge mit 3 Sek. Halten', 'Oben 3 Sek. halten, langsam ablassen.', 10, 12, 'r', 0, 60, 2, 'bridge', 'glute bridge hold'],
+    ['Einbeinige Glute Bridge', 'Ein Bein gestreckt in der Luft, das Becken bleibt gerade.', 8, 12, 'r', 1, 60, 3, 'bridge', 'single leg glute bridge'],
+    ['Einbeiniger Hip Thrust am Sofa', 'Schulterblätter an der Sofakante, ein Fuß am Boden. Hüfte ganz strecken, oben 1 Sek. halten.', 8, 12, 'r', 1, 75, 4, 'bridge', 'single leg hip thrust couch']] },
+  ham: { n: 'Beinbeuger', m: 'beinbeuger gesaess', v: [
+    ['Glute Bridge Walkouts', 'Aus der Brücke mit kleinen Schritten die Füße nach vorn laufen und wieder zurück. Hüfte bleibt oben.', 6, 8, 'r', 0, 60, 1, 'bridge', 'glute bridge walkout'],
+    ['Sliding Leg Curls', 'Socken auf glattem Boden. In der Brücke die Fersen nach vorn gleiten lassen und wieder heranziehen.', 8, 12, 'r', 0, 75, 2, 'bridge', 'sliding leg curl'],
+    ['Sliding Leg Curls einbeinig', 'Wie oben, aber nur mit einem Bein.', 6, 8, 'r', 1, 90, 4, 'bridge', 'single leg sliding leg curl'],
+    ['Nordic Curl, negativ', 'Füße unter dem Sofa fixieren, vom Knien aus so langsam wie möglich nach vorn ablassen, mit den Händen abfangen.', 3, 5, 'r', 0, 120, 5, 'hinge', 'nordic curl negative home']] },
+  calf: { n: 'Waden', m: 'waden', v: [
+    ['Wadenheben beidbeinig', 'Langsam ganz hoch auf die Zehenspitzen, oben kurz halten, langsam ab.', 15, 20, 'r', 0, 45, 1, 'calf', 'calf raises'],
+    ['Einbeiniges Wadenheben', 'Auf einem Bein, Hand an der Wand. Ganz hoch und langsam runter.', 10, 15, 'r', 1, 45, 2, 'calf', 'single leg calf raise'],
+    ['Einbeiniges Wadenheben 3-1-3', '3 Sek. hoch, 1 Sek. oben, 3 Sek. runter.', 8, 12, 'r', 1, 60, 3, 'calf', 'slow single leg calf raise'],
+    ['Einbeiniges Wadenheben an der Stufe', 'Fußballen auf einer Stufe, die Ferse tief absenken. Größter Bewegungsumfang.', 10, 15, 'r', 1, 60, 4, 'calf', 'single leg calf raise step']] },
+  soleus: { n: 'Tiefe Wade', m: 'waden', v: [
+    ['Wadenheben mit gebeugten Knien', 'Knie leicht gebeugt lassen, so trainierst du den tiefen Wadenmuskel (Soleus) wie beim Wadenheben im Sitzen.', 15, 20, 'r', 0, 45, 1, 'calf', 'bent knee calf raise'],
+    ['Einbeinig mit gebeugtem Knie', 'Wie oben auf einem Bein.', 10, 15, 'r', 1, 45, 2, 'calf', 'single leg bent knee calf raise'],
+    ['Einbeinig gebeugt, langsam', '3 Sek. hoch, 3 Sek. runter, Knie bleibt gebeugt.', 8, 12, 'r', 1, 60, 3, 'calf', 'soleus raise slow']] },
+  abs: { n: 'Bauch', m: 'rumpf', v: [
+    ['Crunches', 'Rückenlage, Füße am Boden. Oberkörper einrollen, bis die Schulterblätter abheben, langsam zurück.', 12, 20, 'r', 0, 45, 1, 'crunch', 'crunch proper form'],
+    ['Reverse Crunches', 'Rückenlage, Knie zur Brust ziehen und das Becken leicht vom Boden einrollen.', 10, 15, 'r', 0, 45, 2, 'crunch', 'reverse crunch'],
+    ['V-Ups', 'Beine und Oberkörper gleichzeitig anheben, die Hände berühren die Schienbeine.', 8, 12, 'r', 0, 60, 4, 'crunch', 'v ups']] },
+  plank: { n: 'Plank', m: 'rumpf', v: [
+    ['Plank auf den Knien', 'Unterarme unter den Schultern, Knie am Boden, Körper gerade.', 30, 45, 's', 0, 45, 1, 'plank', 'kneeling plank'],
+    ['Unterarmstütz (Plank)', 'Auf Unterarmen und Zehen, Gesäß und Bauch fest, der Körper bleibt eine Linie.', 30, 45, 's', 0, 45, 2, 'plank', 'plank proper form'],
+    ['Plank mit Beinheben', 'Im Unterarmstütz abwechselnd ein gestrecktes Bein anheben, ohne das Becken zu drehen.', 30, 40, 's', 0, 60, 3, 'plank', 'plank leg lift'],
+    ['RKC-Plank', 'Ellbogen Richtung Zehen ziehen, Gesäß und Bauch maximal anspannen. Kürzer, aber viel härter.', 15, 25, 's', 0, 60, 4, 'plank', 'rkc plank'],
+    ['Long-Lever-Plank', 'Die Unterarme deutlich vor die Schultern setzen. Der längere Hebel macht es schwer.', 20, 30, 's', 0, 60, 5, 'plank', 'long lever plank']] },
+  splank: { n: 'Seitstütz', m: 'rumpf', v: [
+    ['Seitstütz auf den Knien', 'Ellbogen unter der Schulter, Knie gebeugt am Boden, Hüfte hoch.', 20, 30, 's', 1, 45, 1, 'plank', 'kneeling side plank'],
+    ['Seitstütz', 'Auf Unterarm und Fußkante, Becken oben, der Körper ist eine Linie.', 30, 45, 's', 1, 45, 2, 'plank', 'side plank'],
+    ['Seitstütz mit Beinheben', 'Im Seitstütz das obere Bein langsam heben und senken.', 8, 12, 'r', 1, 60, 3, 'plank', 'side plank leg raise'],
+    ['Seitstütz mit Hüft-Dips', 'Die Hüfte kurz Richtung Boden senken und kräftig wieder hoch.', 10, 15, 'r', 1, 60, 4, 'plank', 'side plank hip dips']] },
+  core: { n: 'Rumpf-Stabilität', m: 'rumpf schulter', v: [
+    ['Plank mit Schulterantippen', 'Hoher Stütz, Füße breit. Abwechselnd die gegenüberliegende Schulter antippen, die Hüfte bleibt ruhig. Ersetzt die Pallof Press.', 10, 16, 'r', 0, 45, 2, 'plank', 'plank shoulder taps'],
+    ['Bird Dog mit Halten', 'Vierfüßlerstand, Arm und gegenüberliegendes Bein strecken, 3 Sek. halten.', 8, 10, 'r', 1, 45, 2, 'plank', 'bird dog'],
+    ['Plank mit Arm- und Beinheben', 'Im hohen Stütz gleichzeitig einen Arm und das gegenüberliegende Bein heben.', 8, 10, 'r', 1, 60, 4, 'plank', 'plank opposite arm leg raise']] },
+  legraise: { n: 'Beinheben', m: 'rumpf', v: [
+    ['Liegendes Beinheben', 'Rückenlage, Hände unter dem Gesäß. Gestreckte Beine langsam heben und senken, der untere Rücken bleibt am Boden.', 10, 12, 'r', 0, 45, 2, 'crunch', 'lying leg raise'],
+    ['Reverse Crunch mit Hüftheben', 'Beine senkrecht, das Becken kontrolliert vom Boden nach oben rollen.', 8, 12, 'r', 0, 60, 3, 'crunch', 'reverse crunch hip raise'],
+    ['Hollow Rocks', 'In der Hollow-Position vor und zurück schaukeln, ohne die Spannung zu verlieren.', 15, 20, 'r', 0, 60, 4, 'crunch', 'hollow rocks']] },
+  rollout: { n: 'Rollout-Ersatz', m: 'rumpf schulter', v: [
+    ['Plank Walkouts', 'Aus dem Stand mit den Händen nach vorn laufen bis weit über die Schultern, zurücklaufen, aufrichten.', 6, 10, 'r', 0, 60, 2, 'plank', 'plank walkout'],
+    ['Body Saw', 'Im Unterarmstütz auf Socken den Körper langsam vor und zurück schieben.', 8, 10, 'r', 0, 60, 4, 'plank', 'body saw plank']] },
+  rot: { n: 'Rotation', m: 'rumpf', v: [
+    ['Russian Twist ohne Gewicht', 'Sitzen, Oberkörper leicht zurück, Füße am Boden. Die Hände von Seite zu Seite neben die Hüfte führen.', 12, 20, 'r', 0, 45, 1, 'rot', 'russian twist'],
+    ['Woodchopper explosiv', 'Hände gefaltet über einer Schulter, schräg nach unten zur anderen Hüfte schlagen. Kraft aus Hüfte und Rumpf.', 10, 12, 'r', 1, 45, 2, 'rot', 'bodyweight woodchopper'],
+    ['Rotations-Schattenwürfe', 'Wie ein Medizinball-Rotationswurf: tief einrotieren, explosiv aus der Hüfte aufdrehen und abstoppen.', 6, 8, 'r', 1, 60, 3, 'rot', 'rotational med ball throw drill']] },
+  slam: { n: 'Überkopf-Power', m: 'ruecken rumpf schulter', v: [
+    ['Überkopf-Schattenschläge', 'Wie ein Medizinball-Schlagwurf: auf die Zehen, Arme über den Kopf, Bogen spannen, dann explosiv bis zum Boden schlagen.', 8, 10, 'r', 0, 60, 2, 'spike', 'med ball slam drill'],
+    ['V-Ups explosiv', 'So schnell wie möglich einklappen, kontrolliert zurück.', 6, 10, 'r', 0, 75, 4, 'crunch', 'v ups explosive']] },
+  spike: { n: 'Schlagsimulation', m: 'ruecken schulter rumpf', v: [
+    ['Schlagbewegung mit Pause', 'Einarmig: Bogen spannen, Ellbogen hoch, 2 Sek. halten, dann den Schlag schnell bis vor den Körper ausführen.', 6, 8, 'r', 1, 60, 2, 'spike', 'volleyball spike arm swing drill'],
+    ['Schattenschläge explosiv', 'Einarmig mit vollem Tempo, sauber abbremsen. Ersetzt den Kabelzug.', 6, 8, 'r', 1, 75, 3, 'spike', 'volleyball arm swing shadow']], opt: 'Optional mit Handtuch: das Handtuch beim Schlag peitschen lassen.' },
+  er: { n: 'Schulter-Außenrotation', m: 'schulter', v: [
+    ['Außenrotation in Seitlage', 'Seitlage, Ellbogen am Körper, Unterarm vor dem Bauch. Den Unterarm nach oben drehen, langsam zurück.', 12, 15, 'r', 1, 45, 1, 'rot', 'side lying external rotation'],
+    ['Außenrotation 90/90 in Bauchlage', 'Bauchlage, Oberarm auf Schulterhöhe, Ellbogen 90°. Unterarm nach oben drehen.', 10, 12, 'r', 1, 45, 2, 'prone', 'prone 90 90 external rotation'],
+    ['W-Raises mit Halten', 'Bauchlage, Arme als W. Anheben und 3 Sek. halten.', 8, 12, 'r', 0, 45, 3, 'prone', 'prone w raise']], opt: 'Optional mit Wasserflasche als leichtes Gewicht.' },
+  explo: { n: 'Explosive Liegestütze', m: 'brust trizeps', v: [
+    ['Schnelle Liegestütze', 'So schnell wie möglich hochdrücken, kontrolliert ab.', 6, 10, 'r', 0, 75, 2, 'push', 'speed push ups'],
+    ['Explosive Liegestütze', 'So kräftig hochdrücken, dass die Hände kurz abheben.', 5, 8, 'r', 0, 90, 3, 'push', 'plyometric push up'],
+    ['Klatsch-Liegestütze', 'In der Luft kurz klatschen, weich landen.', 4, 6, 'r', 0, 90, 4, 'push', 'clap push up']] },
+  bear: { n: 'Griff und Rumpf', m: 'rumpf schulter unterarm', v: [
+    ['Bear Hold', 'Vierfüßlerstand, Knie eine Handbreit über dem Boden halten. Rücken flach.', 20, 30, 's', 0, 45, 1, 'plank', 'bear plank hold'],
+    ['Bear Crawl', 'Knie knapp über dem Boden, vorwärts und rückwärts krabbeln. Ersetzt den Farmer’s Walk.', 20, 30, 's', 0, 60, 2, 'plank', 'bear crawl']] },
+  adduct: { n: 'Adduktoren', m: 'adduktoren rumpf', v: [
+    ['Adduktoren-Heben in Seitlage', 'Seitlage, das obere Bein vorn aufgestellt. Das untere Bein gestreckt heben.', 12, 15, 'r', 1, 45, 1, 'plank', 'side lying adductor raise'],
+    ['Seitstütz mit gestrecktem oberem Bein angehoben', 'Im Seitstütz das untere Bein vom Boden lösen und halten.', 15, 20, 's', 1, 60, 3, 'plank', 'adductor side plank'],
+    ['Copenhagen Plank am Sofa', 'Oberes Bein auf der Sofakante, Körper gerade halten.', 15, 25, 's', 1, 60, 4, 'plank', 'copenhagen plank couch']] },
+  wallsit: { n: 'Isometrie (Knie)', m: 'quad', v: [
+    ['Wandsitz', 'Rücken an der Wand, Knie etwa 60° gebeugt, nicht tiefer. Etwa 70 % Anstrengung, ruhig atmen. Dämpft den Sehnenschmerz.', 30, 45, 's', 0, 120, 1, 'wallsit', 'wall sit'],
+    ['Wandsitz mit Gewicht auf einem Bein', 'Wie der Wandsitz, aber das Gewicht deutlich auf ein Bein verlagern.', 30, 40, 's', 1, 120, 3, 'wallsit', 'single leg wall sit']] },
+  ksplit: { n: 'Knie: langsame Kraft', m: 'quad gesaess', v: [
+    ['Split Squats 3-1-3', '3 Sek. runter bis etwa 90°, 1 Sek. Pause, 3 Sek. hoch. Ersetzt die schwere Beinpresse.', 8, 10, 'r', 1, 120, 2, 'lunge', 'tempo split squat'],
+    ['Bulgarian Split Squats 3-1-3', 'Hinterer Fuß auf Sofa oder Stuhl, Tempo 3-1-3, bis etwa 90°.', 6, 10, 'r', 1, 120, 3, 'lunge', 'tempo bulgarian split squat'],
+    ['Bulgarian Split Squats 4-2-3', 'Noch langsamer und mit Pause unten. Schmerz höchstens 3 von 10.', 6, 8, 'r', 1, 120, 4, 'lunge', 'slow bulgarian split squat']] },
+  ktempo: { n: 'Knie: langsame Kniebeuge', m: 'quad', v: [
+    ['Tempo-Kniebeuge bis 90°', '3 Sek. runter, 3 Sek. hoch, nur bis etwa 90°. Ersetzt den Beinstrecker.', 10, 12, 'r', 0, 90, 1, 'squat', 'tempo squat'],
+    ['Tempo-Kniebeuge mit 5 Sek. Halten', 'Unten 5 Sek. halten, Knie über den Zehen.', 8, 10, 'r', 0, 90, 2, 'squat', 'pause squat'],
+    ['Einbeiniges Hinsetzen aufs Sofa', 'Auf einem Bein langsam hinsetzen, mit beiden Beinen aufstehen.', 6, 8, 'r', 1, 90, 3, 'squat', 'single leg box squat eccentric']] },
+  walk: { n: 'Locker bewegen', m: '', v: [['Zügig spazieren oder Treppen gehen', 'Locker, kaum Belastung. Hält die Sehne durchblutet.', 10, 15, 's', 0, 0, 1, 'walk', 'brisk walking']] },
+  ropeless: { n: 'Seilspringen ohne Seil', m: 'waden', v: [['Seilspringen ohne Seil', 'Locker und flach auf den Fußballen hüpfen, Arme kreisen wie mit Seil. Bei Schmerz sofort aufhören.', 30, 30, 's', 0, 60, 2, 'jump', 'jump rope without rope']] },
+  land: { n: 'Landungen', m: 'quad gesaess waden', v: [['Standsprung mit weicher Landung', 'Klein hochspringen und leise, mit Knie über den Zehen landen. Ersetzt Box Jumps.', 5, 5, 'r', 0, 60, 2, 'jump', 'jump landing drill']] },
+  hjump: { n: 'Sprung ohne Box', m: 'quad gesaess waden', v: [['Hocksprung mit gefrorener Landung', 'Explosiv hoch, Knie Richtung Brust, weich landen und 2 Sek. halten.', 4, 5, 'r', 0, 90, 3, 'jump', 'tuck jump stick landing']] },
+  jsq: { n: 'Sprung-Kniebeuge', m: 'quad gesaess waden', v: [['Sprung-Kniebeuge ohne Gewicht', 'Viertel-Kniebeuge, explosiv hoch, kontrolliert landen.', 5, 6, 'r', 0, 90, 3, 'jump', 'jump squat']] },
+  bal: { n: 'Gleichgewicht', m: 'waden', v: [
+    ['Einbeinstand mit geschlossenen Augen', 'Knie weich, Blick erst nach vorn, dann Augen zu.', 30, 30, 's', 1, 30, 1, 'calf', 'single leg balance eyes closed'],
+    ['Einbeinstand mit Armkreisen', 'Auf einem Bein, Arme groß kreisen, das Knie bleibt stabil.', 30, 30, 's', 1, 30, 2, 'calf', 'single leg balance drill']], opt: 'Optional auf einem gefalteten Kissen für mehr Instabilität.' },
+  feet: { n: 'Schnelle Füße', m: 'waden', v: [['Schnelle Füße auf der Stelle', 'Auf den Fußballen so schnell wie möglich tippeln, 10 Sek. Vollgas.', 10, 10, 's', 0, 45, 2, 'jump', 'fast feet drill']] }
+};
+/* Gym-Übung → Familie. "@n" = mindestens Stufe n (ab 0) */
+const HMAP = { bank: 'push', pu: 'push', klim: 'pull', latp: 'pull', pullo: 'pull', sd: 'pike', ohp: 'pike', lm: 'pike', tpp: 'pike', rud: 'row', row1: 'row', sq: 'squat', bsq: 'split', lunge: 'lunge', stepup: 'stepup', dl: 'hinge', rdl: 'hinge', sldl: 'hinge', hipth: 'glute', nc: 'ham', sl: 'lateral', cs: 'calf', csi: 'soleus', cop: 'adduct', farm: 'bear', dip: 'tri', mbs: 'slam', mbr: 'rot', wood: 'rot', rt: 'rot', mbc: 'explo', cabs: 'spike', fpu: 'er', er90: 'er', cuban: 'er', ar: 'er', pal: 'core', hb: 'legraise', ab: 'rollout', plank: 'plank', sst: 'splank', jsq: 'jsq', boxj: 'hjump', depth: 'hjump', bal: 'bal', ladder: 'feet',
+  'k-iso': 'wallsit', 'k-bp': 'ksplit', 'k-ext': 'ktempo', 'k-ss': 'ktempo', 'k-cs1': 'calf', 'k-bike': 'walk', 'k-rope': 'ropeless', 'k-box': 'land' };
+/* eigene Übungen: über den Namen zuordnen */
+const HRX = [[/schr(ä|ae)gbank|incline/i, 'push@2'], [/bizeps|biceps|curl(?!.*bein)/i, 'bic'], [/bauch|crunch|sit.?up|ab.?machine/i, 'abs'], [/beinbeuger|leg ?curl/i, 'ham'], [/beinpresse|leg ?press/i, 'split'], [/beinstreck|leg ?ext/i, 'ktempo'],
+  [/bank|brust|chest|fly|butterfly/i, 'push'], [/lat|klimmzug|pull.?up|chin/i, 'pull'], [/ruder|row/i, 'row'], [/schulter|overhead|military|seitheben|raise/i, 'pike'], [/trizeps|dip|french|pushdown/i, 'tri'],
+  [/kniebeug|squat/i, 'squat'], [/wade|calf/i, 'calf'], [/kreuzheb|deadlift|rdl/i, 'hinge'], [/hip ?thrust|glute|ges(ä|ae)(ß|ss)/i, 'glute'], [/ausfall|lunge/i, 'lunge'], [/plank|stütz/i, 'plank']];
+/* Muskeln der Gym-Übungen, damit beide Modi die Belastung gemeinsam zählen */
+const MUS = { bank: 'brust trizeps schulter', klim: 'ruecken bizeps', sd: 'schulter trizeps', rud: 'ruecken bizeps', sq: 'quad gesaess', lunge: 'quad gesaess', stepup: 'quad gesaess', dl: 'beinbeuger gesaess ruecken', rdl: 'beinbeuger gesaess',
+  bsq: 'quad gesaess', hipth: 'gesaess beinbeuger', nc: 'beinbeuger', sl: 'adduktoren quad gesaess', gb: 'gesaess', sldl: 'beinbeuger gesaess', cs: 'waden', csi: 'waden', cop: 'adduktoren rumpf', farm: 'unterarm rumpf',
+  ohp: 'schulter trizeps', pu: 'brust trizeps', row1: 'ruecken bizeps', latp: 'ruecken bizeps', dip: 'trizeps brust', mbs: 'ruecken rumpf schulter', mbr: 'rumpf', mbc: 'brust trizeps', cabs: 'ruecken schulter rumpf', lm: 'schulter',
+  lie: 'brust trizeps', fpu: 'schulter', er90: 'schulter', yt: 'schulter ruecken', pullo: 'ruecken brust', sera: 'schulter', tpp: 'schulter', cuban: 'schulter', ar: 'schulter', plank: 'rumpf', sst: 'rumpf', sp: 'rumpf',
+  pal: 'rumpf', dead: 'rumpf', hb: 'rumpf', bird: 'rumpf', hollow: 'rumpf', wood: 'rumpf', rt: 'rumpf', ab: 'rumpf', jsq: 'quad gesaess waden', cmj: 'quad gesaess waden', boxj: 'quad gesaess waden', broad: 'quad gesaess waden',
+  appr: 'quad gesaess waden', tuck: 'quad gesaess', depth: 'quad waden', pogo: 'waden', sljump: 'quad gesaess', land1: 'quad gesaess', land2: 'quad gesaess',
+  'k-iso': 'quad', 'k-bp': 'quad gesaess', 'k-ext': 'quad', 'k-cs1': 'waden', 'k-gb': 'gesaess', 'k-cs': 'waden', 'k-ss': 'quad', 'k-pogo': 'waden', 'k-rope': 'waden', 'k-box': 'quad gesaess' };
+const MUSL = { brust: 'Brust', ruecken: 'Rücken', schulter: 'Schultern', bizeps: 'Bizeps', trizeps: 'Trizeps', quad: 'Oberschenkel vorn', beinbeuger: 'Oberschenkel hinten', gesaess: 'Gesäß', waden: 'Waden', adduktoren: 'Adduktoren', rumpf: 'Rumpf', unterarm: 'Unterarme' };
+const FITL = ['Einsteiger', 'Mittel', 'Erfahren'];
+const HKNEE = { wallsit: 1, ksplit: 1, ktempo: 1 };
+
 /* ================= Ernährung ================= */
 const HABITS = [
   ['prot', 'Eiweiß zu jeder Mahlzeit', 'Eine Handfläche Fleisch, Fisch, Eier, Skyr, Quark oder Hülsenfrüchte'],
@@ -891,8 +1092,8 @@ function normTpl(t) {
 }
 const defTpl = () => { const o = {}; Object.keys(T0).forEach(k => { o[k] = normTpl(T0[k]); }); return o; };
 function fresh() {
-  return { v: 4, ts: 0, since: today(), set: { name: '', kg: null, goal: null, prot: 1.8, water: 10, sched: SCHED0.slice(), phase: 1, phaseFrom: today() },
-    tpl: defTpl(), custom: {}, log: {}, knee: {}, jump: [], body: [], food: {}, favs: [], shop: [] };
+  return { v: 4, ts: 0, since: today(), set: { name: '', kg: null, goal: null, prot: 1.8, water: 10, sched: SCHED0.slice(), phase: 1, phaseFrom: today(), mode: 'gym', fit: 2 },
+    tpl: defTpl(), custom: {}, log: {}, knee: {}, jump: [], body: [], food: {}, favs: [], shop: [], hlv: {} };
 }
 function sanitize(p) {
   const s = fresh(); if (!isObj(p)) return s;
@@ -911,10 +1112,13 @@ function sanitize(p) {
     if ([1, 2, 3, 4].indexOf(q.phase) >= 0) s.set.phase = q.phase;
     if (okISO(q.phaseFrom)) s.set.phaseFrom = q.phaseFrom;
     if (Array.isArray(q.sched) && q.sched.length === 7) s.set.sched = q.sched.map(String);
+    if (q.mode === 'home' || q.mode === 'gym') s.set.mode = q.mode;
+    if ([1, 2, 3].indexOf(q.fit) >= 0) s.set.fit = q.fit;
   }
   if (isObj(p.custom)) Object.keys(p.custom).forEach(id => { const c = p.custom[id]; if (isObj(c) && typeof c.name === 'string') s.custom[id] = { name: c.name.slice(0, 80), sets: String(c.sets || ''), load: !!c.load, hint: String(c.hint || '') }; });
   if (isObj(p.tpl)) Object.keys(p.tpl).forEach(k => { const t = p.tpl[k]; if (isObj(t) && Array.isArray(t.items) && typeof t.name === 'string') s.tpl[k] = normTpl(t); });
   ['log', 'knee', 'food'].forEach(k => { if (isObj(p[k])) s[k] = p[k]; });
+  if (isObj(p.hlv)) Object.keys(p.hlv).forEach(f => { if (HF[f] && isN(p.hlv[f])) s.hlv[f] = Math.max(0, Math.min(HF[f].v.length - 1, Math.round(p.hlv[f]))); });
   if (Array.isArray(p.jump)) s.jump = p.jump.filter(e => e && okISO(e.date) && isN(e.cm)).map(e => ({ id: e.id || Math.random(), date: e.date, cm: e.cm, type: ['stand', 'anlauf', 'reach'].indexOf(e.type) >= 0 ? e.type : 'stand' }));
   if (Array.isArray(p.body)) s.body = p.body.filter(e => e && okISO(e.date) && isN(e.kg)).map(e => ({ id: e.id || Math.random(), date: e.date, kg: e.kg }));
   if (Array.isArray(p.favs)) s.favs = p.favs.filter(x => RBY[x]);
@@ -1009,11 +1213,12 @@ function session(d) {
   secs.push({ id: 'items', title: t.kind === 'vb' ? 'Volleyball-Tag' : t.kind === 'rest' ? 'Mobility' : 'Hauptteil', items: t.items.map(res), opt: t.kind === 'rest' });
   if (t.jumps.length) secs.push({ id: 'jumps', title: 'Sprünge', items: t.jumps.map(res) });
   if (t.cool.length) secs.push({ id: 'cool', title: 'Dehnen danach', items: t.cool.map(res), opt: true });
+  const mode = t.kind === 'gym' ? modeOf(d) : 'gym', red = mode === 'home' ? homeize(secs, d) : [];
   secs.forEach(sc => sc.items.forEach(it => {
     if (it.ph > ph) it.lock = 'frei ab Knie-Phase ' + it.ph;
     else if (it.ph && pain != null && pain >= 4) it.lock = 'heute Pause: Knie ' + pain + '/10';
   }));
-  return (memo['s' + d] = { tid, t, secs, pain });
+  return (memo['s' + d] = { tid, t, secs, pain, mode, red });
 }
 function prog(d) {
   const s = session(d), e = S.log[d] || {}, dn = e.done || {}; let tot = 0, got = 0, kt = 0, kg = 0;
@@ -1076,6 +1281,190 @@ function suggest(d) {
   const kind = session(d).t.kind;
   const pool = kind !== 'rest' ? RECIPES.filter(r => r.tags.indexOf('nudeln') >= 0 && (r.tags.indexOf('pre') >= 0 || r.p >= 40)) : RECIPES.filter(r => r.tags.indexOf('nudeln') >= 0);
   return { r: pool[hashS(d) % pool.length], why: kind !== 'rest' ? 'Trainingstag: Pasta 2 bis 3 Stunden vorher füllt die Speicher.' : 'Pausentag: normale Portion Pasta, dafür viel Gemüse.' };
+}
+
+/* ================= Home Workout: Logik ================= */
+const hv = (fam, i) => { const a = HF[fam].v[i]; return { name: a[0], how: a[1], lo: a[2], hi: a[3], unit: a[4], side: a[5], rest: a[6], diff: a[7], anim: a[8], yt: a[9] }; };
+const famSpec = s => { const p = String(s).split('@'); return { fam: p[0], min: +(p[1] || 0) }; };
+function hLevel(fam, min) {
+  /* Knie-Reha-Übungen starten immer unten, kurze Stufenleitern höchstens auf der vorletzten Stufe */
+  const n = HF[fam].v.length, u = S.hlv[fam], base = isN(u) ? u : HKNEE[fam] ? 0 : Math.min((S.set.fit || 2) - 1, Math.max(0, n - 2));
+  return Math.max(Math.min(min || 0, n - 1), Math.min(n - 1, Math.max(0, base)));
+}
+/* Modus eines Tages: gespeichert am Tag, sonst für heute und später die Voreinstellung, für alte Tage Gym */
+function modeOf(d) { const e = S.log[d]; if (e && e.mode) return e.mode; return d >= today() ? (S.set.mode || 'gym') : 'gym'; }
+function hReps(v) {
+  const f = [.75, 1, 1.25][(S.set.fit || 2) - 1], r = x => v.unit === 's' ? Math.max(10, Math.round(x * f / 5) * 5) : Math.max(1, Math.round(x * f));
+  const lo = r(v.lo); return { lo, hi: Math.max(lo, r(v.hi)) };
+}
+const hSetsTxt = (n, v, R) => n + ' × ' + (R.lo === R.hi ? R.lo : R.lo + '–' + R.hi) + (v.unit === 's' ? ' Sek.' : '') + (v.side ? ' je Seite' : '');
+const restTxt = s => !s ? '' : s % 60 === 0 || s === 90 ? fmt(s / 60, 1) + ' Min.' : s + ' Sek.';
+function famOfItem(it) {
+  const L = LIB[it.id] || {};
+  let spec = HMAP[it.id];
+  if (!spec && L.cat === 'eigen') { const r = HRX.find(x => x[0].test(L.name || it.name || '')); spec = r && r[1]; }
+  return spec && HF[famSpec(spec).fam] ? famSpec(spec) : null;
+}
+/* Muskeln: Gym-IDs über MUS, Home-Einträge über ihre Familie */
+function musOf(k) { if (k.slice(0, 2) === 'h:') { const f = HF[k.split(':')[1]]; return f ? f.m : ''; } return MUS[k] || ''; }
+function muscleSets(d) {
+  const e = S.log[d], o = {}; if (!e || !e.done) return o;
+  Object.keys(e.done).forEach(k => { const v = Math.min(6, e.done[k] || 0); if (v > 0) musOf(k).split(' ').filter(Boolean).forEach(m => { o[m] = (o[m] || 0) + v; }); });
+  return o;
+}
+const OVER = 8; /* ab so vielen Sätzen am Vortag gilt ein Muskel als stark belastet */
+/* Einheit auf Home umstellen: gleiche Sätze, Ziele und Reihenfolge, Geräte-Übungen werden ersetzt */
+function homeize(secs, d) {
+  const used = {}, y = muscleSets(addD(d, -1)), red = [];
+  secs.forEach(sc => {
+    if (sc.id === 'cool') return;
+    sc.items = sc.items.map(it => {
+      const fs = famOfItem(it);
+      if (!fs) return (LIB[it.id] || {}).load ? Object.assign({}, it, { nohome: 1 }) : it;
+      const F = HF[fs.fam], lv = hLevel(fs.fam, fs.min), v = hv(fs.fam, lv), R = hReps(v);
+      used[fs.fam] = (used[fs.fam] || 0) + 1;
+      const key = 'h:' + fs.fam + (used[fs.fam] > 1 ? ':' + used[fs.fam] : ''), prim = F.m.split(' ')[0];
+      let n = it.n, cut = '';
+      if (prim && (y[prim] || 0) >= OVER && n > 1 && sc.id !== 'knie') { n--; cut = MUSL[prim]; red.push({ name: v.name, m: MUSL[prim], s: y[prim] }); }
+      return { id: key, name: v.name, sets: hSetsTxt(n, v, R), hint: v.how, n, load: false, key: false, ph: it.ph, cat: 'home', goals: it.goals,
+        home: { fam: fs.fam, lv, max: F.v.length - 1, v, lo: R.lo, hi: R.hi, m: F.m, opt: F.opt || '', from: it.name, cut } };
+    });
+  });
+  return red;
+}
+/* Wiederholungs-Verlauf einer Familie */
+function hHist(fam, upTo) {
+  const out = [];
+  logDates().forEach(d => {
+    if (upTo && d > upTo) return; const e = S.log[d]; if (!e.r) return;
+    Object.keys(e.r).forEach(k => { if ((k === 'h:' + fam || k.indexOf('h:' + fam + ':') === 0) && isN(e.r[k])) out.push({ d, lv: e.lv && isN(e.lv[fam]) ? e.lv[fam] : null, r: e.r[k] }); });
+  });
+  return out;
+}
+/* Progression: zweimal das Maximum → schwerer, zweimal deutlich darunter → leichter */
+function hAdvice(H, d) {
+  const last2 = hHist(H.fam, d).filter(x => x.lv === H.lv).slice(-2), u = H.v.unit === 's' ? ' Sek.' : ' Wdh.';
+  if (last2.length < 2) return null;
+  if (H.lv < H.max && last2.every(x => x.r >= H.hi)) return { up: 1, txt: 'Zweimal ' + H.hi + u + ' geschafft. Nächste Stufe: ' + hv(H.fam, H.lv + 1).name };
+  if (H.lv > 0 && last2.every(x => x.r < Math.max(1, Math.round(H.lo * .6)))) return { up: -1, txt: 'Zweimal deutlich unter ' + H.lo + u + '. Leichter wäre: ' + hv(H.fam, H.lv - 1).name };
+  return null;
+}
+/* Strichfigur-Animation: Kopf, Schulter, Ellbogen, Hand, Hüfte, Knie, Fuß, Knie 2, Fuß 2 — Pose A und B */
+const HP = {
+  push: [[[22, 50], [30, 54], [30, 63], [30, 72], [62, 60], [82, 66], [102, 71], [82, 66], [102, 71]], [[20, 62], [30, 65], [42, 62], [30, 72], [62, 66], [82, 69], [102, 71], [82, 69], [102, 71]]],
+  squat: [[[58, 13], [58, 22], [68, 24], [78, 24], [58, 44], [59, 58], [60, 72], [57, 58], [56, 72]], [[66, 28], [62, 36], [72, 38], [82, 38], [52, 56], [66, 58], [60, 72], [64, 59], [56, 72]]],
+  lunge: [[[60, 13], [60, 22], [62, 32], [62, 42], [60, 44], [72, 58], [76, 72], [52, 58], [44, 71]], [[60, 25], [60, 34], [62, 44], [62, 54], [60, 56], [74, 57], [76, 72], [56, 70], [42, 71]]],
+  hinge: [[[56, 13], [56, 22], [57, 32], [57, 42], [56, 44], [57, 58], [58, 72], [55, 58], [54, 72]], [[78, 36], [69, 38], [69, 47], [69, 56], [48, 44], [54, 58], [58, 72], [36, 46], [24, 44]]],
+  bridge: [[[16, 66], [26, 68], [38, 70], [48, 71], [60, 69], [76, 54], [88, 71], [76, 54], [88, 71]], [[16, 66], [26, 67], [38, 70], [48, 71], [60, 56], [78, 54], [88, 71], [78, 54], [88, 71]]],
+  plank: [[[24, 55], [32, 58], [32, 71], [44, 72], [64, 62], [84, 67], [104, 71], [84, 67], [104, 71]], [[24, 54], [32, 57], [32, 71], [44, 72], [64, 59], [84, 66], [104, 71], [84, 66], [104, 71]]],
+  pike: [[[40, 60], [44, 55], [42, 63], [40, 72], [70, 36], [80, 54], [90, 71], [80, 54], [90, 71]], [[38, 68], [46, 62], [52, 66], [40, 72], [72, 40], [81, 56], [90, 71], [81, 56], [90, 71]]],
+  prone: [[[22, 64], [32, 67], [20, 64], [8, 62], [64, 68], [84, 68], [104, 66], [84, 68], [104, 66]], [[22, 61], [32, 64], [40, 58], [30, 58], [64, 68], [84, 67], [104, 63], [84, 67], [104, 63]]],
+  calf: [[[60, 13], [60, 22], [62, 32], [62, 42], [60, 44], [60, 58], [60, 72], [58, 58], [58, 72]], [[60, 8], [60, 17], [62, 27], [62, 37], [60, 39], [60, 53], [60, 67], [58, 53], [58, 67]]],
+  crunch: [[[16, 64], [26, 67], [20, 62], [18, 64], [56, 68], [70, 54], [84, 71], [70, 54], [84, 71]], [[30, 52], [36, 58], [30, 52], [30, 54], [56, 68], [70, 54], [84, 71], [70, 54], [84, 71]]],
+  curl: [[[60, 13], [60, 22], [61, 34], [72, 32], [60, 44], [60, 58], [60, 72], [58, 58], [58, 72]], [[60, 13], [60, 22], [61, 34], [71, 28], [60, 44], [60, 58], [60, 72], [58, 58], [58, 72]]],
+  wallsit: [[[46, 28], [46, 36], [48, 46], [52, 52], [46, 56], [62, 56], [62, 72], [62, 56], [62, 72]], [[46, 29], [46, 37], [48, 47], [52, 53], [46, 57], [62, 57], [62, 72], [62, 57], [62, 72]]],
+  spike: [[[58, 13], [58, 22], [50, 14], [46, 4], [58, 44], [59, 58], [60, 72], [57, 58], [56, 72]], [[64, 15], [62, 24], [68, 32], [74, 42], [58, 44], [59, 58], [60, 72], [57, 58], [56, 72]]],
+  rot: [[[58, 13], [58, 22], [44, 30], [34, 32], [58, 44], [56, 58], [52, 72], [60, 58], [64, 72]], [[58, 13], [58, 22], [72, 30], [82, 32], [58, 44], [56, 58], [52, 72], [60, 58], [64, 72]]],
+  jump: [[[62, 26], [60, 34], [52, 42], [46, 48], [50, 52], [62, 60], [58, 72], [60, 61], [56, 72]], [[58, 6], [58, 15], [64, 8], [68, 2], [58, 37], [59, 51], [60, 64], [57, 51], [56, 64]]],
+  walk: [[[60, 13], [60, 22], [56, 32], [54, 41], [60, 44], [66, 58], [70, 72], [55, 58], [50, 72]], [[60, 13], [60, 22], [64, 32], [66, 41], [60, 44], [55, 58], [50, 72], [66, 58], [70, 72]]]
+};
+function hAnim(k) {
+  const P = HP[k] || HP.squat, A = P[0], B = P[1];
+  let still = false; try { still = matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { still = false; }
+  const an = (attr, a, b) => still || a === b ? '' : '<animate attributeName="' + attr + '" values="' + a + ';' + b + ';' + a + '" dur="2.4s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.5;1" keySplines=".45 0 .55 1;.45 0 .55 1"/>';
+  const ln = (i, j, c) => '<line class="' + c + '" x1="' + A[i][0] + '" y1="' + A[i][1] + '" x2="' + A[j][0] + '" y2="' + A[j][1] + '">' + an('x1', A[i][0], B[i][0]) + an('y1', A[i][1], B[i][1]) + an('x2', A[j][0], B[j][0]) + an('y2', A[j][1], B[j][1]) + '</line>';
+  return '<svg class="hanim" viewBox="0 0 120 80" role="img" aria-label="Animation der Bewegung">' + (k === 'wallsit' ? '<line class="gr" x1="40" y1="8" x2="40" y2="73"/>' : '') + '<line class="gr" x1="4" y1="73" x2="116" y2="73"/>' +
+    ln(4, 7, 'b') + ln(7, 8, 'b') + ln(1, 4, 't') + ln(4, 5, 'l') + ln(5, 6, 'l') + ln(1, 2, 'a') + ln(2, 3, 'a') +
+    '<circle class="hd" r="5" cx="' + A[0][0] + '" cy="' + A[0][1] + '">' + an('cx', A[0][0], B[0][0]) + an('cy', A[0][1], B[0][1]) + '</circle></svg>';
+}
+const diffDots = n => '<span class="diff" role="img" aria-label="Schwierigkeit ' + n + ' von 5">' + [1, 2, 3, 4, 5].map(i => '<i' + (i <= n ? ' class="on"' : '') + '></i>').join('') + '</span>';
+const GYMIC = ic('<path d="M3 9v6M6 7v10M18 7v10M21 9v6M6 12h12"/>'), HOMEIC = ic('<path d="M4 11l8-6 8 6v8a1 1 0 0 1-1 1h-4v-5h-6v5H5a1 1 0 0 1-1-1z"/>');
+const modeSeg = (cur, act) => '<div class="modeseg" role="group" aria-label="Trainingsmodus"><button type="button" data-a="' + act + '" data-v="gym" aria-pressed="' + (cur !== 'home') + '">' + GYMIC + 'GYM TRAINING</button><button type="button" data-a="' + act + '" data-v="home" aria-pressed="' + (cur === 'home') + '">' + HOMEIC + 'HOME WORKOUT</button></div>';
+function homeRow(it, d, e) {
+  const H = it.home, v = H.v, open = ui.open[it.id], dn = Math.min(it.n, (e.done || {})[it.id] || 0), done = dn >= it.n, unit = v.unit === 's' ? 'Sek.' : 'Wdh.';
+  const prev = hHist(H.fam, addD(d, -1)).filter(x => x.lv === H.lv), last = prev.length ? prev[prev.length - 1].r : null;
+  const r = e.r && isN(e.r[it.id]) ? fmt(e.r[it.id], 0) : '', adv = hAdvice(H, d);
+  const sets = it.n > 1 ? '<div class="sets">' + Array.from({ length: it.n }, (_, i) => '<button type="button" class="set' + (i < dn ? ' on' : '') + '" data-a="set" data-v="' + it.id + '" data-i="' + i + '" aria-label="Satz ' + (i + 1) + '" aria-pressed="' + (i < dn) + '">' + (i + 1) + '</button>').join('') + '</div>' : '';
+  const det = !open ? '' : '<div class="hdet">' + hAnim(v.anim) + '<p class="hint">' + esc(v.how) + '</p>' +
+    (H.m ? '<div class="chips">' + H.m.split(' ').filter(Boolean).map(m => '<span class="chip">' + MUSL[m] + '</span>').join('') + '</div>' : '') +
+    '<div class="hmeta"><span>Stufe ' + (H.lv + 1) + ' von ' + (H.max + 1) + '</span>' + diffDots(v.diff) + '</div>' +
+    (H.opt ? '<p class="sm mut" style="margin-top:6px">' + esc(H.opt) + '</p>' : '') + '<p class="sm mut" style="margin-top:4px">Ersetzt: ' + esc(H.from) + '</p>' +
+    '<div class="row2" style="margin-top:8px"><button type="button" class="btn ghost sm" data-a="hlv" data-k="' + H.fam + '" data-v="-1"' + (H.lv ? '' : ' disabled') + '>' + I.down + ' Leichter</button><button type="button" class="btn ghost sm" data-a="hlv" data-k="' + H.fam + '" data-v="1"' + (H.lv < H.max ? '' : ' disabled') + '>' + I.up + ' Schwerer</button></div>' +
+    '<a class="vlink" href="https://www.youtube.com/results?search_query=' + encodeURIComponent(v.yt) + '" target="_blank" rel="noopener">Video-Anleitung auf YouTube ansehen</a></div>';
+  return '<div class="ex hex' + (done ? ' done' : '') + '"><button type="button" class="chk" data-a="all" data-v="' + it.id + '" aria-label="' + esc(it.name) + ' erledigt" aria-pressed="' + done + '">' + I.check + '</button>' +
+    '<div><button type="button" class="exn" data-a="exopen" data-v="' + it.id + '" aria-expanded="' + !!open + '">' + esc(it.name) + '</button>' +
+    '<div class="exm">' + esc(it.sets) + (v.rest ? ' · Pause ' + restTxt(v.rest) : '') + (last != null ? ' · zuletzt <b>' + fmt(last, 0) + ' ' + unit + '</b>' : '') + '</div>' +
+    '<div class="hmini">' + diffDots(v.diff) + (H.m ? '<span>' + H.m.split(' ').filter(Boolean).slice(0, 2).map(m => MUSL[m]).join(', ') + '</span>' : '') + (open ? '' : '<span class="more">Ausführung und Video</span>') + '</div>' +
+    (H.cut ? '<span class="lockt">1 Satz weniger: ' + esc(H.cut) + ' gestern stark belastet</span>' : '') + det + sets +
+    (adv ? '<div class="hadv' + (adv.up > 0 ? '' : ' down') + '"><span>' + esc(adv.txt) + '</span><button type="button" class="btn sm" data-a="hlv" data-k="' + H.fam + '" data-v="' + adv.up + '">' + (adv.up > 0 ? 'Schwerer' : 'Leichter') + '</button></div>' : '') + '</div>' +
+    '<label class="kg"><input type="text" inputmode="numeric" data-i="hr" data-v="' + it.id + '" value="' + r + '" placeholder="' + (last != null ? fmt(last, 0) : H.hi) + '" aria-label="Bester Satz bei ' + esc(it.name) + ' in ' + unit + '">' + unit + '</label></div>';
+}
+/* Hinweis bei hoher Belastung am Vortag, für beide Modi */
+function loadBanner(d, s) {
+  if (s.t.kind !== 'gym') return '';
+  const y = muscleSets(addD(d, -1));
+  if (s.mode === 'home') {
+    if (!s.red.length) return '';
+    const ms = {}; s.red.forEach(r => { ms[r.m] = r.s; });
+    return '<div class="banner" style="background:var(--amber-soft)"><b>Gestern schon stark belastet: ' + Object.keys(ms).map(m => m + ' (' + fmt(ms[m], 0) + ' Sätze)').join(', ') + '</b>Deshalb heute je 1 Satz weniger bei: ' + s.red.map(r => esc(r.name)).join(', ') + '.</div>';
+  }
+  const hit = {}; s.secs.forEach(sc => sc.items.forEach(it => { const p = (MUS[it.id] || '').split(' ')[0]; if (p && (y[p] || 0) >= OVER) hit[MUSL[p]] = y[p]; }));
+  const k = Object.keys(hit); if (!k.length) return '';
+  return '<div class="banner" style="background:var(--amber-soft)"><b>Gestern schon stark belastet: ' + k.map(m => m + ' (' + fmt(hit[m], 0) + ' Sätze)').join(', ') + '</b>Halte die Technik sauber. Ein Satz weniger bei diesen Muskeln ist heute okay.</div>';
+}
+/* beim Abhaken: Modus, Stufe und Startzeit festhalten */
+function homeTick() {
+  const d = ui.date, e = E(d), s = session(d);
+  if (d === today() && !e.st) e.st = Date.now();
+  if (s.t.kind === 'gym') e.mode = s.mode;
+  s.secs.forEach(sc => sc.items.forEach(it => { if (it.home && e.done[it.id]) (e.lv || (e.lv = {}))[it.home.fam] = it.home.lv; }));
+}
+/* Fortschritt: Gym und Home gemeinsam */
+function modeCard() {
+  const t = today(); let g = 0, hm = 0, mins = 0, nd = 0;
+  for (let i = 0; i < 30; i++) {
+    const d = addD(t, -i); if (!att(status(d))) continue;
+    const s = session(d); if (s.t.kind !== 'gym') continue;
+    if (s.mode === 'home') hm++; else g++;
+    const e = S.log[d]; if (e && isN(e.dur)) { mins += e.dur; nd++; }
+  }
+  const ms = {}; for (let i = 0; i < 7; i++) { const o = muscleSets(addD(t, -i)); Object.keys(o).forEach(m => { ms[m] = (ms[m] || 0) + o[m]; }); }
+  const mk = Object.keys(ms).sort((a, b) => ms[b] - ms[a]), mx = Math.max.apply(null, [1].concat(mk.map(m => ms[m])));
+  let h = '<section class="card"><div class="ch"><h2>Gym und Home</h2><span class="sm mut">30 Tage</span></div><div class="tiles" style="margin-top:10px">' +
+    '<div class="tile"><b>' + g + '</b><span>Gym-Einheiten</span></div><div class="tile"><b>' + hm + '</b><span>Home-Workouts</span></div>' +
+    '<div class="tile"><b>' + (nd ? Math.round(mins / nd) : '–') + '</b><span>Ø Minuten</span></div><div class="tile"><b>' + (mins >= 60 ? fmt(mins / 60, 1) + ' h' : mins + ' min') + '</b><span>Trainingszeit</span></div></div>';
+  h += '<h3 style="margin-top:16px">Sätze pro Muskelgruppe, 7 Tage</h3>' + (mk.length ? mk.map(m => '<div class="mrow"><span>' + MUSL[m] + '</span><div class="tr"><i style="width:' + Math.round(ms[m] / mx * 100) + '%"></i></div><b>' + fmt(ms[m], 0) + '</b></div>').join('') : '<p class="empty">Noch keine Sätze in den letzten 7 Tagen.</p>');
+  const fams = {}; logDates().forEach(d => { const e = S.log[d]; if (e.lv) Object.keys(e.lv).forEach(f => { if (HF[f]) fams[f] = 1; }); });
+  Object.keys(S.hlv).forEach(f => { if (HF[f]) fams[f] = 1; });
+  const fl = Object.keys(fams);
+  if (fl.length) h += '<h3 style="margin-top:16px">Home-Stufen und Bestwerte</h3>' + fl.map(f => {
+    const lv = hLevel(f, 0), v = hv(f, lv), best = hHist(f).filter(x => x.lv === lv).reduce((a, x) => Math.max(a, x.r), 0);
+    return '<div class="entry"><span>' + esc(v.name) + '<small class="sm mut" style="display:block">' + esc(HF[f].n) + ' · Stufe ' + (lv + 1) + ' von ' + HF[f].v.length + '</small></span><b>' + (best ? fmt(best, 0) + (v.unit === 's' ? ' Sek.' : ' Wdh.') : '–') + '</b></div>';
+  }).join('');
+  return h + '</section>';
+}
+/* Plan: Voreinstellung, Fitnesslevel, Stufen, Ersatz-Übersicht */
+function previewHome(tid) {
+  const t = S.tpl[tid], secs = [{ id: 'items', items: t.items.map(res) }, { id: 'jumps', items: t.jumps.map(res) }];
+  homeize(secs, '2999-01-01');
+  const rows = []; secs.forEach(sc => sc.items.forEach(it => rows.push(it.home ? '<div class="entry"><span>' + esc(it.home.from) + '</span><b class="sm">→ ' + esc(it.name) + '</b></div>' : '<div class="entry"><span>' + esc(it.name) + '</span><b class="sm mut">' + (it.nohome ? 'kein Ersatz' : 'bleibt') + '</b></div>')));
+  return rows.join('');
+}
+function planHome() {
+  const fams = {};
+  Object.keys(S.tpl).forEach(id => { const t = S.tpl[id]; if (t.kind !== 'gym') return; t.items.concat(t.jumps).forEach(it => { const f = famOfItem(it); if (f) fams[f.fam] = 1; }); });
+  KPH[S.set.phase - 1].items.forEach(i => { const f = famOfItem({ id: 'k-' + i.id }); if (f) fams[f.fam] = 1; });
+  let h = '<section class="card"><h2>Home Workout</h2><p class="note">Dein Plan ohne Geräte: gleiche Tage, Ziele, Muskeln und Sätze. Übungen mit Geräten werden durch Körpergewichtsübungen ersetzt, alles landet im selben Verlauf. Wechseln kannst du jederzeit in der Einheit unter „Heute“.</p>' +
+    '<div class="f">Voreinstellung für neue Tage</div>' + modeSeg(S.set.mode || 'gym', 'hmode') +
+    '<div class="f">Fitnesslevel</div><div class="seg" role="group">' + FITL.map((l, i) => '<button type="button" data-a="hfit" data-v="' + (i + 1) + '" aria-pressed="' + ((S.set.fit || 2) === i + 1) + '">' + l + '</button>').join('') + '</div>' +
+    '<p class="sm mut" style="margin-top:6px">Bestimmt Startstufe und Wiederholungen. Danach steigt jede Übung einzeln, sobald sie zu leicht wird.</p>';
+  h += '<h3 style="margin-top:16px">Deine Stufen</h3>' + Object.keys(fams).map(f => {
+    const lv = hLevel(f, 0), F = HF[f];
+    return '<div class="lrow"><span class="t"><b>' + esc(F.v[lv][0]) + '</b><span>' + esc(F.n) + ' · Stufe ' + (lv + 1) + ' von ' + F.v.length + '</span></span><span class="mini"><button type="button" data-a="hlv" data-k="' + f + '" data-v="-1" aria-label="' + esc(F.n) + ' leichter"' + (lv ? '' : ' disabled') + '>' + I.down + '</button><button type="button" data-a="hlv" data-k="' + f + '" data-v="1" aria-label="' + esc(F.n) + ' schwerer"' + (lv < F.v.length - 1 ? '' : ' disabled') + '>' + I.up + '</button></span></div>';
+  }).join('');
+  h += '<details style="margin-top:12px"><summary class="sm" style="cursor:pointer;font-weight:600">Welche Übung ersetzt was?</summary>' + Object.keys(S.tpl).filter(id => S.tpl[id].kind === 'gym').map(id => '<h3 style="margin-top:14px">' + esc(S.tpl[id].name) + '</h3>' + previewHome(id)).join('') +
+    '<p class="note">Der Knie-Block deiner Phase wird ebenfalls ersetzt, zum Beispiel Isometrie durch den Wandsitz und die Beinpresse durch langsame Split Squats.</p></details></section>';
+  return h;
 }
 
 /* ================= Zeichnungen ================= */
@@ -1188,6 +1577,7 @@ function kneeAdvice(n) {
   return '<div class="banner z-' + zone(n) + '"><b>' + t[0] + ': ' + n + '/10</b>' + t[1] + '</div>';
 }
 function exRow(it, d, e) {
+  if (it.home && !it.lock) return homeRow(it, d, e);
   const open = ui.open[it.id];
   const hint = open && it.hint ? '<p class="hint">' + esc(it.hint) + '</p>' : '';
   if (it.lock) return '<div class="ex lock"><span class="chk" aria-hidden="true">' + I.lock + '</span><div><button type="button" class="exn" data-a="exopen" data-v="' + it.id + '" aria-expanded="' + !!open + '">' + esc(it.name) + '</button><div class="exm">' + esc(it.sets) + '</div><span class="lockt">' + esc(it.lock) + '</span>' + hint + '</div><span></span></div>';
@@ -1223,12 +1613,15 @@ VIEW.heute = () => {
   /* Einheit */
   const tt = s.t;
   h += '<section class="card" id="ses"><div class="ch"><div style="flex:1"><div class="sm mut">' + (d === t ? 'Heutige Einheit' : DL[wdOf(d)] + ', ' + shortDate(d)) + '</div><h2>' + esc(tt.name) + '</h2></div><button type="button" class="btn soft sm" data-a="swap">Tauschen</button></div>' + gchips(tt.goals);
+  if (tt.kind === 'gym') h += modeSeg(s.mode, 'tmode');
   if (tt.note) h += '<p class="note">' + esc(tt.note) + '</p>';
+  if (s.mode === 'home') h += '<div class="banner" style="background:var(--green-soft)"><b>Home Workout: gleiche Ziele, ohne Geräte</b>Tippe eine Übung an für Ausführung, Animation und Video. Trag rechts deinen besten Satz ein, dann schlägt die App die nächste Stufe vor, sobald es zu leicht wird.</div>';
+  h += loadBanner(d, s);
   if (s.pain != null && s.pain >= 4 && tt.kind !== 'rest') h += '<div class="banner z-' + zone(s.pain) + '"><b>Knie ' + s.pain + '/10: Sprünge sind heute ausgeblendet</b>' + (s.pain >= 5 ? 'Beinübungen nur sehr leicht oder weglassen, Isometrie ist okay.' : 'Bei den Beinübungen Gewicht und Sätze reduzieren.') + '</div>';
   if (tt.kind !== 'rest') h += '<div class="prog"><i style="width:' + Math.round(p.pct * 100) + '%"></i></div><div class="sm mut" style="margin-top:6px">' + p.got + ' von ' + p.tot + ' Sätzen' + (p.key === false ? ' · Training noch nicht abgehakt' : '') + '</div>';
   s.secs.forEach(sc => { h += '<div class="sec"><div class="sech"><h3>' + esc(sc.title) + '</h3>' + (sc.opt ? '<span class="sm mut">optional</span>' : '') + '</div>' + sc.items.map(it => exRow(it, d, e)).join('') + '</div>'; });
   if (tt.kind === 'rest') h += '<button type="button" class="btn ghost wide" data-a="swap">Doch trainieren</button>';
-  else if (e.fin) h += '<div class="banner z-ok"><b>Abgeschlossen</b>' + (e.rpe ? 'Gefühl: ' + { leicht: 'leicht', gut: 'genau richtig', hart: 'hart' }[e.rpe] + '. ' : '') + (isN(kv.a) ? 'Knie danach ' + kv.a + '/10.' : '') + (e.note ? ' ' + esc(e.note) : '') + '</div><button type="button" class="lnk" data-a="unfin">Wieder öffnen</button>';
+  else if (e.fin) h += '<div class="banner z-ok"><b>Abgeschlossen' + (s.mode === 'home' && tt.kind === 'gym' ? ' · Home Workout' : '') + '</b>' + (isN(e.dur) ? 'Dauer ' + e.dur + ' Min. ' : '') + (e.rpe ? 'Gefühl: ' + { leicht: 'leicht', gut: 'genau richtig', hart: 'hart' }[e.rpe] + '. ' : '') + (isN(kv.a) ? 'Knie danach ' + kv.a + '/10.' : '') + (e.note ? ' ' + esc(e.note) : '') + '</div><button type="button" class="lnk" data-a="unfin">Wieder öffnen</button>';
   else if (d <= t) h += '<button type="button" class="btn wide" data-a="finish">Training abschließen</button>';
   h += '</section>';
   /* Essen */
@@ -1260,6 +1653,7 @@ function viewWeek() {
   h += '</section><section class="card"><div class="ch"><h2>Woche</h2><div class="stepper"><span class="sm mut">Ziel</span><button type="button" data-a="goal" data-v="-1" aria-label="Wochenziel verringern">−</button><b>' + goal() + '</b><button type="button" data-a="goal" data-v="1" aria-label="Wochenziel erhöhen">+</button></div></div>';
   S.set.sched.forEach((id, i) => { h += '<button type="button" class="lrow" data-a="dayplan" data-v="' + i + '"><span class="dbadge ' + tclass(id) + (i === wdT ? ' today' : '') + '">' + DS[i] + '</span><span class="t"><b>' + esc(S.tpl[id].name) + '</b><span>' + tsum(S.tpl[id]) + '</span></span>' + I.chev + '</button>'; });
   h += '<p class="note">Das Wochenziel zählt Gym- und Volleyball-Einheiten. Tippe einen Tag an, um seine Einheit zu wechseln.</p></section>';
+  h += planHome();
   h += '<section class="card"><div class="ch"><h2>Einheiten</h2><button type="button" class="btn soft sm" data-a="newtpl">Neue Einheit</button></div>' + Object.keys(S.tpl).map(id => tplRow(id, 'data-a="edit" data-v="' + id + '"')).join('') + '</section>';
   return h;
 }
@@ -1318,11 +1712,11 @@ function viewLib() { return libFilter() + '<section class="card" style="padding-
 /* ================= Ansicht: Fortschritt ================= */
 VIEW.fortschritt = () => {
   let h = '<div class="tiles"><div class="tile"><b>' + streak() + '</b><span>Serie in Tagen</span></div><div class="tile"><b>' + bestStreak() + '</b><span>Rekord-Serie</span></div><div class="tile"><b>' + totalSessions() + '</b><span>Einheiten gesamt</span></div><div class="tile"><b>' + weekStreak() + '</b><span>Wochen Ziel in Folge</span></div></div>';
-  h += heat() + bars() + jumpCard() + kneeCard() + strengthCard() + bodyCard() + badges();
+  h += heat() + bars() + modeCard() + jumpCard() + kneeCard() + strengthCard() + bodyCard() + badges();
   return h;
 };
 function heat() {
-  const W = 20, t = today(), start = addD(monOf(t), -(W - 1) * 7), L = { done: 'Gym erledigt', vb: 'Volleyball erledigt', part: 'teilweise', mob: 'Mobility', rest: 'Pause', miss: 'nicht trainiert', open: 'offen' };
+  const W = 20, t = today(), start = addD(monOf(t), -(W - 1) * 7), L = { done: 'Gym erledigt', home: 'Home Workout erledigt', vb: 'Volleyball erledigt', part: 'teilweise', mob: 'Mobility', rest: 'Pause', miss: 'nicht trainiert', open: 'offen' };
   let cells = '', months = '', lastM = -1, lastW = -9; const f0 = firstDay();
   for (let w = 0; w < W; w++) {
     const m0 = addD(start, w * 7), mo = pd(m0).getMonth(), show = mo !== lastM && w - lastW >= 3;
@@ -1331,12 +1725,12 @@ function heat() {
       const d = addD(m0, i);
       if (d > t) { cells += '<span class="c fut"></span>'; continue; }
       if (d < f0) { cells += '<span class="c pre"></span>'; continue; }
-      const st = status(d), c = st === 'done' && S.tpl[tplId(d)].kind === 'vb' ? 'vb' : st;
+      const st = status(d), c = st === 'done' && S.tpl[tplId(d)].kind === 'vb' ? 'vb' : st === 'done' && session(d).mode === 'home' ? 'home' : st;
       cells += '<button type="button" class="c ' + c + (d === t ? ' now' : '') + '" data-a="gotoday" data-v="' + d + '" aria-label="' + shortDate(d) + ': ' + (L[c] || '') + '"></button>';
     }
   }
   return '<section class="card"><div class="ch"><h2>Trainingskalender</h2><span class="sm mut">20 Wochen</span></div><div class="hmwrap"><span></span><div class="hmm">' + months + '</div><div class="hml"><span>Mo</span><span></span><span>Mi</span><span></span><span>Fr</span><span></span><span>So</span></div><div class="hm">' + cells + '</div></div>' +
-    '<div class="legend"><span><i style="background:var(--court)"></i>Gym</span><span><i style="background:var(--blue)"></i>Volleyball</span><span><i style="background:var(--court-soft);box-shadow:inset 0 0 0 2px var(--court)"></i>teilweise</span><span><i style="background:var(--teal-soft)"></i>Mobility</span><span><i style="box-shadow:inset 0 0 0 1px var(--line)"></i>Pause</span></div><p class="note">Tippe einen Tag an, um ihn zu öffnen und nachzutragen.</p></section>';
+    '<div class="legend"><span><i style="background:var(--court)"></i>Gym</span><span><i style="background:var(--green)"></i>Home</span><span><i style="background:var(--blue)"></i>Volleyball</span><span><i style="background:var(--court-soft);box-shadow:inset 0 0 0 2px var(--court)"></i>teilweise</span><span><i style="background:var(--teal-soft)"></i>Mobility</span><span><i style="box-shadow:inset 0 0 0 1px var(--line)"></i>Pause</span></div><p class="note">Tippe einen Tag an, um ihn zu öffnen und nachzutragen.</p></section>';
 }
 function bars() {
   const g = goal(), t = today(), ws = []; let mx = g;
@@ -1479,6 +1873,7 @@ SHEET.finish = () => {
   const d = ui.date, kv = S.knee[d] || {}, e = S.log[d] || {};
   return head('Training abschließen') + '<h3 style="margin-top:6px">Knie während und nach dem Training</h3>' + scale('a', kv.a) +
     '<h3 style="margin-top:18px">Wie anstrengend war es?</h3><div class="seg" style="margin-top:8px">' + [['leicht', 'Leicht'], ['gut', 'Genau richtig'], ['hart', 'Hart']].map(o => '<button type="button" data-a="rpe" data-v="' + o[0] + '" aria-pressed="' + (e.rpe === o[0]) + '">' + o[1] + '</button>').join('') + '</div>' +
+    '<label class="f">Dauer in Minuten<input type="text" inputmode="numeric" data-i="dur" value="' + (isN(e.dur) ? e.dur : e.st && d === today() ? Math.max(1, Math.min(300, Math.round((Date.now() - e.st) / 60000))) : '') + '" placeholder="45"></label>' +
     '<label class="f">Notiz<textarea data-i="note" placeholder="Was lief gut, was nicht?">' + esc(e.note || '') + '</textarea></label><button type="button" class="btn wide" data-a="finsave">Abschließen</button>';
 };
 SHEET.cele = () => {
@@ -1972,7 +2367,7 @@ function go(tab) {
 function future() { if (ui.date > today()) { toast('Dieser Tag kommt noch. Abhaken geht ab ' + DL[wdOf(ui.date)] + '.'); return true; } return false; }
 function findItem(id) { let f = null; session(ui.date).secs.forEach(sc => sc.items.forEach(it => { if (it.id === id && !f) f = it; })); return f; }
 function afterTick() {
-  save(); render();
+  homeTick(); save(); render();
   const p = prog(ui.date), e = S.log[ui.date];
   if (p.tot && p.got === p.tot && e && !e.fin) toast('Alles erledigt. Tippe auf „Training abschließen“.');
 }
@@ -2003,9 +2398,13 @@ const ACT = {
   knee: (v, b) => { if (future()) return; const f = b.dataset.f, n = +v, k = S.knee[ui.date] || (S.knee[ui.date] = {}); if (k[f] === n) delete k[f]; else k[f] = n; if (!Object.keys(k).length) delete S.knee[ui.date]; save(); render(); },
   finish: () => openSheet({ k: 'finish' }),
   rpe: v => { const e = E(ui.date); e.rpe = e.rpe === v ? '' : v; save(); renderSheet(); },
-  finsave: () => { const e = E(ui.date); e.fin = Date.now(); save(); ui.sheet = { k: 'cele' }; render(); },
+  finsave: () => { const e = E(ui.date), s = session(ui.date); e.fin = Date.now(); if (!isN(e.dur) && e.st && ui.date === today()) e.dur = Math.max(1, Math.min(300, Math.round((Date.now() - e.st) / 60000))); if (s.t.kind === 'gym') e.mode = s.mode; save(); ui.sheet = { k: 'cele' }; render(); },
   unfin: () => { const e = E(ui.date); delete e.fin; save(); render(); },
   swap: () => openSheet({ k: 'swap' }),
+  tmode: v => { const d = ui.date; E(d).mode = v === 'home' ? 'home' : 'gym'; if (d >= today()) S.set.mode = E(d).mode; save(); render(); toast(v === 'home' ? 'Home Workout: gleiche Einheit ohne Geräte' : 'Gym Training'); },
+  hmode: v => { S.set.mode = v === 'home' ? 'home' : 'gym'; const e = S.log[today()]; if (e && !anyDone(e)) delete e.mode; save(); render(); },
+  hfit: v => { S.set.fit = Math.max(1, Math.min(3, +v)); save(); render(); },
+  hlv: (v, b) => { const f = b.dataset.k, F = HF[f]; if (!F) return; const nx = Math.max(0, Math.min(F.v.length - 1, hLevel(f, 0) + (+v))); S.hlv[f] = nx; save(); render(); toast('Neue Stufe: ' + F.v[nx][0]); },
   pick: v => { if (!S.tpl[v]) return; E(ui.date).tpl = v; save(); closeSheet(); toast('Einheit für diesen Tag getauscht'); },
   goal: v => { S.set.goal = Math.max(1, Math.min(14, goal() + (+v))); save(); render(); },
   dayplan: v => openSheet({ k: 'dayplan', i: +v }),
@@ -2119,6 +2518,8 @@ document.addEventListener('input', ev => {
   else if (k === 'lq') { ui.lq = el.value; const box = el.dataset.m === 'pick' ? $('#plist') : $('#llist'); if (box) box.innerHTML = libRows(el.dataset.m === 'pick' ? 'pick' : 'browse'); }
   else if (k === 'rq') { ui.rq = el.value; const box = $('#rlist'); if (box) box.innerHTML = rlist(); }
   else if (k === 'note') { E(ui.date).note = el.value.slice(0, 500); save(); }
+  else if (k === 'hr') { const id = el.dataset.v, n = num(el.value), e = E(ui.date), it = findItem(id); if (!e.r) e.r = {}; if (isFinite(n) && n > 0 && n < 1000) e.r[id] = Math.round(n); else delete e.r[id]; if (it && it.home) (e.lv || (e.lv = {}))[it.home.fam] = it.home.lv; if (session(ui.date).t.kind === 'gym') e.mode = session(ui.date).mode; save(); }
+  else if (k === 'dur') { const n = num(el.value), e = E(ui.date); if (n >= 1 && n <= 300) e.dur = Math.round(n); else delete e.dur; save(); }
   else if (k === 'tname') { S.tpl[ui.edit].name = el.value.slice(0, 60) || 'Einheit'; save(); }
   else if (k === 'tnote') { S.tpl[ui.edit].note = el.value.slice(0, 400); save(); }
   else if (k === 'tsets') { const it = S.tpl[ui.edit][el.dataset.s][+el.dataset.k]; if (it) { const v = el.value.trim(); if (v) it.sets = v.slice(0, 40); else delete it.sets; save(); } }
@@ -2131,6 +2532,7 @@ document.addEventListener('change', ev => {
   const el = ev.target, k = el.dataset && el.dataset.i; if (!k) return;
   if (k === 'tkind') { S.tpl[ui.edit].kind = el.value; save(); render(); }
   else if (k === 'kx') { ui.kx = el.value; render(); }
+  else if (k === 'hr') render();
   else if (k === 'skg') { const n = num(el.value); S.set.kg = n > 30 && n < 200 ? Math.round(n * 10) / 10 : null; save(); render(); }
   else if (k === 'sname' || k === 'tname') render();
   else if (k === 'camfile') { const fl = el.files && el.files[0]; camFile(fl); el.value = ''; }
