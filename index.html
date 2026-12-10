@@ -385,6 +385,80 @@ textarea.dishin:focus{background:var(--sf)}
 </nav>
 <div class="sheet" id="sheet" hidden><div class="backdrop" data-a="close"></div><div class="panel" id="panel" role="dialog" aria-modal="true" tabindex="-1"></div></div>
 <div class="toast" id="toast" role="status" hidden></div>
+<script type="text/plain" id="foodworker">
+/* Lokale Essens-Erkennung im Web Worker: YOLOS-tiny (Objekte) + CLIP (Zutaten). Alles läuft auf dem Gerät. */
+const TF = 'https://cdn.jsdelivr.net/npm/@huggingface/transformers@4.3.2';
+const DET = 'Xenova/yolos-tiny', CLIP = 'Xenova/clip-vit-base-patch32';
+let L = null, det = null, proc = null, vis = null, T = null, Tn = 0, Tkey = '';
+const post = m => self.postMessage(m);
+const prog = {};
+function cb(p) {
+  if (!p || p.status !== 'progress' || !p.total) return;
+  prog[p.name + '/' + p.file] = [p.loaded || 0, p.total];
+  let a = 0, b = 0; for (const k in prog) { a += prog[k][0]; b += prog[k][1]; }
+  post({ type: 'load', pct: Math.min(100, Math.round(a / b * 100)), mb: Math.round(b / 1e6) });
+}
+async function lib() { if (!L) { L = await import(TF); L.env.allowLocalModels = false; } return L; }
+const OPT = () => ({ dtype: 'q8', device: 'wasm', progress_callback: cb });
+async function textEmb(prompts, key, cached) {
+  if (T && Tkey === key) return;
+  if (cached && cached.length === prompts.length * 512) { T = new Float32Array(cached); Tn = prompts.length; Tkey = key; return; }
+  const l = await lib();
+  post({ type: 'stage', text: 'Lebensmittel-Liste vorbereiten' });
+  const tok = await l.AutoTokenizer.from_pretrained(CLIP, { progress_callback: cb });
+  const tm = await l.CLIPTextModelWithProjection.from_pretrained(CLIP, OPT());
+  const out = await tm(tok(prompts, { padding: true, truncation: true }));
+  T = new Float32Array(out.text_embeds.normalize(2, 1).data); Tn = prompts.length; Tkey = key;
+  post({ type: 'textemb', key, data: Array.from(T) });
+  try { await tm.dispose(); } catch (e) { /* egal */ }
+}
+async function models() {
+  const l = await lib();
+  if (!det) { post({ type: 'stage', text: 'YOLO-Modell laden' }); det = await l.pipeline('object-detection', DET, OPT()); }
+  if (!vis) { post({ type: 'stage', text: 'Bildmodell laden' }); proc = await l.AutoProcessor.from_pretrained(CLIP, { progress_callback: cb }); vis = await l.CLIPVisionModelWithProjection.from_pretrained(CLIP, OPT()); }
+}
+function top(sims, k) {
+  /* Softmax mit CLIP-Skalierung 100 */
+  let m = -1e9; for (let i = 0; i < sims.length; i++) if (sims[i] > m) m = sims[i];
+  let s = 0; const e = new Float32Array(sims.length); for (let i = 0; i < sims.length; i++) { e[i] = Math.exp((sims[i] - m) * 100); s += e[i]; }
+  const idx = Array.from(e.keys()).sort((a, b) => e[b] - e[a]).slice(0, k);
+  return idx.map(i => [i, Math.round(e[i] / s * 1000) / 1000]);
+}
+async function run(msg) {
+  await models();
+  await textEmb(msg.prompts, msg.key, msg.cached);
+  const l = await lib();
+  const img = await l.RawImage.fromURL(msg.du), W = img.width, H = img.height;
+  post({ type: 'stage', text: 'Objekte erkennen (YOLO)' });
+  const raw = await det(img, { threshold: .35 });
+  const dets = raw.map(d => ({ label: d.label, score: Math.round(d.score * 100) / 100, box: [d.box.xmin, d.box.ymin, d.box.xmax, d.box.ymax] }));
+  /* Tellerbereich: größte Schüssel/Teller-Box, sonst fast das ganze Bild */
+  let plate = [W * .04, H * .04, W * .96, H * .96];
+  const bowls = dets.filter(d => d.label === 'bowl' && (d.box[2] - d.box[0]) * (d.box[3] - d.box[1]) > W * H * .12).sort((a, b) => (b.box[2] - b.box[0]) * (b.box[3] - b.box[1]) - (a.box[2] - a.box[0]) * (a.box[3] - a.box[1]));
+  if (bowls.length) plate = bowls[0].box.slice();
+  const regions = [{ kind: 'plate', box: plate }];
+  const G = msg.grid || 3, pw = (plate[2] - plate[0]) / G, ph = (plate[3] - plate[1]) / G;
+  for (let y = 0; y < G; y++) for (let x = 0; x < G; x++) regions.push({ kind: 'tile', box: [plate[0] + x * pw, plate[1] + y * ph, plate[0] + (x + 1) * pw, plate[1] + (y + 1) * ph] });
+  dets.forEach((d, i) => { if (msg.foods.indexOf(d.label) >= 0) regions.push({ kind: 'det', det: i, box: d.box }); });
+  post({ type: 'stage', text: 'Zutaten bestimmen' });
+  const crops = [];
+  for (const r of regions) crops.push(await img.crop(r.box.map((v, i) => Math.round(i % 2 ? Math.min(H - 1, Math.max(0, v)) : Math.min(W - 1, Math.max(0, v))))));
+  const out = [];
+  for (let s = 0; s < crops.length; s += 6) {
+    const part = crops.slice(s, s + 6), { pixel_values } = await proc(part), { image_embeds } = await vis({ pixel_values });
+    const E = image_embeds.normalize(2, 1).data, D = 512;
+    for (let j = 0; j < part.length; j++) {
+      const sims = new Float32Array(Tn);
+      for (let t = 0; t < Tn; t++) { let d = 0; for (let k = 0; k < D; k++) d += E[j * D + k] * T[t * D + k]; sims[t] = d; }
+      out.push(top(sims, 5));
+    }
+    post({ type: 'stage', text: 'Zutaten bestimmen ' + Math.min(100, Math.round((s + part.length) / crops.length * 100)) + ' %' });
+  }
+  regions.forEach((r, i) => { r.top = out[i]; });
+  post({ type: 'result', id: msg.id, W, H, dets, plate, regions });
+}
+self.onmessage = e => { const m = e.data; if (m && m.type === 'run') run(m).catch(err => post({ type: 'error', id: m.id, message: String(err && err.message || err) })); };
+</script>
 <script>
 {
 'use strict';
@@ -661,6 +735,7 @@ const NUTRI_ROWS = [
   'chocolate|Schokolade|540|7|56|31|5|50|0.2', 'cake|Kuchen|380|5|50|18|1.5|30|0.5', 'ice_cream|Eiscreme|207|3.5|24|11|0.5|21|0.2',
   'croissant|Croissant|406|8|46|21|2.5|11|1', 'jam|Marmelade|250|0.4|60|0.1|1|58|0', 'honey|Honig|304|0.3|82|0|0|82|0',
   'protein_bar|Proteinriegel|360|33|30|12|8|5|0.5', 'burger|Burger, komplett|250|13|24|11|1.5|5|1.2', 'doener|Döner im Brot, komplett|215|11|23|8.5|1.5|2.5|1.2',
+  'sandwich|Sandwich, belegt|240|11|28|9|2|3|1.2', 'hotdog|Hotdog|250|10|24|13|1|4|1.5', 'donut|Donut|420|5|50|22|1.5|22|0.8',
   'sushi|Sushi|150|6|27|1.5|0.8|5|1', 'soup|Suppe, Eintopf|60|3|7|2|1.2|1.5|0.8',
   'juice|Saft|45|0.5|10|0.1|0.2|10|0', 'soda|Softdrink|42|0|10.6|0|0|10.6|0.01', 'beer|Bier|43|0.5|3.6|0|0|0|0.01',
   'coffee_milk|Kaffee mit Milch|20|1.2|1.8|0.9|0|1.8|0.03', 'protein_shake|Proteinshake mit Wasser|40|8|1|0.5|0|0.8|0.1'
@@ -1383,9 +1458,11 @@ SHEET.settings = () => {
     '<div class="f">Wasserziel</div><div class="stepper" style="margin-top:6px"><button type="button" data-a="swater" data-v="-1" aria-label="Weniger">−</button><b>' + fmt(S.set.water * .25, 2) + ' l</b><button type="button" data-a="swater" data-v="1" aria-label="Mehr">+</button></div>' +
     '<div class="f">Tagesziele</div><p class="sm mut">Leer lassen für automatische Werte aus Gewicht und Eiweißziel.</p><div class="row3">' +
     [['gkcal', 'kcal', 'kcal', kcalTarget()], ['gcarb', 'carb', 'KH in g', carbTarget()], ['gfat', 'fat', 'Fett in g', fatTarget()]].map(x => '<label class="f" style="margin-top:6px">' + x[2] + '<input type="text" inputmode="numeric" data-i="' + x[0] + '" value="' + (S.set[x[1]] || '') + '" placeholder="' + x[3] + '"></label>').join('') + '</div>' +
-    '<h3 style="margin-top:24px">KI-Bildanalyse</h3><p class="note">Für die Essens-Kamera. ' + (aiMode() === 'claude' && !aiCfg() ? 'Läuft gerade über dein Claude-Konto, du brauchst keinen Schlüssel.' : 'In der Claude-App läuft sie über dein Claude-Konto. Sonst brauchst du einen eigenen Anthropic-API-Schlüssel. Er bleibt nur auf diesem Gerät und wird nicht synchronisiert.') + '</p>' +
+    '<h3 style="margin-top:24px">Essens-Erkennung</h3><div class="seg" style="margin-top:8px">' + [['local', 'Auf dem Gerät'], ['claude', 'Claude']].map(o => '<button type="button" data-a="aimode" data-v="' + o[0] + '" aria-pressed="' + ((useClaude() ? 'claude' : 'local') === o[0]) + '">' + o[1] + '</button>').join('') + '</div>' +
+    (useClaude() ? '<p class="note">' + (aiMode() === 'claude' && !aiCfg() ? 'Läuft gerade über dein Claude-Konto, du brauchst keinen Schlüssel.' : 'In der Claude-App läuft sie über dein Claude-Konto. Sonst brauchst du einen eigenen Anthropic-API-Schlüssel. Er bleibt nur auf diesem Gerät und wird nicht synchronisiert.') + '</p>' +
     (aiCfg() ? '<p class="sm" style="margin-top:8px"><b>Schlüssel gespeichert</b> (endet auf ' + esc(aiCfg().key.slice(-4)) + ')</p><button type="button" class="btn ghost wide" data-a="aioff">Schlüssel entfernen</button>'
-      : aiMode() === 'claude' ? '' : '<label class="f">Anthropic-API-Schlüssel<input type="password" id="aikey" autocomplete="off" placeholder="sk-ant-…"></label><p class="sm mut" style="margin-top:6px">Schlüssel erstellen unter <a href="https://console.anthropic.com/settings/keys" target="_blank" rel="noopener">console.anthropic.com</a>.</p><button type="button" class="btn wide" data-a="aion">Speichern</button>') +
+      : aiMode() === 'claude' ? '' : '<label class="f">Anthropic-API-Schlüssel<input type="password" id="aikey" autocomplete="off" placeholder="sk-ant-…"></label><p class="sm mut" style="margin-top:6px">Schlüssel erstellen unter <a href="https://console.anthropic.com/settings/keys" target="_blank" rel="noopener">console.anthropic.com</a>.</p><button type="button" class="btn wide" data-a="aion">Speichern</button>')
+      : '<p class="note">YOLO erkennt Teller und Lebensmittel, CLIP ordnet jeden Bereich einem Eintrag der Nährwert-Datenbank zu. Kostenlos, ohne Schlüssel, das Foto verlässt dein Gerät nicht. Beim ersten Mal ca. 160 MB Download. Gut für klar sichtbare Zutaten, die Gramm sind grobe Schätzungen.</p>') +
     '<h3 style="margin-top:24px">Sync zwischen Geräten</h3><p class="note">Deine Daten liegen im Browser dieses Geräts. Mit einem GitHub-Token (nur Recht „gist“) werden sie in einem privaten Gist gesichert und auf all deinen Geräten abgeglichen.</p>' +
     (gh ? '<p class="sm" style="margin-top:8px"><b>Verbunden.</b> ' + esc(cloudText) + '</p><button type="button" class="btn ghost wide" data-a="ghoff">Trennen</button>'
       : '<label class="f">GitHub-Token<input type="password" id="ghtok" autocomplete="off" placeholder="ghp_…"></label><p class="sm mut" style="margin-top:6px">Token erstellen unter <a href="https://github.com/settings/tokens/new?scopes=gist&amp;description=Trainingsplan" target="_blank" rel="noopener">github.com/settings/tokens</a>, nur „gist“ anhaken.</p><button type="button" class="btn wide" data-a="ghon">Verbinden</button>') +
@@ -1485,8 +1562,9 @@ function dataBlob(du) { const b = atob(du.split(',')[1]), a = new Uint8Array(b.l
 
 /* KI: Claude über das Claude-Konto (Artefakt) oder mit eigenem API-Schlüssel */
 const AIKEY = 'trainingsapp.ai', AIMODEL = 'claude-sonnet-5-5';
-function aiCfg() { try { const c = JSON.parse(localStorage.getItem(AIKEY) || 'null'); return c && c.key ? c : null; } catch (e) { return null; } }
-function aiSave(c) { try { if (c) localStorage.setItem(AIKEY, JSON.stringify(c)); else localStorage.removeItem(AIKEY); } catch (e) { /* ignorieren */ } }
+function aiConf() { try { const c = JSON.parse(localStorage.getItem(AIKEY) || 'null'); return isObj(c) ? c : {}; } catch (e) { return {}; } }
+function aiCfg() { const c = aiConf(); return c.key ? c : null; }
+function aiPut(p) { try { const c = Object.assign(aiConf(), p); Object.keys(c).forEach(k => { if (c[k] == null) delete c[k]; }); if (Object.keys(c).length) localStorage.setItem(AIKEY, JSON.stringify(c)); else localStorage.removeItem(AIKEY); } catch (e) { /* ignorieren */ } }
 let sampleP = null, sampleSt = 'wait';
 function sampleInit() {
   if (sampleP) return sampleP;
@@ -1498,7 +1576,9 @@ function sampleInit() {
   }).catch(() => null).then(s => { sampleSt = s ? 'ok' : 'none'; if (ui.sheet && ui.sheet.k === 'cam' && ui.cam && ui.cam.st === 'pick') renderSheet(); return s; });
   return sampleP;
 }
-const aiMode = () => aiCfg() ? 'key' : sampleSt === 'ok' ? 'claude' : sampleSt === 'wait' ? 'wait' : 'none';
+const useClaude = () => aiConf().mode === 'claude';
+const aiMode = () => !useClaude() ? 'local' : aiCfg() ? 'key' : sampleSt === 'ok' ? 'claude' : sampleSt === 'wait' ? 'wait' : 'none';
+const textAI = () => ['key', 'claude', 'wait'].indexOf(aiMode()) >= 0;
 function aiErr(code, msg) { const e = new Error(msg || code); e.code = code; return e; }
 function aiAsk(prompt, img, signal) {
   const cfg = aiCfg();
@@ -1541,6 +1621,7 @@ function aiMsg(e) {
   if (c === 'net') return 'Keine Verbindung zur KI. Bist du online?';
   if (c === 'parse') return 'Die Antwort der KI war unvollständig. Bitte nochmal versuchen.';
   if (c === 'img') return 'Dieses Bild lässt sich nicht öffnen. Nimm ein JPG oder PNG.';
+  if (c === 'local') return 'Die Erkennung auf dem Gerät hat nicht geklappt' + (e.message && e.message !== c ? ' (' + e.message + ')' : '') + '. Beim ersten Mal braucht sie Internet, um die Modelle zu laden.';
   return 'Die Analyse hat nicht geklappt' + (e && e.message && e.message !== c ? ': ' + e.message : '') + '.';
 }
 const CAMSTEPS = ['Zutaten erkennen', 'Portionen schätzen', 'Mit der Datenbank abgleichen', 'Nährwerte berechnen'];
@@ -1556,8 +1637,19 @@ function camFile(file) {
   prepImage(file).then(img => { if (ui.cam !== c) return; c.img = img; c.items = []; c.edit = null; renderSheet(); camAnalyze(); }, e => { c.st = 'err'; c.err = aiMsg(e); renderSheet(); });
 }
 function camNew() { return { st: 'pick', img: null, dish: '', portion: '', conf: null, note: '', items: [], edit: null, day: ui.tab === 'essen' ? ui.fdate : today(), err: '' }; }
+function camLocal() {
+  const c = ui.cam; if (!c || !c.img) return;
+  const run = c.run = (c.run || 0) + 1;
+  c.st = 'busy'; c.err = ''; c.step = 'Wird vorbereitet …'; c.pct = null; renderSheet();
+  localDetect(c.img, (t, pct) => { if (ui.cam === c && c.run === run) camStep(c, t, pct); }).then(r => {
+    if (ui.cam !== c || c.run !== run || c.st !== 'busy') return;
+    const b = localBuild(r); c.items = b.items; c.dish = b.dish; c.conf = b.conf; c.note = b.note; c.portion = '';
+    aiPut({ ready: 1 }); c.st = 'res'; renderSheet(); $('#panel').scrollTop = 0;
+  }).catch(e => { if (ui.cam !== c || c.run !== run) return; c.st = 'err'; c.err = aiMsg(e); c.errCode = e && e.code; renderSheet(); });
+}
 function camAnalyze() {
   const c = ui.cam; if (!c || !c.img) return;
+  if (aiMode() === 'local') { camLocal(); return; }
   if (c.ctl) c.ctl.abort();
   const ctl = typeof AbortController === 'function' ? new AbortController() : null; c.ctl = ctl;
   c.st = 'busy'; c.err = ''; renderSheet(); camBusyTick();
@@ -1632,10 +1724,11 @@ SHEET.cam = () => {
       '<div class="campick"><label class="main">' + CAMIC + 'Kamera<span>Foto aufnehmen</span><input type="file" accept="image/*" capture="environment" data-i="camfile"></label>' +
       '<label>' + GALIC + 'Galerie<span>Foto hochladen</span><input type="file" accept="image/*" data-i="camfile"></label></div>';
     if (mode === 'none') h += aiSetup();
-    return h + '<p class="sm mut" style="margin-top:14px">' + I.lock.replace('<svg', '<svg style="width:14px;height:14px;vertical-align:-2px"') + ' Das Foto wird verkleinert, ohne Standortdaten zur Analyse geschickt und nicht gespeichert. Gespeichert werden nur die Nährwerte.</p>';
+    else if (mode === 'local') h += '<div class="banner" style="background:var(--green-soft)"><b>Läuft auf deinem Gerät</b>Erkennung mit YOLO und CLIP direkt im Browser, ohne Schlüssel. ' + (aiConf().ready ? 'Die Modelle sind geladen.' : 'Beim ersten Mal werden einmalig ca. 160 MB Modelle geladen, am besten im WLAN.') + '</div>';
+    return h + '<p class="sm mut" style="margin-top:14px">' + I.lock.replace('<svg', '<svg style="width:14px;height:14px;vertical-align:-2px"') + (mode === 'local' ? ' Das Foto bleibt auf deinem Gerät und wird nicht gespeichert. Gespeichert werden nur die Nährwerte.' : ' Das Foto wird verkleinert, ohne Standortdaten zur Analyse geschickt und nicht gespeichert. Gespeichert werden nur die Nährwerte.') + '</p>';
   }
   const pic = c.img ? '<div class="camimg' + (c.st === 'busy' ? ' scan' : '') + '"><img src="' + c.img.du + '" alt="Dein Essen">' + (c.st === 'busy' ? '<i class="sl"></i>' : '') + '</div>' : '';
-  if (c.st === 'busy') return head('Analyse') + pic + '<div class="cambusy" role="status" aria-live="polite"><div class="dots"><i></i><i></i><i></i></div><b>Dein Essen wird analysiert&nbsp;…</b><p class="note" id="camstep">' + CAMSTEPS[0] + ' …</p></div><button type="button" class="btn ghost wide" data-a="camcancel">Abbrechen</button>';
+  if (c.st === 'busy') return head('Analyse') + pic + '<div class="cambusy" role="status" aria-live="polite"><div class="dots"><i></i><i></i><i></i></div><b>Dein Essen wird analysiert&nbsp;…</b><p class="note" id="camstep">' + esc(c.step || CAMSTEPS[0] + ' …') + '</p><div class="prog" id="campct"' + (c.pct == null ? ' hidden' : '') + ' style="max-width:260px;margin:10px auto 0"><i style="width:' + (c.pct || 0) + '%"></i></div></div><button type="button" class="btn ghost wide" data-a="camcancel">Abbrechen</button>';
   if (c.st === 'err') return head('Analyse') + pic + '<div class="banner z-bad"><b>Das hat nicht geklappt</b>' + esc(c.err) + '</div>' + (c.errCode === 'nokey' || c.errCode === 'auth' ? aiSetup() : '') +
     (c.img ? '<button type="button" class="btn wide" data-a="camretry">Nochmal analysieren</button>' : '') + '<button type="button" class="btn ghost wide" data-a="camnew">Anderes Foto</button>';
   /* Ergebnis */
@@ -1657,6 +1750,111 @@ function aiSetup() {
   return '<div class="banner" style="background:var(--blue-soft)"><b>KI-Zugang einrichten</b>In der Claude-App läuft die Analyse über dein Claude-Konto. Hier brauchst du einen eigenen Anthropic-API-Schlüssel. Er bleibt nur auf diesem Gerät und wird nicht synchronisiert.' +
     '<label class="f">API-Schlüssel<input type="password" id="aikey" autocomplete="off" placeholder="sk-ant-…"></label><p class="sm mut" style="margin-top:6px">Schlüssel erstellen unter <a href="https://console.anthropic.com/settings/keys" target="_blank" rel="noopener">console.anthropic.com</a>.</p><button type="button" class="btn wide" data-a="aion">Speichern</button></div>';
 }
+
+/* ================= Lokale Erkennung (YOLO + CLIP im Web Worker) ================= */
+/* Englische Bildbeschreibungen für CLIP, passend zu den Datenbank-Schlüsseln */
+const CLIP_EN = {
+  chick_breast: 'grilled chicken breast', chick_thigh: 'roasted chicken thigh', chick_breaded: 'breaded fried chicken nuggets', turkey: 'sliced turkey breast',
+  beef_steak: 'beef steak', beef_mince: 'fried ground beef', pork_fillet: 'pork tenderloin', pork_chop: 'pork chop', schnitzel: 'breaded schnitzel',
+  bacon: 'crispy bacon', ham: 'sliced ham', salami: 'salami slices', sausage: 'bratwurst sausage', meatballs: 'meatballs', gyros: 'gyros meat',
+  salmon: 'salmon fillet', tuna: 'canned tuna', white_fish: 'white fish fillet', fish_breaded: 'fish sticks', shrimp: 'shrimp', egg: 'boiled egg',
+  egg_fried: 'fried egg or scrambled eggs', tofu: 'tofu cubes', lentils: 'cooked lentils', chickpeas: 'chickpeas', beans: 'kidney beans',
+  skyr: 'skyr', quark: 'quark', yogurt: 'yogurt', greek_yog: 'greek yogurt', milk: 'glass of milk', cheese: 'sliced cheese', mozzarella: 'mozzarella',
+  feta: 'feta cheese', parmesan: 'grated parmesan', cottage: 'cottage cheese', cream: 'whipped cream', butter: 'butter',
+  rice: 'white rice', rice_brown: 'brown rice', fried_rice: 'fried rice', pasta: 'cooked pasta noodles', pasta_ww: 'whole wheat pasta', potato: 'boiled potatoes',
+  fries: 'french fries', mashed: 'mashed potatoes', sweet_potato: 'sweet potato', potato_fried: 'fried potatoes', bread: 'slice of bread', bread_ww: 'whole grain bread',
+  roll: 'bread roll', toast: 'toast', wrap: 'tortilla wrap', oats: 'rolled oats', porridge: 'oatmeal porridge', muesli: 'muesli', cornflakes: 'cornflakes',
+  couscous: 'couscous', quinoa: 'quinoa', pizza: 'pizza', pancake: 'pancakes',
+  broccoli: 'broccoli', veg_mix: 'mixed vegetables', carrot: 'carrots', tomato: 'tomatoes', cucumber: 'cucumber slices', lettuce: 'lettuce leaves',
+  spinach: 'spinach', paprika: 'bell pepper', zucchini: 'zucchini', onion: 'onions', mushrooms: 'mushrooms', peas: 'green peas', corn: 'sweet corn',
+  green_beans: 'green beans', cauliflower: 'cauliflower', avocado: 'avocado', salad: 'mixed green salad', olives: 'olives',
+  banana: 'banana', apple: 'apple', berries: 'berries', orange: 'orange fruit', grapes: 'grapes', mango: 'mango', fruit: 'fruit salad',
+  tomato_sauce: 'tomato sauce', bolognese: 'bolognese sauce', cream_sauce: 'cream sauce', pesto: 'pesto', cheese_sauce: 'cheese sauce', gravy: 'brown gravy',
+  curry_sauce: 'curry sauce', ketchup: 'ketchup', mayo: 'mayonnaise', garlic_sauce: 'garlic yogurt sauce', dressing: 'salad dressing', hummus: 'hummus',
+  nuts: 'nuts', peanut_butter: 'peanut butter', chocolate: 'chocolate', cake: 'cake', ice_cream: 'ice cream', croissant: 'croissant', jam: 'jam',
+  protein_bar: 'protein bar', burger: 'hamburger', doener: 'doner kebab', sushi: 'sushi', soup: 'soup', juice: 'glass of juice', soda: 'soda drink', beer: 'beer',
+  coffee_milk: 'coffee with milk', sandwich: 'sandwich', hotdog: 'hot dog', donut: 'donut'
+};
+const CLIP_NEG = ['an empty white plate', 'a wooden table', 'a fork and a knife', 'a napkin', 'a human hand', 'an empty bowl', 'a tablecloth', 'a kitchen counter'];
+/* Ganze Gerichte: wenn CLIP sie auf dem ganzen Teller sicher sieht, zählen sie als eine Portion */
+const DISH_G = { pizza: 350, burger: 250, doener: 350, sushi: 250, soup: 400, porridge: 300, muesli: 250, salad: 250, pancake: 180, fried_rice: 350, sandwich: 200, hotdog: 150, wrap: 250 };
+/* COCO-Klassen von YOLO, die direkt Lebensmittel sind, mit typischem Stückgewicht */
+const COCO_FOOD = { banana: ['banana', 120], apple: ['apple', 180], orange: ['orange', 160], broccoli: ['broccoli', 0], carrot: ['carrot', 0], pizza: ['pizza', 0], sandwich: ['sandwich', 200], 'hot dog': ['hotdog', 150], donut: ['donut', 60], cake: ['cake', 110] };
+/* Dichte/Höhe grob: Soßen und Blattsalat wiegen pro Fläche weniger */
+const DENS = { lettuce: .45, salad: .5, spinach: .6, tomato_sauce: .45, bolognese: .7, cream_sauce: .45, pesto: .25, cheese_sauce: .4, gravy: .35, curry_sauce: .5, ketchup: .2, mayo: .2, garlic_sauce: .3, dressing: .2, parmesan: .2, cream: .3, butter: .15, olives: .5, cucumber: .7, tomato: .8 };
+const PLATE_G = 600, CLIP_V = 'clip-b32-v1';
+const CLIP_KEYS = NLIST.map(o => o.key).filter(k => CLIP_EN[k]);
+const CLIP_PROMPTS = CLIP_KEYS.map(k => 'a photo of ' + CLIP_EN[k] + ', a type of food.').concat(CLIP_NEG.map(t => 'a photo of ' + t + '.'));
+const EMBKEY = 'trainingsapp.clipemb';
+let fw = null, fwSeq = 0, fwJobs = {};
+function fwCached() { try { const o = JSON.parse(localStorage.getItem(EMBKEY) || 'null'); return o && o.v === CLIP_V && o.n === CLIP_PROMPTS.length ? o.d : null; } catch (e) { return null; } }
+function fwStore(arr) { try { const r = x => Math.round(x * 1e4) / 1e4; localStorage.setItem(EMBKEY, JSON.stringify({ v: CLIP_V, n: CLIP_PROMPTS.length, d: arr.map(r) })); } catch (e) { /* zu groß oder blockiert: dann nächstes Mal neu */ } }
+function fwStart() {
+  if (fw) return fw;
+  const src = ($('#foodworker') || {}).textContent || '';
+  fw = new Worker(URL.createObjectURL(new Blob([src], { type: 'text/javascript' })), { type: 'module' });
+  fw.onmessage = e => {
+    const m = e.data || {};
+    if (m.type === 'textemb') { fwStore(m.data); return; }
+    const job = fwJobs[m.id] || Object.values(fwJobs)[0]; if (!job) return;
+    if (m.type === 'load') job.onStep('Modelle laden … ' + m.pct + ' %' + (m.mb ? ' von ' + m.mb + ' MB' : ''), m.pct);
+    else if (m.type === 'stage') job.onStep(m.text);
+    else if (m.type === 'result') { delete fwJobs[m.id]; job.res(m); }
+    else if (m.type === 'error') { delete fwJobs[m.id]; job.rej(aiErr('local', m.message)); }
+  };
+  fw.onerror = e => { Object.keys(fwJobs).forEach(id => { fwJobs[id].rej(aiErr('local', e && e.message)); delete fwJobs[id]; }); fw = null; };
+  return fw;
+}
+function localDetect(img, onStep) {
+  return new Promise((res, rej) => {
+    let w; try { w = fwStart(); } catch (e) { rej(aiErr('local', 'Web Worker nicht verfügbar')); return; }
+    const id = ++fwSeq; fwJobs[id] = { res, rej, onStep };
+    w.postMessage({ type: 'run', id, du: img.du, prompts: CLIP_PROMPTS, key: CLIP_V, cached: fwCached(), foods: Object.keys(COCO_FOOD), grid: 3 });
+  });
+}
+const shortName = n => String(n).split(/[,(]/)[0].trim();
+function dishName(items) {
+  const n = items.slice(0, 3).map(i => shortName(i.n));
+  return n.length < 2 ? (n[0] || 'Mahlzeit') : n[0] + ' mit ' + n.slice(1).join(' und ');
+}
+/* Ergebnis des Workers in Zutaten mit Gramm umrechnen */
+function localBuild(r) {
+  const nK = CLIP_KEYS.length, keyOf = i => i < nK ? CLIP_KEYS[i] : null;
+  const plate = r.regions.find(x => x.kind === 'plate'), tiles = r.regions.filter(x => x.kind === 'tile'), dregs = r.regions.filter(x => x.kind === 'det');
+  const out = {}, add = (k, g, p) => { const o = out[k] || (out[k] = { g: 0, p: 0, n: 0 }); o.g += g; o.p += p; o.n++; };
+  const confs = [];
+  /* 1. Ganzes Gericht sicher erkannt? */
+  const pt = plate && plate.top && plate.top[0], pk = pt && keyOf(pt[0]);
+  if (pk && DISH_G[pk] && pt[1] >= .45) {
+    add(pk, DISH_G[pk], pt[1]); confs.push(pt[1]);
+  } else {
+    /* 2. YOLO-Lebensmittel mit Stückgewicht oder Fläche */
+    const pa = Math.max(1, (r.plate[2] - r.plate[0]) * (r.plate[3] - r.plate[1]));
+    const covered = new Set();
+    dregs.forEach(x => {
+      const d = r.dets[x.det], cf = COCO_FOOD[d.label]; if (!cf) return;
+      const area = (d.box[2] - d.box[0]) * (d.box[3] - d.box[1]);
+      const k = cf[0], g = cf[1] || Math.max(40, Math.min(450, area / pa * PLATE_G * (DENS[k] || 1)));
+      add(k, g, d.score); confs.push(d.score);
+      tiles.forEach((t, i) => { const cx = (t.box[0] + t.box[2]) / 2, cy = (t.box[1] + t.box[3]) / 2; if (cx > d.box[0] && cx < d.box[2] && cy > d.box[1] && cy < d.box[3]) covered.add(i); });
+    });
+    /* 3. Kacheln: bis zu drei Kandidaten je Kachel anteilig zählen */
+    const unit = PLATE_G / Math.max(1, tiles.length);
+    tiles.forEach((t, i) => {
+      if (covered.has(i) || !t.top) return;
+      const c = t.top.filter(x => keyOf(x[0]) && x[1] >= .15).slice(0, 3); if (!c.length) return;
+      if (t.top[0] && !keyOf(t.top[0][0]) && t.top[0][1] >= .5) return; /* klar leerer Teller oder Tisch */
+      const s = c.reduce((a, x) => a + x[1], 0); confs.push(c[0][1]);
+      c.forEach(x => { const k = keyOf(x[0]); add(k, unit * x[1] / s * (DENS[k] || 1), x[1]); });
+    });
+  }
+  const items = Object.keys(out).map(k => ({ k, g: Math.round(out[k].g / 5) * 5, s: out[k].p / out[k].n })).filter(x => x.g >= 15)
+    .sort((a, b) => b.g - a.g).slice(0, 8).map(x => mkItem(NDB[x.k].n, x.g, x.k, null));
+  const conf = confs.length ? confs.reduce((a, b) => a + b, 0) / confs.length : 0;
+  return { items, dish: items.length ? dishName(items) : 'Mahlzeit', conf: Math.max(.1, Math.min(.9, conf * 1.4)),
+    note: items.length ? 'Lokal auf deinem Gerät erkannt (YOLO + CLIP). Prüf die Zutaten und vor allem die Gramm.' : 'Auf dem Foto wurde kein Essen erkannt. Füge die Zutaten selbst hinzu oder fotografiere näher und von oben.' };
+}
+function camStep(c, text, pct) { c.step = text; c.pct = pct == null ? null : pct; const el = $('#camstep'); if (el) el.textContent = text; const b = $('#campct'); if (b) { b.hidden = pct == null; if (pct != null) b.firstChild.style.width = pct + '%'; } }
 
 /* ================= Rendern ================= */
 function sheetHTML() { return '<div class="grab"></div>' + SHEET[ui.sheet.k](ui.sheet); }
@@ -1763,10 +1961,10 @@ const ACT = {
     const c = ui.cam; if (!c) return;
     const n = ($('#caddn').value || '').trim().slice(0, 60), g = clampG(num($('#caddg').value), 100);
     if (!n) { toast('Gib eine Zutat ein.'); return; }
-    const db = NLIST.find(o => normN(o.n) === normN(n)) || (aiMode() === 'none' ? findFood(n) : null);
+    const db = NLIST.find(o => normN(o.n) === normN(n)) || (!textAI() ? findFood(n) : null);
     if (db) { c.items.push({ n, g, v: db.v.slice(), src: 'db', dbn: db.n }); renderSheet(); return; }
     const it = { n, g, v: [0, 0, 0, 0, 0, 0, 0], src: '?', dbn: '' }; c.items.push(it); renderSheet();
-    if (aiMode() === 'none') { toast('Nicht in der Datenbank. Ohne KI bleiben die Werte leer.'); return; }
+    if (!textAI()) { toast('Nicht in der Datenbank gefunden. Wähl am besten einen Eintrag aus der Vorschlagsliste.'); return; }
     toast('Nährwerte werden ermittelt …');
     aiAsk(itemPrompt(n)).then(parseJSON).then(j => { const v = per100From(j.per100); if (!v) throw aiErr('parse'); it.v = v; it.src = 'ki'; if (ui.cam === c && ui.sheet && ui.sheet.k === 'cam') renderSheet(); }).catch(e => toast(aiMsg(e)));
   },
@@ -1783,10 +1981,11 @@ const ACT = {
   aion: () => {
     const k = (($('#aikey') || {}).value || '').trim();
     if (!/^sk-[\w-]{20,}$/.test(k)) { toast('Das sieht nicht nach einem API-Schlüssel aus.'); return; }
-    aiSave({ key: k }); toast('Schlüssel gespeichert');
+    aiPut({ key: k, mode: 'claude' }); toast('Schlüssel gespeichert');
     const c = ui.cam; if (ui.sheet && ui.sheet.k === 'cam' && c && c.img && c.st === 'err') camAnalyze(); else renderSheet();
   },
-  aioff: () => { aiSave(null); renderSheet(); toast('Schlüssel entfernt'); },
+  aioff: () => { aiPut({ key: null }); renderSheet(); toast('Schlüssel entfernt'); },
+  aimode: v => { aiPut({ mode: v === 'claude' ? 'claude' : null }); if (v === 'claude') sampleInit(); renderSheet(); },
   rtag: v => { ui.rtag = v; render(); },
   ropen: v => openSheet({ k: 'recipe', id: v }),
   port: v => { const r = RBY[ui.sheet.id]; ui.portions[r.id] = Math.max(1, Math.min(12, (ui.portions[r.id] || r.base) + (+v))); renderSheet(); },

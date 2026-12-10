@@ -9,15 +9,15 @@ Eine einzelne Datei (`index.html`), keine Installation. Die Daten werden im Brow
 - **Plan**: Wochenplan, Einheiten bearbeiten, Knie-Phasen 1 bis 4 mit Schmerz-Ampel, Übungsbibliothek.
 - **Fortschritt**: Trainingskalender, Einheiten pro Woche, Sprunghöhe, Knie-Verlauf, Kraft-Bestwerte, Körpergewicht, Meilensteine.
 - **Essen**: Eiweiß-Ziel, Tagesziele für Kalorien, Kohlenhydrate und Fett, Wasser, 7 Gewohnheiten, Grundwissen zur Sporternährung.
-- **KI-Kamera**: Essen fotografieren oder ein Foto aus der Galerie wählen. Claude erkennt die einzelnen Zutaten und schätzt die Gramm. Die Nährwerte (kcal, Eiweiß, Kohlenhydrate, Fett, Ballaststoffe, Zucker, Salz) kommen aus einer eingebauten Datenbank mit rund 115 Lebensmitteln, für Unbekanntes schätzt die KI. Zutaten und Mengen lassen sich bearbeiten, dann wird neu gerechnet. Die Mahlzeit landet im Ernährungstagebuch und lässt sich dort später wieder öffnen.
+- **KI-Kamera**: Essen fotografieren oder ein Foto aus der Galerie wählen. Die Erkennung läuft direkt auf dem Gerät: YOLO (YOLOS-tiny) findet Teller und Lebensmittel, CLIP ordnet jeden Bereich des Tellers einem Eintrag der Nährwert-Datenbank zu (rund 120 Lebensmittel, Werte pro 100 g). Die Gramm werden aus der Fläche auf dem Teller geschätzt. Zutaten und Mengen lassen sich bearbeiten, dann wird neu gerechnet. Die Mahlzeit landet im Ernährungstagebuch und lässt sich dort später wieder öffnen.
 - **Rezepte**: 16 Rezepte, davon 12 mit Nudeln, Portionsrechner, Favoriten, Einkaufsliste.
 
-## KI-Zugang für die Kamera
+## Essens-Erkennung
 
-- **Als Claude-Artefakt**: Die Analyse läuft über dein Claude-Konto, du brauchst keinen Schlüssel. Das Artefakt muss dafür die Fähigkeit `sample` mit Bildern deklarieren (`{"sample": {"images": true}}`).
-- **Überall sonst** (zum Beispiel GitHub Pages): In den Einstellungen einen eigenen Anthropic-API-Schlüssel eintragen. Er bleibt nur im Browser dieses Geräts und wird nicht mit dem Gist synchronisiert.
+- **Auf dem Gerät (Standard)**: kostenlos und ohne Schlüssel. Die Modelle ([Xenova/yolos-tiny](https://huggingface.co/Xenova/yolos-tiny) und [Xenova/clip-vit-base-patch32](https://huggingface.co/Xenova/clip-vit-base-patch32), zusammen ca. 160 MB) werden beim ersten Mal von Hugging Face geladen und danach aus dem Browser-Cache genommen. Sie laufen mit [Transformers.js](https://huggingface.co/docs/transformers.js) in einem Web Worker. Das Foto verlässt das Gerät nicht.
+- **Claude (optional)**: in den Einstellungen umschaltbar. Genauer, braucht aber einen Anthropic-API-Schlüssel oder die App als Claude-Artefakt.
 
-Das Foto wird im Browser auf höchstens 1024 Pixel verkleinert und neu kodiert, dabei fallen Metadaten wie der Standort weg. Gespeichert wird nur das Ergebnis, nicht das Foto.
+Die lokale Erkennung ist gut bei klar sichtbaren Zutaten auf einem Teller, von oben fotografiert. Die Gramm sind grobe Schätzungen und sollten kurz geprüft werden. Gespeichert wird nur das Ergebnis, nicht das Foto.
 
 ## Wie die Serie zählt
 
