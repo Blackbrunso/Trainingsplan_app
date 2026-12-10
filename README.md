@@ -9,7 +9,7 @@ Eine einzelne Datei (`index.html`), keine Installation. Die Daten werden im Brow
 - **Plan**: Wochenplan, Einheiten bearbeiten, Knie-Phasen 1 bis 4 mit Schmerz-Ampel, Übungsbibliothek.
 - **Fortschritt**: Trainingskalender, Einheiten pro Woche, Sprunghöhe, Knie-Verlauf, Kraft-Bestwerte, Körpergewicht, Meilensteine.
 - **Essen**: Eiweiß-Ziel, Tagesziele für Kalorien, Kohlenhydrate und Fett, Wasser, 7 Gewohnheiten, Grundwissen zur Sporternährung.
-- **KI-Kamera**: Essen fotografieren oder ein Foto aus der Galerie wählen. Die Erkennung läuft direkt auf dem Gerät: YOLO (YOLOS-tiny) findet Teller und Lebensmittel, CLIP ordnet jeden Bereich des Tellers einem Eintrag der Nährwert-Datenbank zu (rund 120 Lebensmittel, Werte pro 100 g). Die Gramm werden aus der Fläche auf dem Teller geschätzt. Zutaten und Mengen lassen sich bearbeiten, dann wird neu gerechnet. Die Mahlzeit landet im Ernährungstagebuch und lässt sich dort später wieder öffnen.
+- **KI-Kamera**: Essen fotografieren oder ein Foto aus der Galerie wählen. Die Erkennung läuft direkt auf dem Gerät: YOLO (YOLOS-tiny) findet Teller und Lebensmittel, CLIP erkennt zuerst das ganze Gericht (rund 55 typische Gerichte, jeweils in Zutaten mit typischen Gramm zerlegt) und sonst die einzelnen Tellerbereiche (rund 120 Lebensmittel der Nährwert-Datenbank, Werte pro 100 g). Unter dem Ergebnis stehen die nächstbesten Treffer zum Antippen. Zutaten und Mengen lassen sich bearbeiten, dann wird neu gerechnet. Die Mahlzeit landet im Ernährungstagebuch und lässt sich dort später wieder öffnen.
 - **Rezepte**: 16 Rezepte, davon 12 mit Nudeln, Portionsrechner, Favoriten, Einkaufsliste.
 
 ## Essens-Erkennung

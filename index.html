@@ -361,6 +361,11 @@ textarea.dishin:focus{background:var(--sf)}
 .cadd2 .u{color:var(--mut);font-weight:600}
 .cadd2 .btn{flex:1;min-height:44px;padding:0 14px}
 .btn:disabled{opacity:.45;cursor:default}
+.alts{margin-top:12px}
+.altc{border:0;min-height:36px;padding:4px 12px;font-size:14px;cursor:pointer}
+.altc span{color:var(--mut);font-weight:500}
+.altc[aria-pressed=true]{background:var(--court);color:#fff}
+.altc[aria-pressed=true] span{color:rgba(255,255,255,.8)}
 .row3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .entbtn{flex:1;display:flex;align-items:center;gap:8px;border:0;background:none;padding:4px 0;text-align:left;font-size:15px;min-height:40px}
 .entbtn small{display:block;color:var(--mut);font-size:13px}
@@ -436,7 +441,7 @@ async function run(msg) {
   let plate = [W * .04, H * .04, W * .96, H * .96];
   const bowls = dets.filter(d => d.label === 'bowl' && (d.box[2] - d.box[0]) * (d.box[3] - d.box[1]) > W * H * .12).sort((a, b) => (b.box[2] - b.box[0]) * (b.box[3] - b.box[1]) - (a.box[2] - a.box[0]) * (a.box[3] - a.box[1]));
   if (bowls.length) plate = bowls[0].box.slice();
-  const regions = [{ kind: 'plate', box: plate }];
+  const regions = [{ kind: 'full', box: [0, 0, W, H] }, { kind: 'plate', box: plate }];
   const G = msg.grid || 3, pw = (plate[2] - plate[0]) / G, ph = (plate[3] - plate[1]) / G;
   for (let y = 0; y < G; y++) for (let x = 0; x < G; x++) regions.push({ kind: 'tile', box: [plate[0] + x * pw, plate[1] + y * ph, plate[0] + (x + 1) * pw, plate[1] + (y + 1) * ph] });
   dets.forEach((d, i) => { if (msg.foods.indexOf(d.label) >= 0) regions.push({ kind: 'det', det: i, box: d.box }); });
@@ -450,7 +455,7 @@ async function run(msg) {
     for (let j = 0; j < part.length; j++) {
       const sims = new Float32Array(Tn);
       for (let t = 0; t < Tn; t++) { let d = 0; for (let k = 0; k < D; k++) d += E[j * D + k] * T[t * D + k]; sims[t] = d; }
-      out.push(top(sims, 5));
+      out.push(top(sims, regions[s + j].kind === 'tile' || regions[s + j].kind === 'det' ? 5 : 10));
     }
     post({ type: 'stage', text: 'Zutaten bestimmen ' + Math.min(100, Math.round((s + part.length) / crops.length * 100)) + ' %' });
   }
@@ -1643,7 +1648,7 @@ function camLocal() {
   c.st = 'busy'; c.err = ''; c.step = 'Wird vorbereitet …'; c.pct = null; renderSheet();
   localDetect(c.img, (t, pct) => { if (ui.cam === c && c.run === run) camStep(c, t, pct); }).then(r => {
     if (ui.cam !== c || c.run !== run || c.st !== 'busy') return;
-    const b = localBuild(r); c.items = b.items; c.dish = b.dish; c.conf = b.conf; c.note = b.note; c.portion = '';
+    const b = localBuild(r); c.items = b.items; c.dish = b.dish; c.conf = b.conf; c.note = b.note; c.portion = ''; c.alts = b.alts; c.altSel = b.sel;
     aiPut({ ready: 1 }); c.st = 'res'; renderSheet(); $('#panel').scrollTop = 0;
   }).catch(e => { if (ui.cam !== c || c.run !== run) return; c.st = 'err'; c.err = aiMsg(e); c.errCode = e && e.code; renderSheet(); });
 }
@@ -1735,6 +1740,7 @@ SHEET.cam = () => {
   const conf = c.conf == null ? '' : '<span class="pill ' + (c.conf >= .75 ? 'z-ok' : c.conf >= .5 ? 'z-warn' : 'z-bad') + '">KI-Sicherheit ' + (c.conf >= .75 ? 'hoch' : c.conf >= .5 ? 'mittel' : 'gering') + '</span>';
   let h = '<div class="ph"><div style="flex:1"><div class="sm mut">' + (c.edit ? 'Mahlzeit bearbeiten' : 'Erkanntes Gericht') + '</div><textarea class="dishin" data-i="cdish" rows="2" maxlength="60" aria-label="Name des Gerichts">' + esc(c.dish) + '</textarea></div><button class="ib" type="button" data-a="close" aria-label="Schließen">' + I.x + '</button></div>';
   h += pic + (conf ? '<div class="chips">' + conf + '</div>' : '');
+  if (c.alts && c.alts.length > 1 && !c.edit) h += '<div class="alts"><div class="sm mut">Etwas anderes? Tippen tauscht die Zutaten.</div><div class="chips">' + c.alts.map((a, i) => '<button type="button" class="chip altc" data-a="calt" data-v="' + i + '" aria-pressed="' + (c.altSel === i) + '">' + esc(a.label) + (a.kind === 'tiles' ? '' : ' <span>' + Math.round(a.p * 100) + ' %</span>') + '</button>').join('') + '</div></div>';
   if (c.note) h += '<p class="hint" style="background:var(--sf)">' + esc(c.note) + '</p>';
   if (!c.items.length) h += '<div class="banner" style="background:var(--amber-soft)"><b>Keine Lebensmittel erkannt</b>Füge die Zutaten unten selbst hinzu oder versuch ein anderes Foto.</div>';
   h += '<div id="camsum">' + camSum() + '</div>';
@@ -1750,6 +1756,67 @@ function aiSetup() {
   return '<div class="banner" style="background:var(--blue-soft)"><b>KI-Zugang einrichten</b>In der Claude-App läuft die Analyse über dein Claude-Konto. Hier brauchst du einen eigenen Anthropic-API-Schlüssel. Er bleibt nur auf diesem Gerät und wird nicht synchronisiert.' +
     '<label class="f">API-Schlüssel<input type="password" id="aikey" autocomplete="off" placeholder="sk-ant-…"></label><p class="sm mut" style="margin-top:6px">Schlüssel erstellen unter <a href="https://console.anthropic.com/settings/keys" target="_blank" rel="noopener">console.anthropic.com</a>.</p><button type="button" class="btn wide" data-a="aion">Speichern</button></div>';
 }
+
+/* Typische Gerichte für die Erkennung auf dem Gerät: [Schlüssel, Bildbeschreibung für CLIP, deutscher Name, [[Datenbank-Schlüssel, Gramm], …]] */
+const DISHES = [
+  ['feta_pasta', 'pasta with feta cheese and cherry tomatoes', 'Nudeln mit Feta und Tomaten', [['pasta', 250], ['feta', 60], ['tomato', 120], ['oil', 10]]],
+  ['pasta_tomato', 'pasta with tomato sauce', 'Nudeln mit Tomatensoße', [['pasta', 250], ['tomato_sauce', 130], ['parmesan', 10]]],
+  ['spag_bolo', 'spaghetti bolognese', 'Spaghetti Bolognese', [['pasta', 250], ['bolognese', 180], ['parmesan', 10]]],
+  ['pasta_pesto', 'pasta with green pesto', 'Nudeln mit Pesto', [['pasta', 250], ['pesto', 35], ['parmesan', 10]]],
+  ['carbonara', 'spaghetti carbonara', 'Spaghetti Carbonara', [['pasta', 250], ['bacon', 40], ['egg', 30], ['parmesan', 15], ['cream_sauce', 50]]],
+  ['pasta_cream', 'pasta with creamy white sauce', 'Nudeln mit Sahnesoße', [['pasta', 250], ['cream_sauce', 130]]],
+  ['mac_cheese', 'macaroni and cheese', 'Mac and Cheese', [['pasta', 250], ['cheese_sauce', 130]]],
+  ['lasagna', 'lasagna', 'Lasagne', [['pasta', 130], ['bolognese', 150], ['cheese_sauce', 80], ['cheese', 25]]],
+  ['pasta_chicken', 'pasta with chicken and broccoli', 'Nudeln mit Hähnchen und Brokkoli', [['pasta', 220], ['chick_breast', 120], ['broccoli', 100], ['cream_sauce', 50]]],
+  ['pasta_salmon', 'pasta with salmon and spinach', 'Nudeln mit Lachs und Spinat', [['pasta', 220], ['salmon', 100], ['spinach', 60], ['cream_sauce', 60]]],
+  ['pasta_tuna', 'pasta with tuna and tomato sauce', 'Thunfisch-Nudeln', [['pasta', 250], ['tuna', 80], ['tomato_sauce', 110]]],
+  ['noodle_stirfry', 'stir fried noodles with vegetables', 'Gebratene Nudeln mit Gemüse', [['pasta', 220], ['veg_mix', 150], ['chick_breast', 80], ['soy_sauce', 10], ['oil', 10]]],
+  ['chick_rice_veg', 'grilled chicken with rice and vegetables', 'Hähnchen mit Reis und Gemüse', [['chick_breast', 150], ['rice', 200], ['veg_mix', 120]]],
+  ['chick_curry', 'chicken curry with rice', 'Hähnchen-Curry mit Reis', [['rice', 200], ['chick_breast', 120], ['curry_sauce', 150]]],
+  ['dal', 'lentil curry with rice', 'Linsen-Curry mit Reis', [['lentils', 200], ['rice', 150], ['curry_sauce', 60]]],
+  ['chili', 'chili con carne', 'Chili con Carne', [['beef_mince', 120], ['beans', 120], ['tomato_sauce', 150], ['corn', 40]]],
+  ['risotto', 'risotto', 'Risotto', [['rice', 300], ['parmesan', 15], ['butter', 10]]],
+  ['fried_rice_d', 'fried rice with egg and vegetables', 'Gebratener Reis', [['fried_rice', 300], ['egg_fried', 50], ['veg_mix', 60]]],
+  ['poke', 'poke bowl with rice, salmon and avocado', 'Poke Bowl', [['rice', 180], ['salmon', 100], ['avocado', 50], ['cucumber', 40], ['veg_mix', 50], ['soy_sauce', 10]]],
+  ['buddha', 'buddha bowl with chickpeas and vegetables', 'Buddha Bowl', [['quinoa', 150], ['chickpeas', 100], ['veg_mix', 120], ['avocado', 50], ['hummus', 30]]],
+  ['steak_fries', 'steak with french fries', 'Steak mit Pommes', [['beef_steak', 200], ['fries', 150], ['salad', 50]]],
+  ['schnitzel_fries', 'breaded schnitzel with french fries', 'Schnitzel mit Pommes', [['schnitzel', 180], ['fries', 150]]],
+  ['schnitzel_pot', 'breaded schnitzel with potato salad', 'Schnitzel mit Kartoffelsalat', [['schnitzel', 180], ['potato', 200], ['mayo', 20]]],
+  ['currywurst', 'currywurst sausage with curry ketchup and fries', 'Currywurst mit Pommes', [['sausage', 150], ['curry_sauce', 60], ['fries', 150]]],
+  ['sausage_mash', 'sausage with mashed potatoes', 'Bratwurst mit Kartoffelpüree', [['sausage', 150], ['mashed', 250], ['gravy', 50]]],
+  ['meatballs_mash', 'meatballs with mashed potatoes and gravy', 'Frikadellen mit Püree', [['meatballs', 180], ['mashed', 250], ['gravy', 80]]],
+  ['potato_egg', 'fried potatoes with fried egg', 'Bratkartoffeln mit Spiegelei', [['potato_fried', 250], ['egg_fried', 100]]],
+  ['potato_quark', 'boiled potatoes with quark dip', 'Pellkartoffeln mit Quark', [['potato', 250], ['quark', 150]]],
+  ['fish_potato', 'fish fillet with potatoes and vegetables', 'Fisch mit Kartoffeln und Gemüse', [['white_fish', 180], ['potato', 200], ['veg_mix', 100]]],
+  ['salmon_rice', 'salmon fillet with rice and vegetables', 'Lachs mit Reis und Gemüse', [['salmon', 150], ['rice', 180], ['veg_mix', 100]]],
+  ['fish_chips', 'fish and chips', 'Fish and Chips', [['fish_breaded', 180], ['fries', 180]]],
+  ['burger_fries', 'hamburger with french fries', 'Burger mit Pommes', [['burger', 250], ['fries', 150]]],
+  ['chick_salad', 'grilled chicken on green salad', 'Salat mit Hähnchen', [['chick_breast', 150], ['salad', 150], ['dressing', 20]]],
+  ['caesar', 'caesar salad', 'Caesar Salad', [['lettuce', 150], ['chick_breast', 120], ['parmesan', 15], ['dressing', 40], ['bread', 20]]],
+  ['greek_salad', 'greek salad with feta and olives', 'Griechischer Salat', [['salad', 150], ['feta', 60], ['olives', 20], ['cucumber', 80], ['tomato', 80], ['oil', 10]]],
+  ['omelette', 'omelette', 'Omelett', [['egg_fried', 180], ['cheese', 20]]],
+  ['eggs_toast', 'scrambled eggs with toast', 'Rührei mit Toast', [['egg_fried', 150], ['toast', 60]]],
+  ['full_breakfast', 'english breakfast with eggs, bacon and beans', 'Englisches Frühstück', [['egg_fried', 100], ['bacon', 40], ['beans', 100], ['sausage', 60], ['toast', 60]]],
+  ['oat_berries', 'oatmeal porridge with berries', 'Haferbrei mit Beeren', [['porridge', 300], ['berries', 80]]],
+  ['yog_bowl', 'yogurt bowl with fruit and granola', 'Joghurt mit Obst und Müsli', [['skyr', 200], ['berries', 80], ['muesli', 40]]],
+  ['cereal_milk', 'bowl of cereal with milk', 'Cornflakes mit Milch', [['cornflakes', 50], ['milk', 200]]],
+  ['pancakes_fruit', 'pancakes with fruit', 'Pfannkuchen mit Obst', [['pancake', 180], ['berries', 60], ['honey', 15]]],
+  ['bread_cheese', 'bread with cheese and ham', 'Brot mit Käse und Schinken', [['bread', 100], ['cheese', 30], ['ham', 30], ['butter', 10]]],
+  ['burrito', 'burrito', 'Burrito', [['wrap', 80], ['rice', 100], ['beans', 80], ['beef_mince', 70], ['cheese', 20]]],
+  ['ramen', 'ramen noodle soup', 'Ramen', [['soup', 300], ['pasta', 150], ['egg', 50]]],
+  ['pizza_d', 'pizza', 'Pizza', [['pizza', 350]]],
+  ['doener_d', 'doner kebab in flatbread', 'Döner', [['doener', 350]]],
+  ['sushi_d', 'sushi', 'Sushi', [['sushi', 250]]],
+  ['soup_d', 'bowl of soup', 'Suppe', [['soup', 400]]],
+  ['salad_d', 'mixed green salad', 'Gemischter Salat', [['salad', 250], ['dressing', 20]]],
+  ['fruit_d', 'fruit salad', 'Obstsalat', [['fruit', 250]]],
+  ['cake_d', 'slice of cake', 'Kuchen', [['cake', 120]]],
+  ['ice_d', 'ice cream', 'Eis', [['ice_cream', 150]]],
+  ['fries_d', 'french fries', 'Pommes', [['fries', 150], ['ketchup', 20]]],
+  ['sandwich_d', 'sandwich', 'Sandwich', [['sandwich', 200]]]
+];
+/* Einzelne Lebensmittel als ganzes Foto: typische Portion */
+const SINGLE_G = { banana: 120, apple: 180, orange: 160, egg: 60, croissant: 60, roll: 60, toast: 30, donut: 60, hotdog: 150, protein_bar: 50, chocolate: 25, nuts: 30 };
 
 /* ================= Lokale Erkennung (YOLO + CLIP im Web Worker) ================= */
 /* Englische Bildbeschreibungen für CLIP, passend zu den Datenbank-Schlüsseln */
@@ -1776,15 +1843,13 @@ const CLIP_EN = {
   coffee_milk: 'coffee with milk', sandwich: 'sandwich', hotdog: 'hot dog', donut: 'donut'
 };
 const CLIP_NEG = ['an empty white plate', 'a wooden table', 'a fork and a knife', 'a napkin', 'a human hand', 'an empty bowl', 'a tablecloth', 'a kitchen counter'];
-/* Ganze Gerichte: wenn CLIP sie auf dem ganzen Teller sicher sieht, zählen sie als eine Portion */
-const DISH_G = { pizza: 350, burger: 250, doener: 350, sushi: 250, soup: 400, porridge: 300, muesli: 250, salad: 250, pancake: 180, fried_rice: 350, sandwich: 200, hotdog: 150, wrap: 250 };
 /* COCO-Klassen von YOLO, die direkt Lebensmittel sind, mit typischem Stückgewicht */
 const COCO_FOOD = { banana: ['banana', 120], apple: ['apple', 180], orange: ['orange', 160], broccoli: ['broccoli', 0], carrot: ['carrot', 0], pizza: ['pizza', 0], sandwich: ['sandwich', 200], 'hot dog': ['hotdog', 150], donut: ['donut', 60], cake: ['cake', 110] };
 /* Dichte/Höhe grob: Soßen und Blattsalat wiegen pro Fläche weniger */
 const DENS = { lettuce: .45, salad: .5, spinach: .6, tomato_sauce: .45, bolognese: .7, cream_sauce: .45, pesto: .25, cheese_sauce: .4, gravy: .35, curry_sauce: .5, ketchup: .2, mayo: .2, garlic_sauce: .3, dressing: .2, parmesan: .2, cream: .3, butter: .15, olives: .5, cucumber: .7, tomato: .8 };
-const PLATE_G = 600, CLIP_V = 'clip-b32-v1';
+const PLATE_G = 600, CLIP_V = 'clip-b32-v2';
 const CLIP_KEYS = NLIST.map(o => o.key).filter(k => CLIP_EN[k]);
-const CLIP_PROMPTS = CLIP_KEYS.map(k => 'a photo of ' + CLIP_EN[k] + ', a type of food.').concat(CLIP_NEG.map(t => 'a photo of ' + t + '.'));
+const CLIP_PROMPTS = CLIP_KEYS.map(k => 'a photo of ' + CLIP_EN[k] + ', a type of food.').concat(DISHES.map(d => 'a photo of ' + d[1] + ', a type of food.'), CLIP_NEG.map(t => 'a photo of ' + t + '.'));
 const EMBKEY = 'trainingsapp.clipemb';
 let fw = null, fwSeq = 0, fwJobs = {};
 function fwCached() { try { const o = JSON.parse(localStorage.getItem(EMBKEY) || 'null'); return o && o.v === CLIP_V && o.n === CLIP_PROMPTS.length ? o.d : null; } catch (e) { return null; } }
@@ -1818,44 +1883,71 @@ function dishName(items) {
   return n.length < 2 ? (n[0] || 'Mahlzeit') : n[0] + ' mit ' + n.slice(1).join(' und ');
 }
 /* Ergebnis des Workers in Zutaten mit Gramm umrechnen */
+function clipCand(i) {
+  const nF = CLIP_KEYS.length, nD = DISHES.length;
+  if (i < nF) return { kind: 'food', key: CLIP_KEYS[i], label: shortName(NDB[CLIP_KEYS[i]].n) };
+  if (i < nF + nD) { const d = DISHES[i - nF]; return { kind: 'dish', key: d[0], label: d[2] }; }
+  return null;
+}
+function altItems(a) {
+  if (a.kind === 'tiles') return a.items.map(x => mkItem(NDB[x.k].n, x.g, x.k, null));
+  if (a.kind === 'dish') { const d = DISHES.find(x => x[0] === a.key); return d ? d[3].map(x => mkItem(NDB[x[0]].n, x[1], x[0], null)) : []; }
+  return [mkItem(NDB[a.key].n, SINGLE_G[a.key] || 200, a.key, null)];
+}
+/* YOLO-Treffer zählt nur, wenn YOLO sicher ist und CLIP auf dem Ausschnitt ein Lebensmittel sieht */
+function verifiedDets(r) {
+  return r.regions.filter(x => x.kind === 'det').map(x => {
+    const d = r.dets[x.det], t = x.top && x.top[0], c = t && clipCand(t[0]);
+    if (!COCO_FOOD[d.label] || d.score < .6 || !c || c.kind !== 'food' || t[1] < .3) return null;
+    return { d, key: c.key, p: t[1] };
+  }).filter(Boolean);
+}
+function tileItems(r, dets) {
+  const out = {}, add = (k, g) => { out[k] = (out[k] || 0) + g; }, confs = [];
+  const tiles = r.regions.filter(x => x.kind === 'tile'), covered = new Set();
+  const pa = Math.max(1, (r.plate[2] - r.plate[0]) * (r.plate[3] - r.plate[1]));
+  dets.forEach(v => {
+    const b = v.d.box, area = (b[2] - b[0]) * (b[3] - b[1]), unitG = (COCO_FOOD[v.d.label] || [])[1];
+    add(v.key, unitG && COCO_FOOD[v.d.label][0] === v.key ? unitG : Math.max(40, Math.min(450, area / pa * PLATE_G * (DENS[v.key] || 1)))); confs.push(v.p);
+    tiles.forEach((t, i) => { const cx = (t.box[0] + t.box[2]) / 2, cy = (t.box[1] + t.box[3]) / 2; if (cx > b[0] && cx < b[2] && cy > b[1] && cy < b[3]) covered.add(i); });
+  });
+  const unit = PLATE_G / Math.max(1, tiles.length);
+  tiles.forEach((t, i) => {
+    if (covered.has(i) || !t.top) return;
+    const t0 = clipCand(t.top[0][0]); if (!t0 && t.top[0][1] >= .5) return; /* klar leerer Teller oder Tisch */
+    const c = t.top.map(x => [clipCand(x[0]), x[1]]).filter(x => x[0] && x[0].kind === 'food' && x[1] >= .15).slice(0, 3); if (!c.length) return;
+    const s = c.reduce((a, x) => a + x[1], 0); confs.push(c[0][1]);
+    c.forEach(x => add(x[0].key, unit * x[1] / s * (DENS[x[0].key] || 1)));
+  });
+  const items = Object.keys(out).map(k => ({ k, g: Math.round(out[k] / 5) * 5 })).filter(x => x.g >= 15).sort((a, b) => b.g - a.g).slice(0, 8);
+  return { items, conf: confs.length ? confs.reduce((a, b) => a + b, 0) / confs.length : 0 };
+}
 function localBuild(r) {
-  const nK = CLIP_KEYS.length, keyOf = i => i < nK ? CLIP_KEYS[i] : null;
-  const plate = r.regions.find(x => x.kind === 'plate'), tiles = r.regions.filter(x => x.kind === 'tile'), dregs = r.regions.filter(x => x.kind === 'det');
-  const out = {}, add = (k, g, p) => { const o = out[k] || (out[k] = { g: 0, p: 0, n: 0 }); o.g += g; o.p += p; o.n++; };
-  const confs = [];
-  /* 1. Ganzes Gericht sicher erkannt? */
-  const pt = plate && plate.top && plate.top[0], pk = pt && keyOf(pt[0]);
-  if (pk && DISH_G[pk] && pt[1] >= .45) {
-    add(pk, DISH_G[pk], pt[1]); confs.push(pt[1]);
-  } else {
-    /* 2. YOLO-Lebensmittel mit Stückgewicht oder Fläche */
-    const pa = Math.max(1, (r.plate[2] - r.plate[0]) * (r.plate[3] - r.plate[1]));
-    const covered = new Set();
-    dregs.forEach(x => {
-      const d = r.dets[x.det], cf = COCO_FOOD[d.label]; if (!cf) return;
-      const area = (d.box[2] - d.box[0]) * (d.box[3] - d.box[1]);
-      const k = cf[0], g = cf[1] || Math.max(40, Math.min(450, area / pa * PLATE_G * (DENS[k] || 1)));
-      add(k, g, d.score); confs.push(d.score);
-      tiles.forEach((t, i) => { const cx = (t.box[0] + t.box[2]) / 2, cy = (t.box[1] + t.box[3]) / 2; if (cx > d.box[0] && cx < d.box[2] && cy > d.box[1] && cy < d.box[3]) covered.add(i); });
-    });
-    /* 3. Kacheln: bis zu drei Kandidaten je Kachel anteilig zählen */
-    const unit = PLATE_G / Math.max(1, tiles.length);
-    tiles.forEach((t, i) => {
-      if (covered.has(i) || !t.top) return;
-      const c = t.top.filter(x => keyOf(x[0]) && x[1] >= .15).slice(0, 3); if (!c.length) return;
-      if (t.top[0] && !keyOf(t.top[0][0]) && t.top[0][1] >= .5) return; /* klar leerer Teller oder Tisch */
-      const s = c.reduce((a, x) => a + x[1], 0); confs.push(c[0][1]);
-      c.forEach(x => { const k = keyOf(x[0]); add(k, unit * x[1] / s * (DENS[k] || 1), x[1]); });
-    });
+  /* 1. Ganzes Foto und Tellerbereich gemeinsam bewerten */
+  const sc = {};
+  r.regions.filter(x => x.kind === 'plate' || x.kind === 'full').forEach(x => (x.top || []).forEach(t => { sc[t[0]] = (sc[t[0]] || 0) + t[1] / 2; }));
+  const cands = Object.keys(sc).map(i => ({ c: clipCand(+i), p: sc[i] })).filter(x => x.c).sort((a, b) => b.p - a.p);
+  const dets = verifiedDets(r), tiles = tileItems(r, dets);
+  const alts = [];
+  cands.slice(0, 6).forEach(x => { if (x.p >= .04 && alts.length < 4 && !alts.some(a => a.label === x.c.label)) alts.push({ kind: x.c.kind, key: x.c.key, label: x.c.label, p: Math.round(x.p * 100) / 100 }); });
+  if (tiles.items.length) alts.push({ kind: 'tiles', label: 'Einzelne Bereiche', p: Math.round(tiles.conf * 100) / 100, items: tiles.items });
+  /* 2. Bestes Gericht wählen. Ist das Beste nur eine Zutat eines knapp folgenden Gerichts, gewinnt das Gericht */
+  let pick = alts[0] && alts[0].kind !== 'tiles' && alts[0].p >= .2 ? alts[0] : null;
+  if (pick && pick.kind === 'food') {
+    const d = alts.slice(1, 4).find(a => a.kind === 'dish' && a.p >= .12 && DISHES.find(x => x[0] === a.key)[3].some(z => z[0] === pick.key));
+    if (d) pick = d;
   }
-  const items = Object.keys(out).map(k => ({ k, g: Math.round(out[k].g / 5) * 5, s: out[k].p / out[k].n })).filter(x => x.g >= 15)
-    .sort((a, b) => b.g - a.g).slice(0, 8).map(x => mkItem(NDB[x.k].n, x.g, x.k, null));
-  const conf = confs.length ? confs.reduce((a, b) => a + b, 0) / confs.length : 0;
-  return { items, dish: items.length ? dishName(items) : 'Mahlzeit', conf: Math.max(.1, Math.min(.9, conf * 1.4)),
-    note: items.length ? 'Lokal auf deinem Gerät erkannt (YOLO + CLIP). Prüf die Zutaten und vor allem die Gramm.' : 'Auf dem Foto wurde kein Essen erkannt. Füge die Zutaten selbst hinzu oder fotografiere näher und von oben.' };
+  if (!pick && tiles.items.length) pick = alts[alts.length - 1];
+  if (!pick && alts.length) pick = alts[0];
+  if (!pick) return { items: [], dish: 'Mahlzeit', conf: .1, alts: [], note: 'Auf dem Foto wurde kein Essen erkannt. Füge die Zutaten selbst hinzu oder fotografiere näher und von oben.' };
+  const items = altItems(pick);
+  /* 3. Sicher erkannte Extras von YOLO (z. B. Banane daneben) ergänzen */
+  if (pick.kind !== 'tiles') dets.forEach(v => { if (!items.some(i => i.src === 'db' && NDB[v.key] && i.dbn === NDB[v.key].n)) items.push(mkItem(NDB[v.key].n, (COCO_FOOD[v.d.label] || [])[1] || 100, v.key, null)); });
+  const conf = pick.kind === 'tiles' ? tiles.conf : Math.min(.95, pick.p * 1.6);
+  return { items, dish: pick.kind === 'tiles' ? dishName(items) : pick.label, conf: Math.max(.1, conf), alts, sel: alts.indexOf(pick),
+    note: 'Auf deinem Gerät erkannt. Passt es nicht, tipp auf eine andere Möglichkeit oder bearbeite die Zutaten.' };
 }
 function camStep(c, text, pct) { c.step = text; c.pct = pct == null ? null : pct; const el = $('#camstep'); if (el) el.textContent = text; const b = $('#campct'); if (b) { b.hidden = pct == null; if (pct != null) b.firstChild.style.width = pct + '%'; } }
-
 /* ================= Rendern ================= */
 function sheetHTML() { return '<div class="grab"></div>' + SHEET[ui.sheet.k](ui.sheet); }
 function render() {
@@ -1955,6 +2047,7 @@ const ACT = {
   camcancel: () => { const c = ui.cam; if (c && c.ctl) c.ctl.abort(); ui.cam = camNew(); if (c) ui.cam.day = c.day; renderSheet(); },
   camretry: () => camAnalyze(),
   mopen: v => camOpenMeal(+v),
+  calt: v => { const c = ui.cam, a = c && c.alts && c.alts[+v]; if (!a) return; c.items = altItems(a); c.dish = a.kind === 'tiles' ? dishName(c.items) : a.label; c.altSel = +v; renderSheet(); },
   cg: (v, b) => { const k = +b.dataset.k, it = ui.cam && ui.cam.items[k]; if (!it) return; it.g = clampG(Math.max(1, it.g + (+v))); const inp = document.querySelector('[data-i="cg"][data-v="' + k + '"]'); if (inp) inp.value = it.g; camRefresh(); },
   cdel: v => { if (!ui.cam) return; ui.cam.items.splice(+v, 1); renderSheet(); },
   cadd: () => {
