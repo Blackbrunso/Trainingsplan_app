@@ -16,6 +16,22 @@ Eine einzelne Datei (`index.html`), keine Installation. Die Daten werden im Brow
 - **Meal Prep**: Rezepte für 2 bis 5 Tage mit Portionen, Gesamt- und Arbeitszeit, Lagerdauer, Einfrieren und Aufbewahrungshinweisen.
 - **Einkaufsliste**: führt Zutaten mehrerer Rezepte und des Wochenplans zusammen, sortiert nach Regal, zeigt geschätzte Kosten und lässt sich speichern und wieder laden.
 
+## Als App auf dem iPhone
+
+1. `https://blackbrunso.github.io/Trainingsplan_app/` in **Safari** öffnen.
+2. Teilen-Symbol › **Zum Home-Bildschirm** › Hinzufügen.
+3. Die App startet danach im Vollbild mit eigenem Icon und Startbildschirm, ohne Safari-Leisten.
+
+Wichtig: Auf dem iPhone hat die Home-Bildschirm-App einen **eigenen Speicher**, getrennt von Safari. Daten aus dem Safari-Tab einmalig mitnehmen: in Safari *Einstellungen › Backup › Daten kopieren*, in der App *Backup einfügen › Wiederherstellen*. Oder die GitHub-Synchronisation in beiden einrichten.
+
+**Offline:** Ein Service Worker (`sw.js`) speichert nur die Programmdateien. Trainings- und Ernährungsdaten liegen ausschließlich im Gerätespeicher (localStorage) und werden vom Service Worker nie gelesen oder überschrieben. Ist Internet da, wird immer die neueste App-Version geladen; ändert sich `sw.js`, erscheint „Neue Version verfügbar“.
+
+**Synchronisation ohne Datenverlust:** Jedes Gerät merkt sich, welchen Cloud-Stand es zuletzt gesehen hat. Wurde seitdem nur auf einer Seite etwas geändert, wird still abgeglichen. Wurde auf beiden Seiten geändert (z. B. offline auf dem iPhone und gleichzeitig am Laptop), fragt die App, welcher Stand gelten soll. Der nicht gewählte Stand bleibt unter *Einstellungen › Backup* als automatische Sicherung erhalten.
+
+**Start:** Vom Icon startet die App auf *Heute*. Wird sie innerhalb von 30 Minuten wieder geöffnet, geht es dort weiter, wo du warst (Tab, Filter, Scrollposition).
+
+Dateien: `manifest.json`, `sw.js`, `icons/` (App-Icon als SVG und PNG, Maskable-Icons, `apple-touch-icon.png`, Startbilder in `icons/splash/`). Das Icon wird aus `icons/icon.svg` erzeugt.
+
 ## Neue Rezepte hinzufügen
 
 In `index.html` im Abschnitt „Rezepte“ eine Zeile `R('id', 'Titel', 'kategorie', Portionen, Minuten, aktive Minuten, 'zutat gramm, …', 'Gewürze', ['Schritt', …], { d: 'Beschreibung', mp: [Tage, einfrierbar, kalt] })` ergänzen. Die Zutaten-Schlüssel stehen darüber in `ING_ROWS`; fehlt eine Zutat, dort eine Zeile mit Nährwerten pro 100 g und Preis pro kg anlegen. Nährwerte, Kosten und Bild werden automatisch berechnet.

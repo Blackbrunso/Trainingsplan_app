@@ -2,13 +2,45 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#cf4a1b">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#d9501c">
+<meta name="color-scheme" content="light dark">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Trainingsplan">
+<meta name="application-name" content="Trainingsplan">
+<meta name="format-detection" content="telephone=no, date=no, address=no, email=no">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="apple-touch-startup-image" href="icons/splash/1320x2868.jpg" media="(device-width: 440px) and (device-height: 956px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="icons/splash/1206x2622.jpg" media="(device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="icons/splash/1290x2796.jpg" media="(device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="icons/splash/1179x2556.jpg" media="(device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="icons/splash/1284x2778.jpg" media="(device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="icons/splash/1170x2532.jpg" media="(device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="icons/splash/1125x2436.jpg" media="(device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="icons/splash/1242x2688.jpg" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="icons/splash/828x1792.jpg" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="icons/splash/750x1334.jpg" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="icons/splash/1242x2208.jpg" media="(device-width: 414px) and (device-height: 736px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="icons/splash/640x1136.jpg" media="(device-width: 320px) and (device-height: 568px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)">
+<script>
+/* Vor dem ersten Bild: Home-Bildschirm-Modus erkennen (Startbildschirm, Statusleiste), Pinch-Zoom in Safari sperren. */
+(function () {
+  var sa = (window.navigator.standalone === true) || (window.matchMedia && matchMedia('(display-mode: standalone)').matches);
+  if (sa) document.documentElement.classList.add('pwa');
+  ['gesturestart', 'gesturechange', 'gestureend'].forEach(function (t) { document.addEventListener(t, function (e) { e.preventDefault(); }, { passive: false }); });
+})();
+</script>
 <title>Trainingsplan</title>
 <meta name="claude:search" content="Persönliche Trainingsplan-App für Volleyball: Wochenplan mit abhakbaren Übungen und Sätzen, Trainings-Serie und Kalender, Knie-Reha-Phasen bei Patellasehnenproblemen, Sprunghöhen- und Kraftverlauf. Dazu ein Ernährungsteil mit Eiweiß- und Wasserzähler, Gewohnheiten und einer Rezeptsammlung mit vielen Nudelgerichten und Einkaufsliste. Sieht aus wie eine Fitness- und Habit-Tracker-App in Hallenboden-Orange und Blau.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700&display=swap"></noscript>
 <style>
 /* VOICE everyday: sporty and motivating, calm and quick to use between sets
    IDEA the volleyball hall: orange court floor, blue free zone, yellow ball, scoreboard numbers
@@ -34,7 +66,7 @@ color-scheme:light}
 --court:#ff6c38;--band:#b03d12;--court-soft:#3a1f14;--blue:#7d9cff;--blue-soft:#1b2446;
 --teal:#41c4c3;--teal-soft:#0f3132;--green:#56c983;--green-soft:#12301f;--red:#ff6d61;--red-soft:#3b1714;--amber:#ffc45a;--amber-soft:#3a2b0c;color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{-webkit-text-size-adjust:100%;scroll-padding-top:72px}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:72px;background:var(--bg)}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--fb);overflow-x:clip;padding-bottom:calc(70px + env(safe-area-inset-bottom,0px));-webkit-tap-highlight-color:transparent}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
@@ -454,7 +486,7 @@ textarea.dishin:focus{background:var(--sf)}
 .fbar .fchip{min-height:38px;padding:0 13px;font-size:14px}
 .rtools{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin-top:6px}
 .rsort{display:flex;flex-direction:column;gap:2px}
-.rsort select{min-height:40px;padding:6px 10px;font-size:15px}
+.rsort select{min-height:44px;padding:6px 10px;font-size:16px}
 .rcount{margin-top:12px;font-size:14px;font-weight:600;color:var(--mut);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .rcount .lnk{min-height:32px}
 .rc .rb .rcost{display:block;font-size:13px;font-weight:600;color:var(--green);margin-top:2px}
@@ -543,9 +575,42 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--court);b
 @keyframes fadeo{to{opacity:0}}
 @keyframes down{to{transform:translateY(48px);opacity:0}}
 @keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+
+/* ===== Native App (PWA, iPhone) ===== */
+body{touch-action:manipulation}
+button,summary,.nav,.seg,.chip,.fchip,.tag,[data-a],label:has(> input[type=checkbox]){-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+input,textarea,select,[contenteditable],.sel{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
+img,svg,a{-webkit-user-drag:none}
+img{-webkit-touch-callout:none}
+.fchip,.fbar .fchip{min-height:44px}
+.seg button{min-height:44px}
+.f a,.note a{display:inline-block;padding:12px 0;margin:-12px 0}
+.exn,summary.sm{padding-top:10px;padding-bottom:10px;margin-top:-10px;margin-bottom:-10px}
+input[type=time]{min-height:44px}
+.nav{padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px)}
+.toast{max-width:calc(100vw - 32px - env(safe-area-inset-left,0px) - env(safe-area-inset-right,0px))}
+@media (min-width:900px){body{padding-left:calc(92px + env(safe-area-inset-left,0px))}.nav{width:calc(92px + env(safe-area-inset-left,0px));padding-right:0;padding-bottom:env(safe-area-inset-bottom,0px)}}
+/* Home-Bildschirm: Statusleiste (weiße Schrift) liegt auf einem Streifen in App-Farbe */
+html.pwa .top{background:linear-gradient(var(--court) 0 env(safe-area-inset-top,0px),var(--bg) 0)}
+html.pwa body{overscroll-behavior-y:none}
+.boot{display:none}
+html.pwa .boot{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:linear-gradient(160deg,#f26a2e,#b8380f);color:#fff;transition:opacity .26s ease,visibility 0s linear .26s}
+.boot svg{width:132px;height:132px}
+.boot b{font:700 26px/1 var(--fd);letter-spacing:.06em;text-transform:uppercase;opacity:.95}
+.boot.out{opacity:0;visibility:hidden;pointer-events:none}
+.syncbar{position:fixed;left:max(12px,env(safe-area-inset-left,0px));right:max(12px,env(safe-area-inset-right,0px));top:calc(64px + env(safe-area-inset-top,0px));z-index:40;max-width:560px;margin:0 auto;background:var(--bg);border:1.5px solid var(--court);border-radius:16px;padding:14px 16px;box-shadow:0 10px 30px rgba(0,0,0,.18)}
+.syncbar b{display:block;font-size:16px}
+.syncbar p{margin:4px 0 10px;font-size:14px;color:var(--mut)}
+.syncbar .row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.syncbar .row2 button{min-height:44px}
+.updbar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:45;display:flex;align-items:center;gap:10px;background:var(--ink);color:var(--bg);border-radius:14px;padding:8px 8px 8px 14px;font-weight:600;font-size:15px;max-width:calc(100vw - 24px);box-shadow:0 8px 24px rgba(0,0,0,.2)}
+.updbar button{min-height:40px;border:0;border-radius:10px;padding:0 14px;background:var(--court);color:#fff;font:inherit;font-weight:700}
+@media (min-width:900px){.updbar{bottom:20px}}
+@media (prefers-reduced-motion:reduce){.boot{transition:none}}
 </style>
 </head>
 <body>
+<div class="boot" id="boot" aria-hidden="true"><svg viewBox="0 0 512 512" aria-hidden="true"><g fill="#fff"><rect x="132" y="322" width="56" height="66" rx="14" opacity=".55"/><rect x="212" y="278" width="56" height="110" rx="14" opacity=".78"/><rect x="292" y="234" width="56" height="154" rx="14"/></g><path d="M138 248 L236 168 L282 204 L364 130" fill="none" stroke="#fff" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/><path d="M322 122 L376 118 L372 172" fill="none" stroke="#fff" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/></svg><b>Trainingsplan</b></div>
 <div class="app">
   <header class="top">
     <h1 id="ttl">Heute</h1>
@@ -2629,6 +2694,7 @@ SHEET.settings = () => {
       : '<label class="f">GitHub-Token<input type="password" id="ghtok" autocomplete="off" placeholder="ghp_…"></label><p class="sm mut" style="margin-top:6px">Token erstellen unter <a href="https://github.com/settings/tokens/new?scopes=gist&amp;description=Trainingsplan" target="_blank" rel="noopener">github.com/settings/tokens</a>, nur „gist“ anhaken.</p><button type="button" class="btn wide" data-a="ghon">Verbinden</button>') +
     '<h3 style="margin-top:24px">Backup</h3><p class="note">Alle Daten als Text kopieren, zum Beispiel in eine Notiz. Zum Wiederherstellen den Text unten einfügen.</p><button type="button" class="btn ghost wide" data-a="backup">Daten kopieren</button>' +
     '<label class="f">Backup einfügen<textarea id="impt" placeholder="{ … }"></textarea></label><button type="button" class="btn ghost wide" data-a="import">Wiederherstellen</button>' +
+    (safeCopy() ? '<p class="note" style="margin-top:14px">Automatische Sicherung vom ' + esc(whenTxt(safeCopy().at)) + ': ' + esc(safeCopy().why || '') + '</p><button type="button" class="btn ghost wide" data-a="safeback">Diese Sicherung wiederherstellen</button>' : '') +
     '<h3 style="margin-top:24px">Neu anfangen</h3><button type="button" class="btn danger wide" data-a="reset">Alle Daten löschen</button>';
 };
 SHEET.finish = () => {
@@ -3220,7 +3286,22 @@ document.addEventListener('input', ev => { const el = ev.target; if (el && el.cl
 
 /* ================= Aktionen ================= */
 const ACT = {
-  tab: v => { if (v === 'heute') ui.date = today(); if (v === 'plan') ui.edit = null; if (ui.sheet) { ui.sheet = null; $('#sheet').hidden = true; document.body.style.overflow = ''; } go(v); },
+  tab: v => {
+    const same = v === ui.tab && !ui.sheet;
+    if (v === 'heute') ui.date = today(); if (v === 'plan') ui.edit = null; if (ui.sheet) { ui.sheet = null; $('#sheet').hidden = true; document.body.style.overflow = ''; }
+    if (same) { SCR[v] = 0; window.scrollTo({ top: 0, behavior: motionOK() ? 'smooth' : 'auto' }); return; }
+    SCR[ui.tab] = Math.round(window.scrollY || 0); go(v);
+    const y = SCR[ui.tab] || 0; if (y) window.scrollTo(0, y); uiSave();
+  },
+  synckeep: () => { const r = cloudConflict; if (!r) return; keepCopy(r, 'Stand von ' + cloudLabel + ' (bei Konflikt verworfen)'); setSyncBase(r.ts); cloudConflict = null; syncBarOff(); cloudDirty = true; cloudFlush(); toast('Daten dieses Geräts werden gesichert'); },
+  synctake: () => { const r = cloudConflict; if (!r) return; cloudConflict = null; syncBarOff(); takeRemote(r, 'Gerätestand (bei Konflikt verworfen)'); cloudMsg('Von ' + cloudLabel + ' geladen'); toast('Daten von ' + cloudLabel + ' übernommen'); },
+  safeback: () => {
+    const c = safeCopy(); if (!c) return; let o; try { o = JSON.parse(c.json); } catch (e) { o = null; }
+    if (!isObj(o)) { toast('Sicherung ist beschädigt.'); return; }
+    keepCopy(S, 'Stand vor dem Wiederherstellen der Sicherung');
+    S = o.v === 4 ? sanitize(o) : sanitize(migrate(o)); libSync(); save(); closeSheet(); toast('Sicherung wiederhergestellt');
+  },
+  swupd: () => { if (!swWaiting) { location.reload(); return; } window.__swUpd = true; const b = $('#updbar'); if (b) b.textContent = 'Wird aktualisiert …'; swWaiting.postMessage('skipWaiting'); setTimeout(() => location.reload(), 2500); },
   settings: () => openSheet({ k: 'settings' }),
   close: () => closeSheet(),
   day: v => { ui.date = v; render(); },
@@ -3428,21 +3509,50 @@ let dayNow = today();
 /* ================= Sync: GitHub-Gist (eigenes Token) oder Claude-Konto ================= */
 const GHKEY = 'aussenangreifer.gh', GHFILE = 'trainingsapp.json', GHOLD = 'trainingsplan.json', GHDESC = 'Trainingsplan App Daten';
 let cloudDoc = null, cloudReady = false, cloudTimer = null, cloudBusy = false, cloudDirty = false, cloudText = '', cloudLabel = '';
+/* Sync-Basis: Zeitstempel des Cloud-Stands, den DIESES Gerät zuletzt gesehen hat (nur lokal, wird nie synchronisiert).
+   Haben sich seitdem Cloud UND Gerät geändert, entscheidet die Nutzerin/der Nutzer – nichts wird still überschrieben. */
+const SYNCBASE = 'trainingsapp.syncbase', SAFEKEY = 'trainingsapp.sicherung';
+let cloudConflict = null, cloudLast = 0;
+function syncBase() { try { return +localStorage.getItem(SYNCBASE) || 0; } catch (e) { return 0; } }
+function setSyncBase(t) { try { localStorage.setItem(SYNCBASE, String(t)); } catch (e) { /* ignorieren */ } }
+function keepCopy(st, why) { try { if (st && st.ts > 0) localStorage.setItem(SAFEKEY, JSON.stringify({ at: Date.now(), ts: st.ts, why: why, json: JSON.stringify(st) })); } catch (e) { /* voll */ } }
+function safeCopy() { try { const o = JSON.parse(localStorage.getItem(SAFEKEY) || 'null'); return o && typeof o.json === 'string' ? o : null; } catch (e) { return null; } }
+function whenTxt(t) { try { return new Date(t).toLocaleString('de-DE', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }); } catch (e) { return '–'; } }
+function takeRemote(r, why) {
+  keepCopy(S, why); S = r; libSync(); persist(); setSyncBase(r.ts); memo = {};
+  const typing = document.activeElement && /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName);
+  if (!typing) render();
+}
+function syncConflict(r) {
+  cloudConflict = r; cloudDirty = false;
+  cloudMsg('Zwei verschiedene Stände – bitte auswählen');
+  let el = $('#syncbar'); if (!el) { el = document.createElement('div'); el.id = 'syncbar'; el.className = 'syncbar'; el.setAttribute('role', 'alertdialog'); document.body.appendChild(el); }
+  el.innerHTML = '<b>Welche Daten sollen gelten?</b><p>Dieses Gerät wurde zuletzt am ' + esc(whenTxt(S.ts)) + ' geändert, ' + esc(cloudLabel) + ' am ' + esc(whenTxt(r.ts)) +
+    ' (anderes Gerät). Der Stand, den du nicht wählst, bleibt unter Einstellungen › Backup als Sicherung erhalten.</p><div class="row2">' +
+    '<button type="button" class="btn ghost" data-a="synckeep">Dieses Gerät</button><button type="button" class="btn" data-a="synctake">Von ' + esc(cloudLabel) + '</button></div>';
+}
+function syncBarOff() { const el = $('#syncbar'); if (el) el.remove(); }
 function cloudMsg(t) {
   cloudText = t || '';
   const el = $('#syncl'); if (el && storeOK) el.textContent = cloudText;
   const typing = document.activeElement && /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName);
   if (ui.sheet && ui.sheet.k === 'settings' && !typing) renderSheet();
 }
-function cloudPush() { if (!cloudDoc || !cloudReady) return; cloudDirty = true; clearTimeout(cloudTimer); cloudTimer = setTimeout(cloudFlush, 800); }
+function cloudPush() { if (!cloudDoc || !cloudReady || cloudConflict) return; cloudDirty = true; clearTimeout(cloudTimer); cloudTimer = setTimeout(cloudFlush, 800); }
 function cloudFlush() {
   if (cloudBusy) { cloudTimer = setTimeout(cloudFlush, 500); return; }
   if (!cloudDirty || !cloudDoc) return;
+  if (cloudConflict) { cloudDirty = false; return; }
+  if (navigator.onLine === false) { cloudMsg('Offline – alles ist auf dem Gerät gespeichert und wird später gesichert'); return; }
   cloudDirty = false; cloudBusy = true;
-  const doc = cloudDoc;
-  Promise.resolve().then(() => doc.set({ ts: S.ts, json: JSON.stringify(S) })).then(
-    () => { cloudBusy = false; cloudMsg('Gesichert bei ' + cloudLabel); },
-    () => { cloudBusy = false; cloudMsg('Sicherung bei ' + cloudLabel + ' fehlgeschlagen, lokal gespeichert'); });
+  const doc = cloudDoc, base = syncBase();
+  // Vor dem Hochladen prüfen, ob inzwischen ein anderes Gerät neuere Daten gesichert hat.
+  Promise.resolve().then(() => doc.get()).then(snap => {
+    const r = remoteState(snap && snap.exists ? snap.data() : null);
+    if (r && base > 0 && r.ts > base && r.ts !== S.ts) { cloudBusy = false; syncConflict(r); return; }
+    const ts = S.ts;
+    return Promise.resolve(doc.set({ ts: ts, json: JSON.stringify(S) })).then(() => { setSyncBase(ts); cloudBusy = false; cloudLast = Date.now(); cloudMsg('Gesichert bei ' + cloudLabel); });
+  }).catch(() => { cloudBusy = false; cloudDirty = true; cloudMsg('Sicherung bei ' + cloudLabel + ' gerade nicht möglich, lokal gespeichert – wird nachgeholt'); });
 }
 function remoteState(d) {
   let o = null; if (d && typeof d.json === 'string') { try { o = JSON.parse(d.json); } catch (e) { o = null; } }
@@ -3451,14 +3561,18 @@ function remoteState(d) {
   const s = o.v === 4 ? sanitize(o) : sanitize(migrate(o)); s.ts = ts; return s;
 }
 function cloudSync(doc, label) {
-  cloudDoc = doc; cloudReady = false; cloudLabel = label;
+  cloudDoc = doc; cloudReady = false; cloudLabel = label; cloudLast = Date.now();
   return Promise.resolve(doc.get()).then(snap => {
-    const d = snap && snap.exists ? snap.data() : null, r = remoteState(d);
-    if (r && r.ts > S.ts) {
-      S = r; libSync(); persist(); cloudReady = true; cloudMsg('Von ' + label + ' geladen');
-      const typing = document.activeElement && /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName);
-      if (!typing) render();
-    } else { cloudReady = true; if (S.ts > 0) { cloudDirty = true; cloudFlush(); } else cloudMsg('Sicherung bei ' + label + ' aktiv'); }
+    const d = snap && snap.exists ? snap.data() : null, r = remoteState(d), base = syncBase();
+    cloudReady = true;
+    if (!r) { if (S.ts > 0) { cloudDirty = true; cloudFlush(); } else cloudMsg('Sicherung bei ' + label + ' aktiv'); return; }
+    if (r.ts === S.ts) { setSyncBase(r.ts); cloudMsg('Synchron mit ' + label); return; }
+    // Ohne Basis (erster Abgleich auf diesem Gerät): neuerer Stand gewinnt, der andere wird als Sicherung behalten.
+    const remoteNew = base ? r.ts > base : r.ts > S.ts, localNew = base ? S.ts > base : !(r.ts > S.ts);
+    if (remoteNew && localNew) { syncConflict(r); return; }
+    if (remoteNew) { takeRemote(r, 'Gerätestand vor dem Laden von ' + label); cloudMsg('Von ' + label + ' geladen'); return; }
+    if (S.ts > 0) { if (!base) keepCopy(r, 'Älterer Stand von ' + label); cloudDirty = true; cloudFlush(); }
+    else cloudMsg('Sicherung bei ' + label + ' aktiv');
   });
 }
 function ghCfg() { try { const c = JSON.parse(localStorage.getItem(GHKEY) || 'null'); return c && c.token ? c : null; } catch (e) { return null; } }
@@ -3517,10 +3631,78 @@ function initCloud() {
   } catch (e) { /* lokal weiter */ }
 }
 
+function cloudResync(force) {
+  if (!cloudDoc || !cloudReady || cloudBusy || cloudConflict || navigator.onLine === false) return;
+  if (!force && Date.now() - cloudLast < 20000) return;
+  if (cloudDirty) { cloudFlush(); return; }
+  const doc = cloudDoc; cloudSync(doc, cloudLabel).catch(() => { cloudReady = true; cloudMsg(cloudLabel + ' gerade nicht erreichbar, lokal gespeichert'); });
+}
+window.addEventListener('online', () => cloudResync(true));
+window.addEventListener('offline', () => { if (cloudDoc) cloudMsg('Offline – alles ist auf dem Gerät gespeichert und wird später gesichert'); });
+
+/* ================= App-Zustand (Tab, Filter, Scrollposition) ================= */
+const UIKEY = 'trainingsapp.ui', RESUME_MS = 30 * 60000;
+const UISEG = { pseg: ['woche', 'vb', 'knie', 'uebungen'], jt: ['stand', 'anlauf', 'reach'], eseg: ['heute', 'wissen'], rseg: ['rezepte', 'prep', 'einkauf'], rsort: RSORT.map(x => x[0]) };
+let SCR = {};
+function uiSave() {
+  try {
+    SCR[ui.tab] = Math.round(window.scrollY || 0);
+    const o = { at: Date.now(), tab: ui.tab, scr: SCR, rf: ui.rf, rq: ui.rq, lcat: ui.lcat };
+    Object.keys(UISEG).forEach(k => { o[k] = ui[k]; });
+    localStorage.setItem(UIKEY, JSON.stringify(o));
+  } catch (e) { /* ignorieren */ }
+}
+function uiRestore() {
+  let o = null; try { o = JSON.parse(localStorage.getItem(UIKEY) || 'null'); } catch (e) { o = null; }
+  if (!isObj(o)) return null;
+  Object.keys(UISEG).forEach(k => { if (UISEG[k].indexOf(o[k]) >= 0) ui[k] = o[k]; });
+  const okF = RFL.map(x => x[0]);
+  if (Array.isArray(o.rf)) ui.rf = o.rf.filter(x => okF.indexOf(x) >= 0);
+  if (typeof o.rq === 'string') ui.rq = o.rq.slice(0, 60);
+  if (isObj(o.scr)) Object.keys(TITLES).forEach(t => { if (isN(o.scr[t]) && o.scr[t] > 0) SCR[t] = Math.min(o.scr[t], 1e5); });
+  return o;
+}
+window.addEventListener('pagehide', uiSave);
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') { uiSave(); if (cloudDirty) cloudFlush(); } else cloudResync(); });
+
+/* ================= Service Worker (Offline, Updates) ================= */
+function swInit() {
+  if (!('serviceWorker' in navigator)) return;
+  let inFrame = false; try { inFrame = window.self !== window.top; } catch (e) { inFrame = true; }
+  const local = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+  if (inFrame || !(location.protocol === 'https:' || local)) return;
+  let reloading = false;
+  navigator.serviceWorker.addEventListener('controllerchange', () => {
+    if (reloading || !window.__swUpd) return; reloading = true; uiSave(); location.reload();
+  });
+  navigator.serviceWorker.register('sw.js', { scope: './' }).then(reg => {
+    const offer = w => {
+      if (!w || !navigator.serviceWorker.controller || $('#updbar')) return;
+      const el = document.createElement('div'); el.id = 'updbar'; el.className = 'updbar'; el.setAttribute('role', 'status');
+      el.innerHTML = '<span>Neue Version verfügbar</span><button type="button" data-a="swupd">Aktualisieren</button>';
+      document.body.appendChild(el); swWaiting = w;
+    };
+    if (reg.waiting) offer(reg.waiting);
+    reg.addEventListener('updatefound', () => { const w = reg.installing; if (w) w.addEventListener('statechange', () => { if (w.state === 'installed') offer(w); }); });
+    document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') reg.update().catch(() => {}); });
+  }).catch(() => { /* ohne Offline-Modus weiter */ });
+}
+let swWaiting = null;
+
 /* ================= Start ================= */
 load();
-{ const h0 = location.hash.slice(1); if (TITLES[h0]) ui.tab = h0; }
-render(); enterFx(); vvSync();
+{
+  // Vom Home-Bildschirm: kurz nach dem Schließen dort weitermachen, sonst immer das Dashboard (Heute).
+  const h0 = location.hash.slice(1), fromIcon = /[?&]source=pwa/.test(location.search), prev = uiRestore();
+  const resume = prev && TITLES[prev.tab] && Date.now() - (prev.at || 0) < RESUME_MS;
+  if (fromIcon || !TITLES[h0]) ui.tab = resume ? prev.tab : 'heute'; else ui.tab = h0;
+  try { history.replaceState(null, '', location.pathname + '#' + ui.tab); } catch (e) { /* ignorieren */ }
+  if (!resume) SCR = {};
+}
+render(); vvSync();
+{ const y = SCR[ui.tab] || 0; if (y) requestAnimationFrame(() => window.scrollTo(0, y)); }
+{ const bt = $('#boot'); if (bt) requestAnimationFrame(() => { bt.classList.add('out'); setTimeout(() => bt.remove(), 400); }); }
+enterFx(); swInit();
 if (migrated) toast('Deine bisherigen Daten wurden übernommen');
 initCloud();
 sampleInit();
