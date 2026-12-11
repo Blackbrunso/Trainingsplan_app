@@ -1,9 +1,10 @@
 /* Service Worker – App-Shell offline. Speichert NUR Programmdateien, niemals Trainings- oder Ernährungsdaten
    (die liegen ausschließlich in localStorage und werden hier nie gelesen oder geschrieben). */
-const VERSION = 'tp-2026-12-11a';
+const VERSION = 'tp-2026-12-11b';
 const SHELL = 'shell-' + VERSION, RUNTIME = 'runtime-v1';
 const CORE = ['./', './index.html', './manifest.json', './icons/icon.svg', './icons/icon-192.png', './icons/icon-512.png',
-  './icons/maskable-192.png', './icons/maskable-512.png', './icons/apple-touch-icon.png', './icons/favicon-32.png'];
+  './icons/maskable-192.png', './icons/maskable-512.png', './icons/apple-touch-icon.png', './icons/favicon-32.png',
+  './config.js', './i18n/en.js', './i18n/it.js'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(SHELL).then(c => c.addAll(CORE.map(u => new Request(u, { cache: 'reload' })))));
